@@ -511,6 +511,10 @@
   .research-figure { margin: 18px 0 6px; border: 3px solid var(--ink); background: #fff; }
   .research-figure img { display: block; width: 100%; height: auto; }
   .research-figure figcaption { font-size: 13px; line-height: 1.5; padding: 8px 12px; border-top: 1px solid var(--ink); background: var(--paper); }
+  .research-video { margin: 14px 0 6px; border: 3px solid var(--ink); background: #000; }
+  .video-frame { position: relative; aspect-ratio: 16 / 9; }
+  .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .research-video figcaption { font-size: 13px; line-height: 1.5; padding: 8px 12px; border-top: 1px solid var(--ink); background: var(--paper); }
   .research-facts { margin-top: 16px; display: grid; gap: 10px; max-width: 70ch; }
   .research-facts div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; }
   .research-facts dt { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; padding-top: 3px; }
@@ -671,13 +675,14 @@
         <div class="section-heading"><h2 id="research-title">Selected research</h2><p>I work on systems that use context and memory to support people, and on how we evaluate those systems in real situations.</p></div>
         <article class="research-item"><div class="research-kind">Shared memory</div><div class="research-content"><h3>ShiftMind</h3><p>Smart glasses that give frontline service staff a shared memory of returning customers, so context carries across shifts instead of living in one person's head.</p>
           <figure class="research-figure"><img src="img/research/shiftmind-teaser.jpg" alt="Illustration of a barista wearing ShiftMind glasses. On a customer's first visit the display reads Recognizing, first visit. On a return visit it shows a card: Maria, monthly, oat milk, last served by Sam." loading="lazy"><figcaption>Interaction concept: first visit enrolls the customer, later visits surface a summary card without a query.</figcaption></figure>
+          <figure class="research-video"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/zaEACnPiLCE" title="ShiftMind demo video: shared workforce memory on smart glasses" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption>Demo video: ShiftMind running on smart glasses.</figcaption></figure>
           <dl class="research-facts">
             <div><dt>Problem</dt><dd>Staff need returning-customer context while their hands and attention are busy, and existing wearable aids are single-user and reactive.</dd></div>
             <div><dt>My role</dt><dd>Co-designed and built the system with a teammate: face recognition, speech, LLM-maintained memory and a tool-using analytics agent. When the glasses hardware and phone link proved unstable, I helped scope a laptop-tethered architecture to validate the interaction first.</dd></div>
             <div><dt>What's new</dt><dd>Identity-anchored memory shared across rotating staff, surfaced proactively, plus spoken analytical questions over team records.</dd></div>
             <div><dt>Outcome</dt><dd>Started as a course project, open-sourced, presented at the WearAgent Workshop in October 2026.</dd></div>
           </dl>
-          <p class="detail">Co-first author · UbiComp/ISWC 2026 Companion, WearAgent Workshop</p><p class="research-links"><a href="papers/shiftmind-wearagent2026.pdf">Paper (PDF)</a> <a href="https://doi.org/10.1145/3798063.3839192">DOI</a></p></div></article>
+          <p class="detail">Co-first author · UbiComp/ISWC 2026 Companion, WearAgent Workshop</p><p class="research-links"><a href="papers/shiftmind-wearagent2026.pdf">Paper (PDF)</a> <a href="https://doi.org/10.1145/3798063.3839192">DOI</a> <a href="https://youtu.be/zaEACnPiLCE">Video</a></p></div></article>
         <article class="research-item"><div class="research-kind">Human-AI interaction</div><div class="research-content"><h3>AI-mediated online sharing</h3><p>If personal agents can notice moments worth sharing, should they help us share them, and what happens on the receiving end? We designed a bi-directional sharing agent that assists both people in an exchange.</p>
           <figure class="research-figure"><img src="img/research/sharing-teaser.jpg" alt="Six-panel illustration of the bi-directional sharing agent. Alice photographs her cat drinking coffee; her agent suggests sending it to Bob, who loves pets; Bob's agent surfaces the share with context; Bob's agent drafts a reply he can send with one click; Alice's agent shows that Bob loved it; prior interactions help Alice's agent support her next share." loading="lazy"><figcaption>The full sharing loop: noticing a moment, deciding whom to share with, receiving it with context, replying, and closing the feedback loop.</figcaption></figure>
           <dl class="research-facts">
