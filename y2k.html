@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  self.model v4 // y2k japan-web x skeuomorphic collage, 2026-12-02.
+  manuel: "like greenbox.network, cyberpunk-ish or y2k, lain / japan web y2k."
+  grammar borrowed (no assets copied): a weathered metal plate with a stamped ascii logo,
+  chrome bevel buttons, a "now playing" device with a blue lcd, an led ticker, a wall of
+  pasted flyers, a member id card. everything here is drawn in css/svg/canvas or uses
+  manuel's own images. content panels are pale y2k boxes so reviewers can read.
+  content: research/papers/next/fit/other + FILM_PHOTOS come from mondrian-proposal.html
+  via build-cyber.py. v1-v3 live in archive/.
+  COLLAGE: own crops in img/collage/ + the COLLAGE array below (empty = NOPAL-01 mascot).
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>José Manuel Dávila Mancilla | Human-centered AI</title>
+<meta name="description" content="José Manuel Dávila Mancilla, M.S. student in computer science at Tsinghua University. Research on personal AI agents, wearable memory and AI-mediated communication.">
+<meta property="og:title" content="José Manuel Dávila Mancilla | Human-centered AI">
+<meta property="og:description" content="Research on personal AI agents, wearable memory and AI-mediated communication. Tsinghua University.">
+<meta property="og:image" content="https://josemanueldavilamancilla.github.io/img/research/shiftmind-teaser.jpg">
+<meta property="og:url" content="https://josemanueldavilamancilla.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d2133">
+<link rel="canonical" href="https://josemanueldavilamancilla.github.io/">
+<link rel="icon" type="image/svg+xml" href="favicon-cyber.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=DotGothic16&family=Silkscreen&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap&text=%E6%88%B4%E9%B8%BF%E5%93%B2%E5%8C%97%E4%BA%AC%E4%B8%8A%E6%B5%B7%E4%B8%AD%E6%96%87" rel="stylesheet">
+<style>
+  :root {
+    --night: #1d2133;
+    --plate: #5f7f6a;
+    --plate-d: #2f4638;
+    --chrome-l: #f2f4f6;
+    --chrome-d: #6c7178;
+    --lcd: #2f4cff;
+    --lcd-t: #d9f1ff;
+    --led: #69f0ff;
+    --paper: #f3f2ec;
+    --paper-2: #e6e8ee;
+    --ink: #1a1d26;
+    --blue: #2b3f9e;
+    --teal: #0f7d84;
+    --red: #d8262f;
+    --yellow: #ffe03a;
+    --line: #9aa3b5;
+    --y2k: Verdana, Tahoma, "Segoe UI", sans-serif;
+    --dot: "DotGothic16", "VT323", monospace;
+    --vt: "VT323", monospace;
+    --px: "Silkscreen", "VT323", monospace;
+    --cjk: "Noto Sans SC", "PingFang SC", sans-serif;
+    --grime: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .08  0 0 0 0 .12  0 0 0 0 .09  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 10px; }
+  body { margin: 0; color: var(--ink); font-family: var(--y2k); font-size: 13.5px; line-height: 1.6;
+    background-color: var(--night);
+    background-image:
+      radial-gradient(rgba(255,255,255,.06) 1px, transparent 1.5px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 9px);
+    background-size: 10px 10px, auto; }
+  a { color: #1b2fd1; }
+  a:visited { color: #6b2cc0; }
+  a:hover { background: var(--yellow); color: #000; }
+  :focus-visible { outline: 2px dashed var(--red); outline-offset: 2px; }
+  img { max-width: 100%; }
+  .sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .zh { font-family: var(--cjk); }
+  .jp { font-family: var(--dot); }
+
+  .rig { width: min(1020px, 100%); margin: 0 auto; padding: 20px 14px 50px; position: relative; }
+
+  /* ---------- metal plate ---------- */
+  .plate { position: relative; border-radius: 14px; padding: 18px 22px 22px;
+    background:
+      var(--grime),
+      radial-gradient(ellipse at 18% 20%, rgba(160,110,50,.35), transparent 32%),
+      radial-gradient(ellipse at 82% 70%, rgba(150,95,40,.3), transparent 30%),
+      radial-gradient(ellipse at 55% 40%, rgba(255,255,255,.12), transparent 45%),
+      linear-gradient(160deg, #789a84, var(--plate) 45%, #4b6a57);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.35), inset 0 -3px 0 rgba(0,0,0,.35), 0 0 0 2px #10151f, 0 14px 0 -4px rgba(0,0,0,.35); }
+  .plate::before, .plate::after, .plate .s1, .plate .s2 { content: ""; position: absolute; width: 12px; height: 12px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff, #9aa 40%, #444 75%); box-shadow: 0 1px 1px rgba(0,0,0,.6); }
+  .plate::before { left: 8px; top: 8px; } .plate::after { right: 8px; top: 8px; }
+  .plate .s1 { left: 8px; bottom: 8px; } .plate .s2 { right: 8px; bottom: 8px; }
+  .plate + .plate { margin-top: 18px; }
+
+  /* logo row */
+  .logo-row { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: start; }
+  .ascii { margin: 0; font-family: "Courier New", monospace; font-weight: 700; font-size: clamp(5px, 1.05vw, 11px); line-height: 1; white-space: pre; overflow: hidden;
+    color: rgba(225,240,225,.82); text-shadow: 1px 1px 0 rgba(0,0,0,.55), -1px -1px 0 rgba(255,255,255,.18); }
+  .tagline { margin: 6px 0 0 4px; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: clamp(14px, 2vw, 21px); color: var(--yellow);
+    text-shadow: 2px 2px 0 #7a3c00, 0 0 8px rgba(0,0,0,.4); transform: rotate(-3deg); transform-origin: left; }
+  .tagline .zh { white-space: nowrap; display: inline-block; font-style: normal; font-size: .8em; margin-left: 8px; color: #fff; text-shadow: 1px 1px 0 #000; }
+  .views { display: flex; align-items: center; gap: 8px; font-family: var(--px); font-size: 11px; color: #fff; text-shadow: 1px 1px 0 #000; }
+  .views .lcdbox { min-width: 120px; padding: 3px 8px; border-radius: 3px; background: #0d1a0d; border: 2px solid #2a2a2a; box-shadow: inset 0 0 8px #000;
+    font-family: var(--vt); font-size: 26px; line-height: 1; color: #7dff6a; text-shadow: 0 0 6px rgba(125,255,106,.7); letter-spacing: 3px; text-align: right; }
+
+  /* chrome buttons */
+  .chrome-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 16px; }
+  .chrome { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 92px; padding: 3px 12px 2px; border-radius: 4px;
+    font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 15px; line-height: 1.05; color: #232733; text-decoration: none;
+    background: linear-gradient(#ffffff, #d6dade 45%, #a9afb6 52%, #e1e4e7); border: 1px solid #3e434b;
+    box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #7c828a, 2px 2px 0 rgba(0,0,0,.45); text-shadow: 0 1px 0 #fff; }
+  .chrome small { font-family: var(--dot); font-weight: 400; font-size: 10px; color: #4b5260; }
+  .chrome:visited { color: #232733; }
+  .chrome:hover { background: linear-gradient(#fffbe0, #ffe98a 45%, #e6c23a 52%, #fff2b3); color: #000; }
+  .chrome:active { transform: translate(2px, 2px); box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #7c828a; }
+
+
+  /* led ticker */
+  .led { margin: 14px auto 0; width: min(560px, 100%); border-radius: 8px; padding: 6px 10px; background: linear-gradient(#2c3b6e, #15204a); border: 2px solid #8fa3d9; box-shadow: inset 0 0 10px #000, 0 0 0 2px #0b0f1f; overflow: hidden; white-space: nowrap; }
+  .led span { display: inline-block; padding-left: 100%; animation: tick 30s linear infinite; font-family: var(--vt); font-size: 26px; line-height: 1; color: var(--led); letter-spacing: 2px; text-shadow: 0 0 6px rgba(105,240,255,.8); }
+  @keyframes tick { to { transform: translateX(-100%); } }
+
+  /* ---------- flyer wall ---------- */
+  .wall { position: relative; min-height: 340px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; align-items: start; }
+  .flyer { position: relative; display: block; background: #fff; padding: 6px; box-shadow: 2px 3px 0 rgba(0,0,0,.4); text-decoration: none; color: var(--ink); }
+  .flyer:visited { color: var(--ink); }
+  .flyer:hover { background: #fff; transform: rotate(0) scale(1.03) !important; z-index: 3; }
+  .flyer img { display: block; width: 100%; height: auto; }
+  .flyer b { display: block; font-family: var(--px); font-weight: 400; font-size: 10px; margin-top: 4px; }
+  .flyer::before { content: ""; position: absolute; left: 50%; top: -9px; width: 54px; height: 18px; transform: translateX(-50%) rotate(-3deg); background: rgba(255,240,180,.75); box-shadow: 0 1px 1px rgba(0,0,0,.2); }
+  .flyer.txt { padding: 12px; font-family: Impact, "Arial Black", sans-serif; text-transform: uppercase; line-height: 1; text-align: center; }
+  .f-a { grid-column: 1 / 6; transform: rotate(-2deg); }
+  .f-b { grid-column: 6 / 9; transform: rotate(3deg); background: var(--yellow); font-size: 30px; }
+  .f-b small { display: block; font-family: var(--y2k); font-size: 11px; text-transform: none; margin-top: 6px; }
+  .f-c { grid-column: 9 / 13; transform: rotate(-1deg); }
+  .f-d { grid-column: 1 / 4; transform: rotate(2deg); margin-top: -6px; }
+  .f-e { grid-column: 4 / 9; transform: rotate(-2.5deg); }
+  .f-f { grid-column: 9 / 11; transform: rotate(4deg); background: #111; color: var(--led); font-size: 20px; }
+  .f-f:visited { color: var(--led); }
+  .f-g { grid-column: 11 / 13; transform: rotate(-3deg); }
+  .sticker { position: absolute; z-index: 4; font-family: var(--dot); font-size: 12px; padding: 2px 8px; border-radius: 3px; box-shadow: 1px 1px 0 rgba(0,0,0,.4); }
+  .st-1 { right: 12px; top: -10px; background: var(--red); color: #fff; transform: rotate(6deg); }
+  .st-2 { left: 34%; bottom: -12px; background: #fff; transform: rotate(-4deg); border: 1px solid #333; }
+
+  /* ---------- id card ---------- */
+  .idcard { margin: 18px auto 0; width: min(640px, 100%); border-radius: 10px; overflow: hidden; background: linear-gradient(135deg, #f7f8ff, #dfe6ff 50%, #f4f1ff); border: 2px solid #12151f; box-shadow: 0 6px 0 rgba(0,0,0,.35); position: relative; }
+  .idcard::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(115deg, transparent 0 18px, rgba(140,120,255,.08) 18px 20px); }
+  .idcard .top { display: flex; justify-content: space-between; align-items: center; padding: 6px 14px; background: #12151f; color: #fff; font: 700 15px Arial, sans-serif; letter-spacing: .04em; }
+  .idcard .body { display: grid; grid-template-columns: 120px 1fr 74px; gap: 14px; padding: 12px 14px; align-items: center; }
+  .idcard canvas { width: 120px; height: 140px; image-rendering: pixelated; border: 2px solid #12151f; background: #000; }
+  .idcard dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 1px 8px; font: 700 13px Arial, sans-serif; text-transform: uppercase; }
+  .idcard dd { margin: 0; font-weight: 400; }
+  .idcard .holo { width: 64px; height: 64px; border-radius: 8px; background: conic-gradient(from 30deg, #8fffd2, #a58bff, #ff9ad5, #fff59a, #8fffd2); box-shadow: inset 0 0 0 2px rgba(255,255,255,.6); display: flex; align-items: center; justify-content: center; font-family: var(--cjk); font-weight: 700; font-size: 18px; color: rgba(20,20,40,.55); }
+
+  /* ---------- content: pale y2k boxes ---------- */
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 16px; margin-top: 18px; }
+  .main, .side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .box { background: var(--paper); border: 1px solid #12151f; box-shadow: 3px 3px 0 rgba(0,0,0,.4); }
+  .box > h2, .box > .h { margin: 0; padding: 3px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    font-family: var(--y2k); font-weight: 700; font-size: 12.5px; letter-spacing: .02em; color: #fff;
+    background: linear-gradient(90deg, var(--blue), var(--teal)); border-bottom: 1px solid #12151f; }
+  .box > h2::before, .box > .h::before { content: "■"; color: var(--yellow); margin-right: 6px; font-size: 10px; }
+  .box > h2 > span:first-child, .box > .h > span:first-child { flex: 1; }
+  .box > h2 .jp, .box > .h .jp { font-weight: 400; font-size: 12px; color: #d9f1ff; }
+  .box.red > h2, .box.red > .h { background: linear-gradient(90deg, #8f0f18, var(--red)); }
+  .box.dark { background: #10131c; color: #dfe6ff; }
+  .box.dark a { color: var(--led); }
+  .in { padding: 12px 14px; }
+  .in p { margin: 0 0 10px; } .in p:last-child { margin-bottom: 0; }
+  .sub { margin: 0 0 10px; color: #4d5466; font-size: 12px; }
+  .sub::before { content: "▼ "; color: var(--red); font-size: 10px; }
+
+  .welcome h1 { margin: 0 0 4px; font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1; }
+  .welcome h1 .jp { font-size: 15px; font-weight: 400; color: var(--teal); margin-left: 8px; }
+  .lead { font-size: 15.5px; font-weight: 700; color: var(--blue); }
+  .btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+
+  .log { list-style: none; margin: 0; padding: 0; font-size: 12.5px; }
+  .log li { display: grid; grid-template-columns: 84px 1fr; gap: 8px; padding: 3px 0; border-bottom: 1px dotted var(--line); }
+  .log li:last-child { border-bottom: 0; }
+  .log time { font-family: var(--dot); color: var(--red); }
+  .new { font: 700 9px Arial, sans-serif; color: #fff; background: var(--red); padding: 0 4px; margin-left: 4px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .research-item { padding: 14px 0; border-top: 1px dashed var(--line); }
+  .research-item:first-of-type { border-top: 0; padding-top: 0; }
+  .research-kind { display: inline-block; font-family: var(--dot); font-size: 11px; color: #fff; background: var(--teal); padding: 0 6px; }
+  .research-content h3 { margin: 4px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 23px; line-height: 1.15; color: var(--blue); }
+  .research-content > p { margin: 6px 0 0; }
+  .research-content .detail { font-family: var(--dot); font-size: 12.5px; color: var(--red); margin-top: 8px; }
+  .research-links a { margin-right: 12px; font-weight: 700; }
+  .research-figure, .research-video { margin: 10px 0 2px; border: 1px solid #12151f; background: #fff; }
+  .research-video { background: #000; }
+  .research-figure img { display: block; width: 100%; height: auto; }
+  .research-figure figcaption, .research-video figcaption { font-size: 11.5px; color: #4d5466; background: var(--paper-2); padding: 3px 8px; border-top: 1px solid #12151f; }
+  .video-frame { position: relative; aspect-ratio: 16 / 9; }
+  .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .research-facts { margin: 10px 0 0; display: grid; gap: 6px; }
+  .research-facts div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; }
+  .research-facts dt { font-family: var(--dot); font-size: 12px; color: var(--teal); }
+  .research-facts dt::before { content: "◆ "; color: var(--red); font-size: 9px; }
+  .research-facts dd { margin: 0; font-size: 13px; }
+
+  .pub-list, .other-list { list-style: none; margin: 0; padding: 0; counter-reset: n; }
+  .pub-list li, .other-list li { counter-increment: n; position: relative; padding: 7px 0 7px 36px; border-top: 1px dotted var(--line); font-size: 13px; }
+  .pub-list li:first-child, .other-list li:first-child { border-top: 0; padding-top: 0; }
+  .pub-list li::before, .other-list li::before { content: counter(n, decimal-leading-zero) "."; position: absolute; left: 0; font-family: var(--dot); color: var(--red); }
+  .pub-title { font-weight: 700; }
+  .pub-links { display: inline-flex; gap: 10px; margin-left: 4px; font-weight: 700; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+  .thumb { padding: 3px 3px 14px; border: 1px solid #12151f; background: #fff; cursor: pointer; position: relative; box-shadow: 1px 1px 0 rgba(0,0,0,.3); }
+  .thumb img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .thumb span { position: absolute; left: 4px; bottom: 0; font-family: var(--dot); font-size: 10px; color: #4d5466; }
+  .thumb:hover, .thumb:focus-visible { border-color: var(--red); transform: rotate(-1deg); }
+  .viewer { position: fixed; inset: 0; z-index: 70; display: none; align-items: center; justify-content: center; background: rgba(10,12,20,.92); padding: 3vh 3vw; }
+  .viewer.open { display: flex; }
+  .viewer .box { max-width: min(1000px, 96vw); }
+  .viewer img { display: block; max-height: 78vh; max-width: 100%; margin: 0 auto; }
+  .viewer button { font: 700 11px var(--y2k); cursor: pointer; }
+
+  .map { margin: 0 0 8px; padding: 8px; background: #10131c; font-family: "Courier New", monospace; font-size: clamp(5.5px, .82vw, 10px); line-height: 1.05; color: #3b4a7a; white-space: pre; overflow: hidden; }
+  .map .p { color: var(--led); }
+  .map .p.now { color: var(--yellow); animation: blink 1.2s steps(1) infinite; }
+  .route { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .route td { padding: 2px 6px; border-top: 1px dotted var(--line); }
+  .route td:first-child { font-family: var(--dot); color: var(--red); width: 30px; }
+  .route td:nth-child(2) { font-weight: 700; }
+  .route tr.now td { background: #fff7c2; }
+
+  .mail div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px; padding: 2px 0; font-size: 12.5px; }
+  .mail .k { font-family: var(--dot); color: var(--teal); }
+  .guest textarea { width: 100%; min-height: 64px; background: #fff; border: 2px inset #c9ced8; font: 13px var(--y2k); padding: 6px; resize: vertical; margin-top: 6px; }
+
+  /* side */
+  .leds { display: flex; flex-direction: column; gap: 4px; padding: 10px; background: linear-gradient(#3a3f47, #1d2027); border: 2px solid #12151f; border-radius: 8px; box-shadow: inset 0 1px 0 #6d737d, 3px 3px 0 rgba(0,0,0,.4); }
+  .leds a { display: flex; justify-content: space-between; align-items: center; padding: 1px 8px; border-radius: 3px; background: #2a0d10; border: 1px solid #000; font-family: var(--vt); font-size: 20px; line-height: 1.1; color: #ff5c5c; text-shadow: 0 0 5px rgba(255,80,80,.8); text-decoration: none; }
+  .leds a i { font-style: normal; font-family: var(--dot); font-size: 11px; color: #ffb3b3; }
+  .leds a:hover { background: #ff5c5c; color: #000; text-shadow: none; } .leds a:hover i { color: #000; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; font-size: 12px; }
+  .kv b { font-family: var(--dot); font-weight: 400; color: var(--teal); }
+  .term form { display: flex; gap: 4px; padding: 6px; border-top: 1px solid #2a3044; }
+  .term input { flex: 1; min-width: 0; background: #000; border: 1px solid #3b4a7a; color: var(--led); font: 18px var(--vt); padding: 0 4px; }
+  .term input::placeholder { color: #45507a; }
+  .term .out { max-height: 140px; overflow: auto; padding: 8px 10px; font: 11.5px/1.5 "Courier New", monospace; }
+  .term .out p { margin: 0 0 4px; white-space: pre-wrap; }
+  .term .out .you { color: #fff; } .term .out .you::before { content: "> "; color: var(--yellow); }
+  .ps { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .ps td { padding: 1px 4px; border-bottom: 1px dotted var(--line); }
+  .ps td:last-child { font-family: var(--dot); color: var(--teal); text-align: right; }
+  .ps tr.s td:last-child { color: var(--red); }
+  .collage canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; background: #000; }
+  .collage .cap { display: flex; justify-content: space-between; padding: 2px 8px; font-family: var(--dot); font-size: 11px; border-top: 1px solid #12151f; }
+  .infl { list-style: none; margin: 0; padding: 0; font-size: 12px; }
+  .infl li { padding: 2px 0; border-bottom: 1px dotted var(--line); }
+  .infl li:last-child { border-bottom: 0; }
+  .infl i { font-style: normal; color: #6a7186; }
+  .b88s { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+  .b88 { width: 88px; height: 31px; display: flex; flex-direction: column; justify-content: center; align-items: center; font-family: var(--px); font-size: 8px; line-height: 1.15; text-align: center; border: 1px solid; border-color: #fff #333 #333 #fff; overflow: hidden; }
+  .b88.a { background: #10131c; color: var(--led); } .b88.b { background: var(--red); color: #fff; }
+  .b88.c { background: repeating-linear-gradient(45deg, var(--yellow) 0 6px, #000 6px 12px); color: #fff; text-shadow: 1px 1px 0 #000, -1px -1px 0 #000; }
+  .b88.d { background: linear-gradient(#fff, #c9ced4); color: #222; } .b88.e { background: var(--blue); color: #fff; } .b88.f { background: var(--teal); color: #fff; }
+  .b88.me { background: linear-gradient(#789a84, #4b6a57); color: #fff; text-shadow: 1px 1px 0 #000; font-size: 9px; }
+  .linkme textarea { width: 100%; height: 58px; margin-top: 6px; background: #fff; border: 2px inset #c9ced8; font: 10px "Courier New", monospace; resize: none; }
+  .stamps { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .stamp { height: 52px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--dot); font-size: 12px; line-height: 1.1; padding: 3px; border: 2px dashed; transform: rotate(-2deg); }
+  .stamp:nth-child(even) { transform: rotate(2deg); }
+  .stamp.a { color: var(--red); } .stamp.b { color: var(--blue); } .stamp.c { color: var(--teal); } .stamp.d { color: #6b2cc0; }
+  .counter { text-align: center; font-size: 11.5px; }
+  .counter b { display: inline-block; font-family: var(--vt); font-weight: 400; font-size: 24px; color: #7dff6a; background: #0d1a0d; padding: 0 6px; letter-spacing: 4px; margin: 2px 0; text-shadow: 0 0 6px rgba(125,255,106,.7); }
+
+  footer { margin-top: 18px; padding: 8px 14px; border-radius: 6px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    background: linear-gradient(#eceff2, #b8bec6); border: 1px solid #12151f; font-size: 11.5px; color: #2b2f37; }
+  footer button { font: inherit; font-weight: 700; color: #1b2fd1; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+
+  .skip { position: absolute; left: -9999px; } .skip:focus { left: 10px; top: 10px; z-index: 99; background: #fff; padding: 4px 8px; }
+
+  /* plain view */
+  body.plain *, body.plain *::before, body.plain *::after { animation: none !important; }
+  body.plain .led span { padding-left: 0; }
+  body.plain .flyer, body.plain .stamp, body.plain .tagline { transform: none !important; }
+  body.plain .research-content > p, body.plain .research-facts dd, body.plain .in p, body.plain .pub-list li, body.plain .other-list li { font-size: 15px; }
+
+  @media (max-width: 860px) {
+    .rig { padding: 10px 8px 40px; }
+    .plate { padding: 16px 12px 18px; }
+    .logo-row { grid-template-columns: 1fr; }
+    .wall { grid-template-columns: repeat(6, 1fr); }
+    .f-a, .f-c, .f-e { grid-column: 1 / 7; } .f-b, .f-d { grid-column: span 3; } .f-f, .f-g { grid-column: span 3; }
+    .idcard .body { grid-template-columns: 96px 1fr; } .idcard .holo { display: none; } .idcard canvas { width: 96px; height: 112px; }
+    .cols { grid-template-columns: 1fr; }
+    .research-facts div, .mail div { grid-template-columns: 1fr; gap: 0; }
+  }
+
+  /* ---------- real photo assets (img/y2k/, credits box in the sidebar) ---------- */
+  .plate { background:
+      linear-gradient(160deg, rgba(110,170,130,.62), rgba(60,110,85,.66) 50%, rgba(40,80,62,.7)),
+      url("img/y2k/metal.jpg") center / 520px auto;
+    background-blend-mode: hard-light, normal; }
+  .plate.wallplate { background:
+      linear-gradient(rgba(20,30,25,.35), rgba(20,30,25,.55)),
+      url("img/y2k/posterwall.jpg") center / cover; background-blend-mode: normal; }
+  .snap { position: absolute; z-index: 5; background: #fff; padding: 5px 5px 16px; box-shadow: 2px 4px 6px rgba(0,0,0,.5); }
+  .snap img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .snap::before { content: ""; position: absolute; left: 50%; top: -8px; width: 46px; height: 16px; transform: translateX(-50%) rotate(4deg); background: rgba(255,240,180,.78); }
+  .snap figcaption { position: absolute; left: 6px; right: 6px; bottom: 1px; font: 9px var(--px); color: #333; white-space: nowrap; overflow: hidden; }
+  .snap.cam { right: -18px; top: -26px; width: 150px; height: 118px; transform: rotate(7deg); }
+  .snap.md { right: -26px; top: 46%; width: 132px; height: 106px; transform: rotate(-6deg); }
+  @media (max-width: 1060px) { .snap.md { display: none; } }
+  header.plate { margin-top: 18px; }
+  .crtwrap { position: relative; display: block; text-decoration: none; }
+  .crtwrap:hover { background: transparent; }
+  .crtwrap > img { display: block; width: 100%; height: auto; }
+  .crtwrap .screen { position: absolute; left: 27%; top: 33%; width: 46.5%; height: 41%; overflow: hidden; border-radius: 6% / 9%; background: #000; }
+  .crtwrap .screen img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.2) contrast(1.1); }
+  .crtwrap .screen::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.25) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.6)); }
+  .crtwrap b { position: absolute; left: 8px; bottom: 6px; font: 10px var(--px); color: #fff; background: var(--red); padding: 1px 6px; }
+  .f-e { padding: 0; background: transparent; box-shadow: none; }
+  .f-e::before { display: none; }
+  .led { background: linear-gradient(rgba(10,15,40,.72), rgba(10,15,40,.82)), url("img/y2k/akihabara.jpg") center 60% / cover; }
+  .keitai { display: block; width: 100%; height: 150px; object-fit: cover; border-bottom: 1px solid #12151f; }
+  .credits { list-style: none; margin: 0; padding: 0; font-size: 10.5px; line-height: 1.45; color: #4d5466; }
+  .credits li { padding: 2px 0; border-bottom: 1px dotted var(--line); }
+  .credits li:last-child { border-bottom: 0; }
+  @media (max-width: 860px) { .snap { display: none; } }
+
+
+
+  /* ---------- vector car radio (CC0) + wonderswan (CC0) ---------- */
+  .deck { position: relative; }
+  .radio { display: block; width: min(100%, 760px); margin: 0 auto; height: auto; filter: drop-shadow(0 8px 0 rgba(0,0,0,.35)); }
+  .vfd-t { font: 44px var(--vt); fill: #7dffd8; filter: drop-shadow(0 0 6px rgba(125,255,216,.8)); animation: vfd 20s linear infinite; }
+  @keyframes vfd { from { transform: translateX(0); } to { transform: translateX(-2400px); } }
+  .vfd-s { font: 38px var(--vt); fill: #7dffd8; opacity: .85; filter: drop-shadow(0 0 5px rgba(125,255,216,.6)); }
+  .vfd-s.small { font-size: 30px; opacity: .6; }
+  .hot rect { fill: transparent; cursor: pointer; }
+  .hot:hover rect, .hot:focus-visible rect { fill: rgba(255,224,58,.35); stroke: var(--yellow); stroke-width: 4; }
+  .hot:focus { outline: none; }
+  .presets { margin: 6px 0 0; text-align: center; font: 10px var(--px); color: #fff; text-shadow: 1px 1px 0 #000; }
+  .presets b { font-weight: 400; color: #000; background: var(--yellow); padding: 0 4px; margin-left: 6px; text-shadow: none; }
+  .deck .cables { left: 8px; bottom: -28px; }
+  .chrome { background: linear-gradient(rgba(255,255,255,.55), rgba(255,255,255,0) 45%, rgba(0,0,0,.18) 52%, rgba(255,255,255,.25)), url("img/y2k/alu.jpg") center / 300px; }
+  .chrome:hover { background: linear-gradient(rgba(255,240,150,.85), rgba(255,215,60,.75)), url("img/y2k/alu.jpg") center / 300px; }
+  .idrow { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 16px; align-items: center; margin-top: 18px; }
+  .idrow .idcard { margin: 0; width: 100%; }
+  .ws { margin: 0; }
+  .ws svg { display: block; width: 100%; height: auto; filter: drop-shadow(4px 10px 8px rgba(0,0,0,.55)); transform: rotate(-4deg); }
+  .ws-t { font: 700 46px var(--cjk); fill: #1d2133; }
+  .ws-s { font: 28px var(--dot); fill: #1d2133; }
+  body.plain .vfd-t { animation: none; transform: translateX(-460px); }
+  @media (max-width: 860px) { .idrow { grid-template-columns: 1fr; } .ws { width: 260px; margin: 0 auto; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<img id="portrait" src="img/portrait-blue.jpg" alt="" style="display:none">
+
+<div class="rig">
+  <!-- ============ plate 1: logo, chrome nav, device ============ -->
+  <header class="plate">
+    <span class="s1" aria-hidden="true"></span><span class="s2" aria-hidden="true"></span>
+    <figure class="snap cam" aria-hidden="true"><img src="img/y2k/seccam.jpg" alt=""><figcaption>you are being remembered</figcaption></figure>
+    <div class="logo-row">
+      <div>
+        <pre class="ascii" id="ascii" aria-hidden="true"></pre>
+        <h1 class="sr">José Manuel Dávila Mancilla</h1>
+        <p class="tagline">personal computing for the 21st century <span class="zh" lang="zh">戴鸿哲</span></p>
+      </div>
+      <div class="views" aria-label="Your visits"><a class="chrome" href="./" style="min-width:0;font-size:12px">← main site</a><span>VISITS ➜</span><span class="lcdbox" id="visits">000001</span></div>
+    </div>
+
+    <nav class="chrome-nav" aria-label="Site">
+      <a class="chrome" href="#welcome">Home<small class="jp">ホーム</small></a>
+      <a class="chrome" href="#research">Research<small class="jp">研究</small></a>
+      <a class="chrome" href="#papers">Papers<small class="jp">論文</small></a>
+      <a class="chrome" href="cv/jose-manuel-davila-mancilla-cv.pdf">CV<small class="jp">履歴書</small></a>
+      <a class="chrome" href="#memory">Photos<small class="jp">写真</small></a>
+      <a class="chrome" href="#places">Map<small class="jp">地図</small></a>
+      <a class="chrome" href="#guestbook">Guestbook<small class="jp">掲示板</small></a>
+    </nav>
+
+    <div class="deck" aria-label="Now playing">
+      <svg class="radio" viewBox="0 0 1047.28 600" role="img" aria-labelledby="radio-t">
+        <title id="radio-t">A car radio whose display shows Manuel's current status. Preset buttons 1 to 6 link to research, papers, photos, map, guestbook and CV; eject plays the ShiftMind demo.</title>
+        <image href="img/y2k/radio.svg" width="1047.28" height="600"/>
+        <g class="vfd">
+          <rect x="308" y="44" width="690" height="186" rx="34" fill="#0c0f0e"/>
+          <rect x="308" y="44" width="690" height="186" rx="34" fill="url(#vfdglass)"/>
+          <image id="radio-face" x="340" y="62" width="150" height="150" preserveAspectRatio="xMidYMid slice" style="image-rendering:pixelated"/>
+          <rect x="340" y="62" width="150" height="150" fill="none" stroke="#7dffd8" stroke-opacity=".5" stroke-width="3"/>
+          <svg x="515" y="66" width="460" height="70" viewBox="0 0 460 70" overflow="hidden"><text id="vfd-l1" class="vfd-t" x="460" y="54">NOW: WRITING THE M.S. THESIS ON CAPTURE INTENT ··· SHIFTMIND DEMO IS UP ··· APPLYING TO THE MIT MEDIA LAB</text></svg>
+          <text class="vfd-s" x="518" y="170">戴鸿哲 · BEIJING <tspan id="clock">--:--</tspan></text>
+          <text class="vfd-s small" x="518" y="208">CH 01 · FM 88.0 SELF</text>
+        </g>
+        <defs><linearGradient id="vfdglass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+          <a href="#research" class="hot" aria-label="research"><rect x="303" y="478" width="101" height="78" rx="10"/><title>research</title></a>
+          <a href="#papers" class="hot" aria-label="papers"><rect x="421" y="478" width="101" height="78" rx="10"/><title>papers</title></a>
+          <a href="#memory" class="hot" aria-label="photos"><rect x="543" y="478" width="101" height="78" rx="10"/><title>photos</title></a>
+          <a href="#places" class="hot" aria-label="map"><rect x="663" y="478" width="101" height="78" rx="10"/><title>map</title></a>
+          <a href="#guestbook" class="hot" aria-label="guestbook"><rect x="783" y="478" width="101" height="78" rx="10"/><title>guestbook</title></a>
+          <a href="cv/jose-manuel-davila-mancilla-cv.pdf" class="hot" aria-label="cv"><rect x="905" y="478" width="101" height="78" rx="10"/><title>cv</title></a>
+          <a href="https://youtu.be/zaEACnPiLCE" class="hot" aria-label="play the ShiftMind demo"><rect x="303" y="380" width="101" height="78" rx="10"/><title>eject: play the demo</title></a>
+      </svg>
+      <p class="presets">presets: <b>1</b> research <b>2</b> papers <b>3</b> photos <b>4</b> map <b>5</b> guestbook <b>6</b> cv · <b>eject</b> demo</p>
+      <div class="cables" aria-hidden="true"></div>
+    </div>
+    <figure class="snap md" aria-hidden="true"><img src="img/y2k/minidisc.jpg" alt=""><figcaption>y2k memory, physical edition</figcaption></figure>
+  </header>
+
+  <div class="led" aria-hidden="true"><span>★ WELCOME TO MY CORNER OF THE WEB ★ THANK YOU FOR VISITING ★ ようこそ ★ PAPERS/ IS OPEN ★ SIGN THE GUESTBOOK ★ NO TRACKERS, NO ADS ★</span></div>
+
+  <!-- ============ plate 2: flyer wall ============ -->
+  <section class="plate wallplate" aria-label="Flyer wall">
+    <span class="s1" aria-hidden="true"></span><span class="s2" aria-hidden="true"></span>
+    <div class="wall">
+      <span class="sticker st-1">NEW! 新着</span>
+      <a class="flyer f-a" href="#research"><img src="img/research/shiftmind-teaser.jpg" alt="ShiftMind interaction concept"><b>shiftmind · smart glasses that remember together</b></a>
+      <a class="flyer txt f-b" href="#papers">papers<br>open!<small>shiftmind pdf · arxiv · doi</small></a>
+      <a class="flyer f-c" href="#research"><img src="img/research/sharing-teaser.jpg" alt="Sharing agent storyboard"><b>ai-mediated sharing</b></a>
+      <a class="flyer f-d" href="#memory"><img src="img/film/00509-000048.jpg" alt="Harbor skyline at dusk"><b>35mm · roll 1</b></a>
+      <a class="flyer f-e crtwrap" href="https://youtu.be/zaEACnPiLCE"><img src="img/y2k/crt.jpg" alt="ShiftMind demo video playing on an old CRT monitor"><span class="screen"><img src="https://i.ytimg.com/vi/zaEACnPiLCE/hqdefault.jpg" alt="" loading="lazy"></span><b>▶ demo streaming now</b></a>
+      <a class="flyer txt f-f" href="#why">media<br>lab<br>2027?</a>
+      <a class="flyer f-g" href="#memory"><img src="img/film/00512-000070.jpg" alt="Film photograph"><b>memory/</b></a>
+      <span class="sticker st-2 jp">人間中心 AI</span>
+    </div>
+  </section>
+
+  <!-- ============ id card ============ -->
+  <div class="idrow">
+  <figure class="ws" aria-label="Handheld showing Manuel's face">
+    <svg viewBox="0 0 960 674" role="img" aria-labelledby="ws-t">
+      <title id="ws-t">A blue WonderSwan Color handheld whose screen shows Manuel's dithered portrait and name.</title>
+      <image href="img/y2k/wonderswan.png" width="960" height="674"/>
+      <!-- screen corners measured from the photo: TL 350,144 · TR 722,240 · BL 246,375 (BR 623,482) -->
+      <g transform="matrix(0.93 0.24 -0.3467 0.77 350 144)">
+        <rect width="400" height="300" fill="#8e9bb0"/>
+        <image id="ws-face" x="22" y="26" width="150" height="176" preserveAspectRatio="xMidYMid slice" style="image-rendering:pixelated"/>
+        <text class="ws-t" x="190" y="70">戴鸿哲</text>
+        <text class="ws-s" x="190" y="112">DÁVILA, J.M.</text>
+        <text class="ws-s" x="190" y="146">LV 25 · BEIJING</text>
+        <text class="ws-s" x="190" y="180">HP ▮▮▮▮▮▮▯▯</text>
+        <text class="ws-s" x="22" y="262">▶ PRESS START TO CONTINUE</text>
+        <rect width="400" height="300" fill="url(#wsglass)"/>
+      </g>
+      <defs><linearGradient id="wsglass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    </svg>
+  </figure>
+  <section class="idcard" aria-label="Member identification">
+    <div class="top"><span>SELF.NETWORK MEMBER IDENTIFICATION</span><span>KEEP ON YOU</span></div>
+    <div class="body">
+      <canvas id="id-face" aria-hidden="true"></canvas>
+      <dl>
+        <dt>Name:</dt><dd>José Manuel Dávila Mancilla</dd>
+        <dt>中文:</dt><dd class="zh" lang="zh">戴鸿哲</dd>
+        <dt>Base:</dt><dd>Beijing, China</dd>
+        <dt>Unit:</dt><dd>Pervasive HCI · Tsinghua</dd>
+        <dt>Class:</dt><dd>M.S. Computer Science</dd>
+        <dt>Origin:</dt><dd>México</dd>
+      </dl>
+      <div class="holo zh" aria-hidden="true">哲</div>
+    </div>
+  </section>
+  </div>
+
+  <!-- ============ content ============ -->
+  <div class="cols">
+    <main class="main" id="main">
+      <section class="box welcome" id="welcome" aria-labelledby="hi">
+        <div class="h"><span>welcome.txt</span><span class="jp">ようこそ</span></div>
+        <div class="in">
+          <h2 id="hi" style="margin:0 0 4px;font-family:Georgia,'Times New Roman',serif;font-size:34px;line-height:1.1">Hi, I'm Manuel.<span class="jp" style="font-size:15px;font-weight:400;color:var(--teal);margin-left:8px">はじめまして</span></h2>
+          <p class="lead">I study how AI can understand people and support them in everyday life.</p>
+          <p>I'm a master's student and graduate research assistant in computer science at Tsinghua University. Previously, I earned my bachelor's degree in Data Science and Mathematics at Tec de Monterrey in Mexico. My work explores human-AI interaction, personal memory and context-aware systems, from smart glasses to AI-mediated communication. I'm interested in AI that helps people extend their abilities while keeping them in control.</p>
+          <div class="btns">
+            <a class="chrome" href="cv/jose-manuel-davila-mancilla-cv.pdf">CV.PDF</a>
+            <a class="chrome" href="https://scholar.google.com/citations?user=bxKi2yYAAAAJ">Scholar</a>
+            <a class="chrome" href="https://github.com/JoseManuelDavilaMancilla">GitHub</a>
+            <a class="chrome" href="https://www.linkedin.com/in/jmanuel-dávila">LinkedIn</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="box" id="updates" aria-labelledby="h-upd">
+        <h2 id="h-upd"><span>updates</span><span class="jp">更新履歴</span></h2>
+        <div class="in">
+          <ul class="log">
+            <li><time datetime="2026-12-02">2026.12.02</time><span>site rebuilt, y2k edition. shiftmind demo video + papers/ added. <span class="new">NEW</span></span></li>
+            <li><time datetime="2026-12">2026.12</time><span>applying to the mit media lab, cyborg psychology first.</span></li>
+            <li><time datetime="2026-10">2026.10</time><span>presented shiftmind at the wearagent workshop, ubicomp/iswc '26, shanghai.</span></li>
+            <li><time datetime="2026">fall 2026</time><span>sole master's-student ta for graduate hci technologies at tsinghua.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="box" id="research" aria-labelledby="h-research">
+        <h2 id="h-research"><span>selected research</span><span class="jp">研究</span></h2>
+        <div class="in"><p class="sub">I work on systems that use context and memory to support people, and on how we evaluate those systems in real situations.</p><article class="research-item frame"><div class="research-kind">Shared memory</div><div class="research-content"><h3>ShiftMind</h3><p>Smart glasses that give frontline service staff a shared memory of returning customers, so context carries across shifts instead of living in one person's head.</p>
+          <figure class="research-figure"><img src="img/research/shiftmind-teaser.jpg" alt="Illustration of a barista wearing ShiftMind glasses. On a customer's first visit the display reads Recognizing, first visit. On a return visit it shows a card: Maria, monthly, oat milk, last served by Sam." loading="lazy"><figcaption>Interaction concept: first visit enrolls the customer, later visits surface a summary card without a query.</figcaption></figure>
+          <figure class="research-video"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/zaEACnPiLCE" title="ShiftMind demo video: shared workforce memory on smart glasses" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption>Demo video: ShiftMind running on smart glasses.</figcaption></figure>
+          <dl class="research-facts">
+            <div><dt>Problem</dt><dd>Staff need returning-customer context while their hands and attention are busy, and existing wearable aids are single-user and reactive.</dd></div>
+            <div><dt>My role</dt><dd>Co-designed and built the system with a teammate: face recognition, speech, LLM-maintained memory and a tool-using analytics agent. When the glasses hardware and phone link proved unstable, I helped scope a laptop-tethered architecture to validate the interaction first.</dd></div>
+            <div><dt>What's new</dt><dd>Identity-anchored memory shared across rotating staff, surfaced proactively, plus spoken analytical questions over team records.</dd></div>
+            <div><dt>Outcome</dt><dd>Started as a course project, open-sourced, presented at the WearAgent Workshop in October 2026.</dd></div>
+          </dl>
+          <p class="detail">Co-first author · UbiComp/ISWC 2026 Companion, WearAgent Workshop</p><p class="research-links"><a href="papers/shiftmind-wearagent2026.pdf">Paper (PDF)</a> <a href="https://doi.org/10.1145/3798063.3839192">DOI</a> <a href="https://youtu.be/zaEACnPiLCE">Video</a></p></div></article>
+        <article class="research-item frame"><div class="research-kind">Human-AI interaction</div><div class="research-content"><h3>AI-mediated online sharing</h3><p>If personal agents can notice moments worth sharing, should they help us share them, and what happens on the receiving end? We designed a bi-directional sharing agent that assists both people in an exchange.</p>
+          <figure class="research-figure"><img src="img/research/sharing-teaser.jpg" alt="Six-panel illustration of the bi-directional sharing agent. Alice photographs her cat drinking coffee; her agent suggests sending it to Bob, who loves pets; Bob's agent surfaces the share with context; Bob's agent drafts a reply he can send with one click; Alice's agent shows that Bob loved it; prior interactions help Alice's agent support her next share." loading="lazy"><figcaption>The full sharing loop: noticing a moment, deciding whom to share with, receiving it with context, replying, and closing the feedback loop.</figcaption></figure>
+          <dl class="research-facts">
+            <div><dt>Problem</dt><dd>Agents that mediate communication affect two people, yet most designs only consider the sender.</dd></div>
+            <div><dt>Design</dt><dd>The agent supports every step of a share. On the sender's side it notices a moment worth sharing and suggests who would enjoy it, based on past conversations. On the recipient's side it explains why the share matters to them, helps draft a reply, and reports the reaction back to the sender, so the next suggestion improves.</dd></div>
+            <div><dt>My role</dt><dd>Proposed the study, helped secure funding, designed the interview guide, co-built two working prototypes (workplace channels and mobile messaging) and co-led the thematic analysis.</dd></div>
+            <div><dt>Method</dt><dd>Workbook interviews (n = 19) and two field deployments: six days in workplace channels with 11 users, four days on mobile with five pairs.</dd></div>
+            <div><dt>Finding</dt><dd>Every participant drew the same line: AI help to start a share was welcome, AI-drafted replies were not, because replies are where people show they care. Recipients judged even responsible AI use once they suspected it.</dd></div>
+          </dl>
+          <p class="detail">Co-first author · Manuscript, planned submission to ACM CSCW</p><p class="research-links"><a href="#academic-contact">Manuscript available on request</a></p></div></article>
+        <article class="research-item frame"><div class="research-kind">Egocentric AI</div><div class="research-content"><h3>EgoIntrospect</h3><p>An egocentric dataset and benchmark for reasoning about what a wearer intends and feels, recorded in user-driven scenarios with self-annotated intentions.</p>
+          <dl class="research-facts">
+            <div><dt>My role</dt><dd>Helped collect data and built data-cleaning pipelines. With a teammate, designed and implemented the Moment of Recording benchmark (Task 1.1): can a vision-language model tell when a wearer starts recording, and what they meant to capture? I now lead the sensor data-alignment team preparing the public release.</dd></div>
+            <div><dt>Finding</dt><dd>Model performance varied sharply from person to person. Capture intent does not generalize across users from visual cues alone.</dd></div>
+          </dl>
+          <p class="detail">Co-author · Under review at CVPR 2027</p><p class="research-links"><a href="https://ego-introspect.github.io/">Project page</a> <a href="https://arxiv.org/abs/2605.17262">Preprint (arXiv)</a></p></div></article>
+        <article class="research-item frame"><div class="research-kind">Master's thesis</div><div class="research-content"><h3>Predicting capture intent</h3><p>Extending the Moment of Recording task with gaze and physiological signals, to find out whether an agent can learn when a particular person would want to keep a moment.</p>
+          <dl class="research-facts">
+            <div><dt>Why</dt><dd>EgoIntrospect showed that intent is personal. This work tests whether behavioral and physiological cues close the gap that video alone leaves.</dd></div>
+          </dl>
+          <p class="detail">Ongoing · Tsinghua University, Pervasive HCI Group (advisors: Prof. Shi Yuanchun, Prof. Wang Yuntao)</p></div></article></div>
+      </section>
+
+      <section class="box" id="papers" aria-labelledby="h-papers">
+        <h2 id="h-papers"><span>papers</span><span class="jp">論文</span></h2>
+        <div class="in"><p class="sub">Full texts where I can share them. † marks equal contribution.</p><ul class="pub-list">
+          <li><span class="pub-authors"><strong>J. M. Dávila Mancilla</strong>†, E. Tjitrahardja†, Y. Wang.</span> <span class="pub-title">ShiftMind: Shared Workforce Memory and Agentic Analysis on Smart Glasses.</span> <span class="pub-venue">UbiComp/ISWC 2026 Companion, WearAgent Workshop.</span> <span class="pub-links"><a href="papers/shiftmind-wearagent2026.pdf">PDF (author's version)</a> <a href="https://doi.org/10.1145/3798063.3839192">DOI</a></span></li>
+          <li><span class="pub-authors">Z. Wang†, C. Liu†, E. Tjitrahardja, Y. Wang, B. Pavlov, F. Gou, <strong>J. M. Dávila Mancilla</strong>, et al.</span> <span class="pub-title">EgoIntrospect: An Egocentric Dataset and Benchmark for User-Centric Internal State Reasoning.</span> <span class="pub-venue">arXiv:2605.17262, 2026. Under review at CVPR 2027.</span> <span class="pub-links"><a href="https://ego-introspect.github.io/">Project page</a> <a href="https://arxiv.org/abs/2605.17262">arXiv</a></span></li>
+          <li><span class="pub-authors">Z. Wang†, <strong>J. M. Dávila Mancilla</strong>†, et al.</span> <span class="pub-title">Exploring AI-Mediated Bi-Directional Assistance for Online Sharing Activities.</span> <span class="pub-venue">Manuscript, planned submission to ACM CSCW.</span> <span class="pub-links"><a href="#academic-contact">Available on request</a></span></li>
+          <li><span class="pub-authors">S. Álvarez-Sandoval, S. Ruelas-Valtierra, <strong>J. M. Dávila Mancilla</strong>, G. Ramírez-Chávez, F. Elizalde-Ramírez.</span> <span class="pub-title">AI-Driven Optimization of Tourist Itineraries Using Genetic and Heuristic Methods.</span> <span class="pub-venue">Artificial Intelligence, COMIA 2026, CCIS 3095, Springer, 2027, pp. 104–119.</span> <span class="pub-links"><a href="https://doi.org/10.1007/978-3-032-37438-7_9">DOI</a></span></li>
+        </ul></div>
+      </section>
+
+      <section class="box" id="next" aria-labelledby="h-next">
+        <h2 id="h-next"><span>what i want to work on next</span><span class="jp">次</span></h2>
+        <div class="in"><p class="sub">The same problem kept showing up across these projects: general-purpose models do not generalize across individuals or social settings.</p><p>I want to build personal agents that hold an individual, multimodal model of the person they serve, drawing on wearable, behavioral and physiological signals, and that use their own uncertainty to decide when to act, when to ask and when to wait.</p>
+<p>The second question is social. When my agent and yours both act for us, how do they resolve clashing models while protecting private data and keeping both people in control? My sharing study suggests the answer has to be measured in authenticity as much as in effort saved.</p></div>
+      </section>
+
+      <section class="box red" id="why" aria-labelledby="h-why">
+        <h2 id="h-why"><span>why the media lab</span><span class="jp">志望理由</span></h2>
+        <div class="in"><p class="sub">First choice: Cyborg Psychology, with Prof. Pat Pataranutaporn.</p><p>Every project I have worked on ends at the same question Cyborg Psychology asks: what happens to people when AI becomes part of how they remember, decide and relate to each other. ShiftMind put shared memory on smart glasses. My sharing study found that people welcome AI help to reach out yet judge each other for AI-written replies, which connects to the group's work on trust and memory, from Wearable Reasoner to AI-induced false memories.</p>
+<p>I would bring wearable and mobile prototyping, experience building multimodal egocentric datasets and benchmarks, and field deployments with real users across cultures. The direction I want to pursue fits the group's work on Large Human Models and digital twins: personal models that learn one person from wearable, behavioral and physiological signals, and studies of whether an agent acting on that model helps the person grow or makes them dependent on it.</p></div>
+      </section>
+
+      <section class="box" id="other" aria-labelledby="h-other">
+        <h2 id="h-other"><span>other work</span><span class="jp">その他</span></h2>
+        <div class="in"><p class="sub">Earlier research, teaching and community projects.</p><ul class="other-list">
+          <li><strong>Teaching assistant, Human-Computer Interaction Technologies</strong> · Tsinghua, Fall 2026. Sole master's-student TA for the graduate course, mentoring teams from framing to live demos.</li>
+          <li><strong>Tourist itinerary optimization</strong> · Tec de Monterrey. Genetic and heuristic methods for itinerary planning. Co-author, COMIA 2026 (Springer CCIS 3095).</li>
+          <li><strong>Casa Monarca migrant shelter</strong> · 2024. Helped build a facial-recognition entry and exit system that replaced error-prone paper records without requiring identity documents.</li>
+          <li><strong>VolTec, FIRST Robotics team 6647</strong> · 2022 to 2023. Programming mentor, taught computer vision for autonomous driving.</li>
+          <li><strong>Industry</strong> · LLM pipeline for legal case intake at Banco Santander, ML deployment pipelines at TCA Software Solutions, HR data and forecasting across 20+ plants at Grupo DeAcero.</li>
+        </ul></div>
+      </section>
+
+      <section class="box" id="memory" aria-labelledby="h-memory">
+        <h2 id="h-memory"><span>memory archive · 35mm</span><span class="jp">写真</span></h2>
+        <div class="in"><p class="sub">four rolls of film. memories someone chose to keep, which is what my research is about. click a frame to enlarge.</p><div class="grid" id="grid"></div></div>
+      </section>
+
+      <section class="box" id="places" aria-labelledby="h-places">
+        <h2 id="h-places"><span>places i have lived</span><span class="jp">地図</span></h2>
+        <div class="in">
+          <pre class="map" id="map" aria-hidden="true"></pre>
+          <table class="route">
+            <tr><td>01</td><td>Braunschweig</td><td>52.27N 10.52E</td><td>childhood</td></tr>
+            <tr><td>02</td><td>Dublin</td><td>53.35N 6.26W</td><td>lived here</td></tr>
+            <tr><td>03</td><td>Puebla</td><td>19.04N 98.21W</td><td>lived here</td></tr>
+            <tr><td>04</td><td>Monterrey</td><td>25.69N 100.32W</td><td>tec de monterrey</td></tr>
+            <tr><td>05</td><td>Shanghai <span class="zh" lang="zh">上海</span></td><td>31.23N 121.47E</td><td>fudan years</td></tr>
+            <tr class="now"><td>06</td><td>Beijing <span class="zh" lang="zh">北京</span></td><td>39.99N 116.32E</td><td>you are here ★</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="box" id="guestbook" aria-labelledby="h-guest">
+        <h2 id="h-guest"><span>guestbook + mail</span><span class="jp">掲示板</span></h2>
+        <div class="in">
+          <div class="mail">
+            <div><span class="k">personal</span><a href="#guestbook" data-contact="personal">enable javascript</a></div>
+            <div><span class="k">university</span><a href="#guestbook" data-contact="university">enable javascript</a></div>
+          </div>
+          <form class="guest" id="guest">
+            <p class="sub" style="margin:10px 0 0">sign the guestbook: it opens your mail app, nothing is stored here.</p>
+            <label class="sr" for="gb">Guestbook message</label>
+            <textarea id="gb" placeholder="hola manuel, found your site through ..."></textarea>
+            <div class="btns"><button class="chrome" type="submit">Sign ►<small class="jp">送信</small></button></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <aside class="side" aria-label="Sidebar">
+      <nav class="leds" aria-label="Quick links">
+        <a href="#updates">NEW <i>更新</i></a>
+        <a href="#research">RESEARCH <i>研究</i></a>
+        <a href="#papers">PAPERS <i>論文</i></a>
+        <a href="#next">NEXT <i>次</i></a>
+        <a href="#why">MEDIA LAB <i>志望</i></a>
+        <a href="#other">OTHER <i>他</i></a>
+      </nav>
+
+      <section class="box" aria-label="Status">
+        <div class="h"><span>status</span><span class="jp">状態</span></div>
+        <img class="keitai" src="img/y2k/startac.jpg" alt="" aria-hidden="true">
+        <div class="in kv">
+          <b>loc</b><span>beijing</span>
+          <b>now</b><span>writing the m.s. thesis</span>
+          <b>lab</b><span>pervasive hci, tsinghua</span>
+          <b>apply</b><span>mit media lab</span>
+        </div>
+      </section>
+
+      <section class="box dark term" aria-label="Ask the machine">
+        <div class="h"><span>ask the machine</span><span class="jp">端末</span></div>
+        <div class="out" id="out" aria-live="polite"><p>type <b style="color:var(--yellow);font-weight:400">help</b> + enter. "/" focuses.</p></div>
+        <form id="cmd" autocomplete="off"><label class="sr" for="cmd-in">Command</label><input id="cmd-in" type="text" placeholder="C:\SELF>" spellcheck="false"></form>
+      </section>
+
+      <section class="box" aria-label="Off the clock">
+        <div class="h"><span>off the clock</span><span class="jp">趣味</span></div>
+        <div class="in">
+          <table class="ps">
+            <tr><td>jiu-jitsu</td><td>RUN</td></tr>
+            <tr><td>35mm film</td><td>RUN</td></tr>
+            <tr><td>mexican food</td><td>RUN</td></tr>
+            <tr><td>es / en / <span class="zh" lang="zh">中文</span></td><td>RUN</td></tr>
+            <tr class="s"><td>piano</td><td>SUSP</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="box collage" aria-label="Collage">
+        <div class="h"><span>collage</span><span id="col-n" class="jp">01</span></div>
+        <canvas id="collage" aria-hidden="true"></canvas>
+        <div class="cap"><span id="col-cap">NOPAL-01</span><span>click ►</span></div>
+      </section>
+
+      <section class="box" aria-label="Influences">
+        <div class="h"><span>influences</span><span class="jp">影響</span></div>
+        <div class="in">
+          <ul class="infl">
+            <li><a href="https://en.wikipedia.org/wiki/Serial_Experiments_Lain">serial experiments lain</a> <i>1998</i></li>
+            <li><a href="https://en.wikipedia.org/wiki/Ghost_in_the_Shell_(1995_film)">ghost in the shell</a> <i>1995</i></li>
+            <li><a href="https://en.wikipedia.org/wiki/Blade_Runner">blade runner</a> <i>1982</i></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="box" aria-label="Buttons">
+        <div class="h"><span>buttons</span><span class="jp">バナー</span></div>
+        <div class="in b88s">
+          <span class="b88 a">HAND<br>CODED</span><span class="b88 b">NO<br>TRACKERS</span>
+          <span class="b88 c">UNDER<br>CONSTR.</span><span class="b88 d">FILM<br>NOT DEAD</span>
+          <span class="b88 e">HECHO EN<br>MÉXICO</span><span class="b88 f">JIU-JITSU<br>ON THE MATS</span>
+        </div>
+      </section>
+
+      <section class="box linkme" aria-label="Link to me">
+        <div class="h"><span>link to me!</span><span class="jp">リンク</span></div>
+        <div class="in">
+          <div class="b88s"><span class="b88 me">DÁVILA.SELF<br>戴鸿哲</span></div>
+          <label class="sr" for="linkcode">Link code</label>
+          <textarea id="linkcode" readonly>&lt;a href="https://josemanueldavilamancilla.github.io/"&gt;dávila.self&lt;/a&gt;</textarea>
+        </div>
+      </section>
+
+      <section class="box" aria-label="Stamps">
+        <div class="h"><span>stamps</span><span class="jp">スタンプ</span></div>
+        <div class="in stamps">
+          <span class="stamp a">i ♥ 35mm</span><span class="stamp b">tacos &gt; everything</span>
+          <span class="stamp c">tapped, not broken</span><span class="stamp d">humans in the loop</span>
+        </div>
+      </section>
+
+      <section class="box" aria-label="Counter">
+        <div class="h"><span>counter</span><span class="jp">カウンタ</span></div>
+        <div class="in counter">your visit no.<br><b id="visits2">000001</b><br>counted in your browser only</div>
+      </section>
+
+      <section class="box" aria-label="Image credits">
+        <div class="h"><span>credits</span><span class="jp">クレジット</span></div>
+        <div class="in">
+          <ul class="credits">
+            <li>rust texture: <a href="https://www.flickr.com/photos/51686021@N07/43794084205">Burnt Pineapple Productions</a>, CC0</li>
+            <li>wall: <a href="https://www.flickr.com/photos/12037949632@N01/69976880">"Old Poster Wall"</a> by Stewart, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+            <li>crt: <a href="https://commons.wikimedia.org/w/index.php?curid=22439802">HP Pavilion v72</a> by Scott A. Miller, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
+            <li>cameras: <a href="https://www.flickr.com/photos/87913776@N00/8362638676">"Security cameras"</a> by futureatlas.com, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+            <li>minidisc: <a href="https://www.flickr.com/photos/8875400@N06/3016075177">"Sony MZ-E1"</a> by DietrichLiao, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+            <li>street: <a href="https://www.flickr.com/photos/111058763@N05/40267876132">"tokyo akihabara street"</a> by nuncloid, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+            <li>keitai: <a href="https://commons.wikimedia.org/w/index.php?curid=165938991">Motorola StarTAC</a> by rfdigitalwpg, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+            <li>car radio: <a href="https://commons.wikimedia.org/wiki/File:AM_FM_radio_with_cassette_player.svg">"AM FM radio with cassette player"</a> by Startright, CC0</li>
+            <li>handheld: <a href="https://commons.wikimedia.org/wiki/File:WonderSwan-Color-Blue-Left.png">WonderSwan Color</a> by Evan Amos, CC0</li>
+            <li>aluminium: <a href="https://commons.wikimedia.org/w/index.php?curid=93856413">"Brushed aluminum"</a> by floydian.pulse, CC0</li>
+            <li>photos cropped, resized, tinted and drawn over. layout and code: mine.</li>
+          </ul>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <footer>
+    <span>© 2026 josé manuel dávila mancilla · beijing · best viewed at 1024×768</span>
+    <span><a href="./">← back to the main site</a> · motion: <button type="button" id="plain-btn" aria-pressed="false">turn off</button></span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(id) { return document.getElementById(id); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  /* your collage images: [{ src: "img/collage/01.jpg", alt: "..." }] */
+  var COLLAGE = [];
+
+  /* ---------- plain / motion ---------- */
+  var plainBtn = $("plain-btn");
+  function setPlain(on) { document.body.classList.toggle("plain", on); plainBtn.setAttribute("aria-pressed", on ? "true" : "false"); plainBtn.textContent = on ? "turn on" : "turn off"; store("plain4", on ? "1" : "0"); }
+  setPlain(store("plain4") === "1" || (store("plain4") === null && reduce));
+  plainBtn.addEventListener("click", function () { setPlain(!document.body.classList.contains("plain")); });
+
+  /* ---------- clock ---------- */
+  function tick() { try { $("clock").textContent = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit" }); } catch (e) {} }
+  tick(); setInterval(tick, 15000);
+
+  /* ---------- ascii logo, stamped into the plate ---------- */
+  var F = { D: "1111010001100011000111110", A: "0111010001111111000110001", V: "1000110001100010101000100", I: "1111100100001000010011111", L: "1000010000100001000011111" };
+  function big(word) {
+    var rows = [];
+    for (var r = 0; r < 5; r++) {
+      var line = "";
+      for (var c = 0; c < word.length; c++) { var g = F[word[c]]; for (var x = 0; x < 5; x++) line += g[r * 5 + x] === "1" ? "8b" : "  "; line += "  "; }
+      rows.push(line.replace(/8b/g, "88"));
+    }
+    return rows.join("\n");
+  }
+  $("ascii").textContent = big("DAVILA");
+
+  /* ---------- dithering ---------- */
+  var BY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  function dither(img, canvas, w, h, dark, light, contrast, fy, box) {
+    canvas.width = w; canvas.height = h;
+    var c = canvas.getContext("2d");
+    var ir = img.naturalWidth / img.naturalHeight, cr = w / h, sw, sh, sx, sy;
+    if (box) { sx = box[0] * img.naturalWidth; sy = box[1] * img.naturalHeight; sw = box[2] * img.naturalWidth; sh = sw / cr; }
+    else if (ir > cr) { sh = img.naturalHeight; sw = sh * cr; sx = (img.naturalWidth - sw) / 2; sy = 0; } else { sw = img.naturalWidth; sh = sw / cr; sx = 0; sy = (img.naturalHeight - sh) * (fy || 0.15); }
+    c.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+    var px = c.getImageData(0, 0, w, h), d = px.data;
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+      var i = (y * w + x) * 4, l = (0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]) / 255;
+      l = Math.min(1, Math.max(0, (l - 0.5) * contrast + 0.5));
+      var col = l > (BY[(y % 4) * 4 + (x % 4)] + 0.5) / 16 ? light : dark;
+      d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = 255;
+    }
+    c.putImageData(px, 0, 0);
+  }
+  var portrait = $("portrait");
+  function faces() {
+    try {
+      // face crops (fractions of the graduation photo): head sits around x .35-.66, y .12-.35
+      var cv1 = document.createElement("canvas"), cv2 = document.createElement("canvas");
+      dither(portrait, cv1, 40, 40, [12, 15, 14], [125, 255, 216], 1.3, 0, [0.33, 0.12, 0.37]);
+      $("radio-face").setAttribute("href", cv1.toDataURL());
+      dither(portrait, cv2, 60, 70, [29, 33, 51], [178, 190, 210], 1.3, 0, [0.3, 0.11, 0.42]);
+      $("ws-face").setAttribute("href", cv2.toDataURL());
+      dither(portrait, $("id-face"), 72, 84, [10, 12, 22], [190, 255, 210], 1.25, 0, [0.28, 0.1, 0.46]);
+    } catch (e) {}
+  }
+  if (portrait.complete && portrait.naturalWidth) faces(); else portrait.addEventListener("load", faces);
+
+  /* ---------- collage: your images, or NOPAL-01 (original pixel mascot) ---------- */
+  var col = $("collage"), colIdx = 0;
+  var NOPAL = [
+    "...........a............", "...........a............", "..........aaa...........", "........ffgggg..........",
+    ".......fgggggggg........", "......ggsgggggsgg.......", "......gvvvvvvvvvg.......", "......gv.vvvv.vvg.......",
+    "......gvvvvvvvvvg.......", "..gg..ggggggggggg..gg...", ".gsgg.gsgggdggsgg.ggsg..", ".ggggggggggdgggggggggg..",
+    "..ggg.ggsgggggsgg.ggg...", "......ggggggggggg.......", "......gsggggdgggg.......", "......ggggggdgggg.......",
+    ".......ggggggggg........", ".....ppppppppppppp......", ".....pdddddddddddp......", "......ppppppppppp.......",
+    "......pdddddddddp.......", ".......ppppppppp........", "........................", "........................"];
+  var NC = { g: "#6fdc5a", d: "#2f6f2a", v: "#2b3f9e", a: "#69f0ff", s: "#ffffff", p: "#d8262f", f: "#ff8ad5" };
+  function drawNopal(frame) {
+    col.width = 192; col.height = 192;
+    var c = col.getContext("2d"), g = c.createLinearGradient(0, 0, 0, 192); g.addColorStop(0, "#1d2133"); g.addColorStop(1, "#2b3f9e"); c.fillStyle = g; c.fillRect(0, 0, 192, 192);
+    for (var y = 0; y < 24; y++) for (var x = 0; x < 24; x++) {
+      var ch = NOPAL[y][x]; if (ch === ".") continue;
+      if (ch === "v" && frame % 2) ch = "a";
+      c.fillStyle = NC[ch]; c.fillRect(x * 8, y * 8, 8, 8);
+    }
+  }
+  function showCollage(i) {
+    if (!COLLAGE.length) { drawNopal(i); $("col-cap").textContent = "NOPAL-01 · original"; return; }
+    var p = COLLAGE[i % COLLAGE.length], im = new Image();
+    im.onload = function () { try { dither(im, col, 176, 220, [20, 24, 60], [217, 241, 255], 1.3); } catch (e) {} };
+    im.src = p.src; $("col-cap").textContent = (p.alt || "fragment").slice(0, 22); $("col-n").textContent = String(i % COLLAGE.length + 1).padStart(2, "0");
+  }
+  showCollage(0);
+  col.parentNode.addEventListener("click", function () { colIdx++; showCollage(colIdx); });
+  if (!reduce) setInterval(function () { if (!COLLAGE.length && !document.body.classList.contains("plain")) drawNopal(++colIdx); }, 1400);
+
+  /* ---------- memory archive (full colour, polaroid-ish) ---------- */
+  var FILM = [
+  {
+    "src": "img/film/00509-000001.jpg",
+    "alt": "City skyline seen from a hillside"
+  },
+  {
+    "src": "img/film/00509-000002.jpg",
+    "alt": "A wall covered with chairs"
+  },
+  {
+    "src": "img/film/00509-000004.jpg",
+    "alt": "A covered street with pedestrians"
+  },
+  {
+    "src": "img/film/00509-000046.jpg",
+    "alt": "Sun setting over a harbor"
+  },
+  {
+    "src": "img/film/00509-000048.jpg",
+    "alt": "Harbor skyline at dusk"
+  },
+  {
+    "src": "img/film/00509-000049.jpg",
+    "alt": "City lights reflected on the water"
+  },
+  {
+    "src": "img/film/00509-000055.jpg",
+    "alt": "A flower stall at night"
+  },
+  {
+    "src": "img/film/00509-000058.jpg",
+    "alt": "A warmly lit street corner at night"
+  },
+  {
+    "src": "img/film/00509-000074.jpg",
+    "alt": "A crowd watching a nighttime celebration"
+  },
+  {
+    "src": "img/film/00510-000002.jpg",
+    "alt": "A city and harbor seen from a hillside"
+  },
+  {
+    "src": "img/film/00510-000005.jpg",
+    "alt": "Mountains and islands in the distance"
+  },
+  {
+    "src": "img/film/00510-000042.jpg",
+    "alt": "Red fireworks above a crowd"
+  },
+  {
+    "src": "img/film/00510-000052.jpg",
+    "alt": "Fireworks in a night sky"
+  },
+  {
+    "src": "img/film/00510-000055.jpg",
+    "alt": "A city street at night"
+  },
+  {
+    "src": "img/film/00510-000068.jpg",
+    "alt": "A boat crossing a harbor"
+  },
+  {
+    "src": "img/film/00511-000039.jpg",
+    "alt": "A garden beside a traditional building"
+  },
+  {
+    "src": "img/film/00511-000054.jpg",
+    "alt": "A golden pavilion beside a pond"
+  },
+  {
+    "src": "img/film/00511-000057.jpg",
+    "alt": "A garden and traditional building"
+  },
+  {
+    "src": "img/film/00511-000059.jpg",
+    "alt": "A view over a city and hills"
+  },
+  {
+    "src": "img/film/00511-000060.jpg",
+    "alt": "Rows of lanterns at a temple"
+  },
+  {
+    "src": "img/film/00512-000048.jpg",
+    "alt": "Visitors in an exhibition space"
+  },
+  {
+    "src": "img/film/00512-000055.jpg",
+    "alt": "A broad public square in black and white"
+  },
+  {
+    "src": "img/film/00512-000061.jpg",
+    "alt": "A historic gate in black and white"
+  },
+  {
+    "src": "img/film/00512-000066.jpg",
+    "alt": "A historic building and gardens in black and white"
+  },
+  {
+    "src": "img/film/00512-000070.jpg",
+    "alt": "Bicycles parked under trees in black and white"
+  }
+];
+  var grid = $("grid"), lastFocus = null;
+  FILM.forEach(function (p, i) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "thumb";
+    b.setAttribute("aria-label", "Open photograph: " + p.alt);
+    var im = document.createElement("img"); im.src = p.src; im.alt = ""; im.loading = "lazy"; b.appendChild(im);
+    var cap = document.createElement("span"); cap.textContent = "No." + String(i + 1).padStart(2, "0"); b.appendChild(cap);
+    b.addEventListener("click", function () { openViewer(p, i); });
+    grid.appendChild(b);
+  });
+  var viewer = document.createElement("div"); viewer.className = "viewer"; viewer.setAttribute("role", "dialog"); viewer.setAttribute("aria-modal", "true"); viewer.setAttribute("aria-label", "Photograph");
+  viewer.innerHTML = '<div class="box"><div class="h"><span id="v-t">photo</span><button type="button" id="v-x" aria-label="Close photograph">close ✕</button></div><img id="v-img" alt=""><div class="in sub" id="v-c" style="margin:0"></div></div>';
+  document.body.appendChild(viewer);
+  function openViewer(p, i) { lastFocus = document.activeElement; $("v-img").src = p.src; $("v-img").alt = p.alt; $("v-t").textContent = "No." + String(i + 1).padStart(2, "0"); $("v-c").textContent = p.alt; viewer.classList.add("open"); $("v-x").focus(); }
+  function closeViewer() { viewer.classList.remove("open"); $("v-img").removeAttribute("src"); if (lastFocus) lastFocus.focus(); }
+  $("v-x").addEventListener("click", closeViewer);
+  viewer.addEventListener("click", function (e) { if (e.target === viewer) closeViewer(); });
+
+  /* ---------- ascii map ---------- */
+  (function () {
+    var W = 72, H = 18, land = [
+      "                                                                        ",
+      "            ..::::::..        .   ....::::::::::::::::::::.....         ",
+      "    ...::::::::::::::::.     ::. ::::::::::::::::::::::::::::::::..     ",
+      "  .::::::::::::::::::::     .::::::::::::::::::::::::::::::::::::::.    ",
+      "     ':::::::::::::::'     .:::::::::::::::::::::::::::::::::::::'      ",
+      "       '::::::::::::'      ::::::::::::::::::::::::::::::::::::'        ",
+      "         ':::::::'        ::::::::::::::::::::::::::::::::::'           ",
+      "           '::::.         ':::::::::::::'::::::::::::::::'  .           ",
+      "             ':::.          ':::::::::'   ':::' ':::'::'   ::.          ",
+      "               '::::.         ':::::'       '     ':.    .::::::.       ",
+      "                .::::::.       ':::'                     ':::::::'      ",
+      "                ':::::::'       '::'                       ':::'        ",
+      "                  ':::::'        ':                                 .   ",
+      "                   ':::'                                       .::::.   ",
+      "                    '::'                                       ':::'    ",
+      "                     ':                                                 ",
+      "                                                                        ",
+      "                                                                        "];
+    var pins = [[52.27, 10.52, "1"], [53.35, -6.26, "2"], [19.04, -98.21, "3"], [25.69, -100.32, "4"], [31.23, 121.47, "5"], [39.99, 116.32, "6"]], marks = {};
+    pins.forEach(function (p) {
+      var y = Math.round((80 - p[0]) / 140 * (H - 1)), x = Math.round((p[1] + 180) / 360 * (W - 1));
+      while (marks[y + "," + x]) y += 1;
+      marks[y + "," + x] = p[2];
+    });
+    var html = "";
+    for (var y = 0; y < H; y++) {
+      for (var x = 0; x < W; x++) { var m = marks[y + "," + x]; html += m ? "<span class='p" + (m === "6" ? " now" : "") + "'>" + (m === "6" ? "★" : m) + "</span>" : land[y][x]; }
+      html += "\n";
+    }
+    $("map").innerHTML = html;
+  })();
+
+  /* ---------- contact + guestbook + counters ---------- */
+  var codes = {
+    personal: [106, 109, 97, 110, 117, 101, 108, 100, 109, 46, 48, 50, 64, 103, 109, 97, 105, 108, 46, 99, 111, 109],
+    university: [100, 97, 105, 104, 122, 50, 53, 64, 109, 97, 105, 108, 115, 46, 116, 115, 105, 110, 103, 104, 117, 97, 46, 101, 100, 117, 46, 99, 110]
+  };
+  function addr(k) { return String.fromCharCode.apply(null, codes[k]); }
+  document.querySelectorAll("[data-contact]").forEach(function (a) {
+    var k = a.getAttribute("data-contact");
+    a.textContent = addr(k).replace("@", " [at] ").replace(/\./g, " [dot] ");
+    a.addEventListener("click", function (e) { e.preventDefault(); window.location.href = "mailto:" + addr(k); });
+  });
+  $("guest").addEventListener("submit", function (e) { e.preventDefault(); window.location.href = "mailto:" + addr("personal") + "?subject=" + encodeURIComponent("guestbook") + "&body=" + encodeURIComponent($("gb").value || ""); });
+  var visits = parseInt(store("visits") || "0", 10) + 1; store("visits", String(visits));
+  $("visits").textContent = $("visits2").textContent = String(visits).padStart(6, "0");
+  $("linkcode").addEventListener("focus", function () { this.select(); });
+
+  /* ---------- ask the machine ---------- */
+  var out = $("out"), input = $("cmd-in");
+  function say(t, you) { var p = document.createElement("p"); if (you) { p.className = "you"; p.textContent = t; } else p.innerHTML = t; out.appendChild(p); out.scrollTop = out.scrollHeight; }
+  function go(id) { var el = $(id); if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
+  var R = {
+    research: ["research", "4 projects on memory, intent and communication."], papers: ["papers", "the shiftmind pdf is open to read."],
+    next: ["next", "what i want to build next."], why: ["why", "why the media lab, cyborg psychology first."], other: ["other", "teaching and earlier work."],
+    photos: ["memory", "25 frames of 35mm."], places: ["places", "6 cities. last stop: beijing."], mail: ["guestbook", "sign the guestbook, it goes to my inbox."],
+    whoami: ["welcome", "you are visitor. i am josé manuel dávila mancilla, 戴鸿哲: i build agents that learn one person and leave them in control."]
+  };
+  var AL = { ls: "help", dir: "help", "?": "help", publications: "papers", film: "photos", memory: "photos", contact: "mail", email: "mail", guestbook: "mail", projects: "research", mit: "why", about: "whoami", home: "whoami", map: "places", hola: "hello", hi: "hello", "你好": "hello", "こんにちは": "hello", cls: "clear" };
+  function run(raw) {
+    var q = raw.trim().toLowerCase(); if (!q) return; say(raw, true); q = AL[q] || q;
+    if (R[q]) { say(R[q][1]); go(R[q][0]); return; }
+    switch (q) {
+      case "help": say("research papers next why other photos places mail cv demo whoami clear"); break;
+      case "cv": say('opening <a href="cv/jose-manuel-davila-mancilla-cv.pdf">cv.pdf</a>'); window.open("cv/jose-manuel-davila-mancilla-cv.pdf", "_blank", "noopener"); break;
+      case "demo": say('opening the <a href="https://youtu.be/zaEACnPiLCE">shiftmind demo</a>'); window.open("https://youtu.be/zaEACnPiLCE", "_blank", "noopener"); break;
+      case "hello": say("hola :) type help."); break;
+      case "nopal": say("NOPAL-01 says: hydrate, stretch, ship the paper."); break;
+      case "clear": out.innerHTML = ""; break;
+      case "sudo": case "sudo su": say("permission denied. you stay in control here, and so do i."); break;
+      default: say("bad command or file name. type help.");
+    }
+  }
+  $("cmd").addEventListener("submit", function (e) { e.preventDefault(); run(input.value); input.value = ""; });
+  document.addEventListener("keydown", function (e) {
+    var tag = document.activeElement && document.activeElement.tagName;
+    if (e.key === "/" && !/INPUT|TEXTAREA/.test(tag)) { e.preventDefault(); input.focus(); }
+    if (e.key === "Escape" && viewer.classList.contains("open")) closeViewer();
+  });
+})();
+</script>
+</body>
+</html>
