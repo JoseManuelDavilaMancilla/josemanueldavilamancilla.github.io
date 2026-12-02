@@ -519,6 +519,12 @@
   .next-body { padding-top: 27px; display: grid; grid-template-columns: 1fr 2fr; gap: 30px; }
   .next-body p { grid-column: 2; font-size: 17px; line-height: 1.65; max-width: 66ch; }
   .next-body p + p { margin-top: -14px; }
+  .pub-list { list-style: none; padding: 0; margin: 0; }
+  .pub-list li { padding: 16px 0 16px calc(33.33% + 10px); border-bottom: 1px solid var(--ink); font-size: 16px; line-height: 1.6; }
+  .pub-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .pub-title { font-weight: 500; }
+  .pub-links { display: inline-flex; gap: 16px; margin-left: 6px; }
+  .pub-links a { font-weight: 500; }
   .other-list { list-style: none; padding: 0; margin: 0; }
   .other-list li { padding: 16px 0; border-bottom: 1px solid var(--ink); font-size: 16px; line-height: 1.6; padding-left: calc(33.33% + 10px); }
   .other-list li:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -540,6 +546,7 @@
     .next-body p { grid-column: 1; }
     .next-body p + p { margin-top: 0; }
     .other-list li { padding-left: 0; }
+    .pub-list li { padding-left: 0; }
     .explore-label { align-items: flex-start; flex-direction: column; gap: 8px; }
     #frame { height: auto; min-height: 0; }
   }
@@ -628,6 +635,7 @@
       <nav class="academic-nav" aria-label="Main navigation">
         <a href="#academic-about">About</a>
         <a href="#academic-research">Research</a>
+        <a href="#academic-papers">Papers</a>
         <a href="cv/jose-manuel-davila-mancilla-cv.pdf">CV</a>
         <a href="#beyond-research">Beyond research</a>
         <a href="#academic-contact">Contact</a>
@@ -669,7 +677,7 @@
             <div><dt>What's new</dt><dd>Identity-anchored memory shared across rotating staff, surfaced proactively, plus spoken analytical questions over team records.</dd></div>
             <div><dt>Outcome</dt><dd>Started as a course project, open-sourced, presented at the WearAgent Workshop in October 2026.</dd></div>
           </dl>
-          <p class="detail">Co-first author · UbiComp/ISWC 2026 Companion, WearAgent Workshop</p><p class="research-links"><a href="https://doi.org/10.1145/3798063.3839192">Paper (DOI)</a></p></div></article>
+          <p class="detail">Co-first author · UbiComp/ISWC 2026 Companion, WearAgent Workshop</p><p class="research-links"><a href="papers/shiftmind-wearagent2026.pdf">Paper (PDF)</a> <a href="https://doi.org/10.1145/3798063.3839192">DOI</a></p></div></article>
         <article class="research-item"><div class="research-kind">Human-AI interaction</div><div class="research-content"><h3>AI-mediated online sharing</h3><p>If personal agents can notice moments worth sharing, should they help us share them, and what happens on the receiving end?</p>
           <dl class="research-facts">
             <div><dt>Problem</dt><dd>Agents that mediate communication affect two people, yet most designs only consider the sender.</dd></div>
@@ -689,6 +697,15 @@
             <div><dt>Why</dt><dd>EgoIntrospect showed that intent is personal. This work tests whether behavioral and physiological cues close the gap that video alone leaves.</dd></div>
           </dl>
           <p class="detail">Ongoing · Tsinghua University, Pervasive HCI Group (advisors: Prof. Shi Yuanchun, Prof. Wang Yuntao)</p></div></article>
+      </section>
+      <section class="academic-section" id="academic-papers" aria-labelledby="papers-title">
+        <div class="section-heading"><h2 id="papers-title">Papers</h2><p>Full texts where I can share them. † marks equal contribution.</p></div>
+        <ul class="pub-list">
+          <li><span class="pub-authors"><strong>J. M. Dávila Mancilla</strong>†, E. Tjitrahardja†, Y. Wang.</span> <span class="pub-title">ShiftMind: Shared Workforce Memory and Agentic Analysis on Smart Glasses.</span> <span class="pub-venue">UbiComp/ISWC 2026 Companion, WearAgent Workshop.</span> <span class="pub-links"><a href="papers/shiftmind-wearagent2026.pdf">PDF (author's version)</a> <a href="https://doi.org/10.1145/3798063.3839192">DOI</a></span></li>
+          <li><span class="pub-authors">Z. Wang†, C. Liu†, E. Tjitrahardja, Y. Wang, B. Pavlov, F. Gou, <strong>J. M. Dávila Mancilla</strong>, et al.</span> <span class="pub-title">EgoIntrospect: An Egocentric Dataset and Benchmark for User-Centric Internal State Reasoning.</span> <span class="pub-venue">arXiv:2605.17262, 2026. Under review at CVPR 2027.</span> <span class="pub-links"><a href="https://arxiv.org/abs/2605.17262">arXiv</a></span></li>
+          <li><span class="pub-authors">Z. Wang†, <strong>J. M. Dávila Mancilla</strong>†, et al.</span> <span class="pub-title">Exploring AI-Mediated Bi-Directional Assistance for Online Sharing Activities.</span> <span class="pub-venue">Manuscript, planned submission to ACM CSCW.</span> <span class="pub-links"><a href="#academic-contact">Available on request</a></span></li>
+          <li><span class="pub-authors">S. Álvarez-Sandoval, S. Ruelas-Valtierra, <strong>J. M. Dávila Mancilla</strong>, G. Ramírez-Chávez, F. Elizalde-Ramírez.</span> <span class="pub-title">AI-Driven Optimization of Tourist Itineraries Using Genetic and Heuristic Methods.</span> <span class="pub-venue">Artificial Intelligence, COMIA 2026, CCIS 3095, Springer, 2027, pp. 104–119.</span> <span class="pub-links"><a href="https://doi.org/10.1007/978-3-032-37438-7_9">DOI</a></span></li>
+        </ul>
       </section>
       <section class="academic-section" id="academic-next" aria-labelledby="next-title">
         <div class="section-heading"><h2 id="next-title">What I want to work on next</h2><p>The same problem kept showing up across these projects: general-purpose models do not generalize across individuals or social settings.</p></div>
