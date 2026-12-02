@@ -541,6 +541,103 @@
   .egg:hover { opacity: 1; } .egg:hover span { background: var(--red); }
   @keyframes eggblink { 50% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .egg span { animation: none; } }
+
+  /* ---------- academic half as a mondrian grid ----------
+     no hairlines: every unit of content is its own cell, separated by the same black
+     gutter (--line) as the composition below. headings are colored fields. */
+  .academic-section {
+    background: transparent; padding: 0;
+    display: grid; gap: var(--line); align-items: start;
+    grid-template-columns: minmax(230px, .78fr) 3fr;
+  }
+  .academic-section > :not(.section-heading) { grid-column: 2; min-width: 0; }
+  .section-heading {
+    grid-column: 1; grid-row: 1; align-self: stretch;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
+    padding: 28px 26px; border-bottom: 0; background: var(--paper);
+  }
+  #academic-research .section-heading { grid-row: 1 / span 4; }
+  .section-heading > * { position: sticky; }
+  .section-heading h2 { top: 96px; font-size: clamp(30px, 3vw, 44px); letter-spacing: -.02em; }
+  .section-heading p { font-size: 15.5px; line-height: 1.55; }
+  #academic-research .section-heading { background: var(--blue); color: var(--paper); justify-content: flex-start; }
+  #academic-research .section-heading h2 { position: sticky; top: 96px; }
+  #academic-papers   .section-heading { background: var(--red); color: var(--paper); }
+  #academic-fit      .section-heading { background: var(--yellow); }
+  #academic-other    .section-heading { background: var(--grey); }
+  #academic-research .section-heading p, #academic-papers .section-heading p { opacity: .92; }
+
+  /* research: each project is a small composition of cells */
+  .research-item {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: dense;
+    gap: var(--line); padding: 0; border: 0;
+  }
+  .research-content { display: contents; }
+  .research-item > *, .research-content > * { grid-column: 1 / -1; margin: 0; min-width: 0; }
+  .research-kind {
+    grid-column: 1 / 4; display: flex; align-items: flex-end; padding: 18px;
+    background: var(--red); color: var(--paper); min-height: 150px;
+  }
+  .research-kind::before { display: none; }
+  .research-item:nth-of-type(2) .research-kind { background: var(--yellow); color: var(--ink); }
+  .research-item:nth-of-type(3) .research-kind { background: var(--paper); color: var(--ink); }
+  .research-item:nth-of-type(3) .research-kind { box-shadow: inset 0 -34px 0 var(--blue); padding-bottom: 50px; }
+  .research-item:nth-of-type(4) .research-kind { background: var(--grey); color: var(--ink); }
+  .research-content > .research-head { grid-column: 4 / -1; background: var(--paper); padding: 26px 28px; }
+  .research-head h3 { font-size: clamp(26px, 2.4vw, 34px); letter-spacing: -.015em; }
+  .research-head p { font-size: 17px; }
+  .research-content > .research-figure { border: 0; background: #fff; }
+  .research-figure figcaption, .research-video figcaption { border-top: var(--line) solid var(--ink); padding: 12px 16px; }
+  .research-content > .research-video { grid-column: 1 / 8; border: 0; align-self: start; }
+  .research-facts {
+    max-width: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--line);
+  }
+  .research-facts div {
+    display: block; background: var(--paper); padding: 20px 22px;
+  }
+  .research-facts div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .research-facts dt { padding: 0 0 8px; }
+  .research-facts dd { max-width: 62ch; }
+  .research-facts div.key { background: var(--white); box-shadow: inset 10px 0 0 var(--red); padding-left: 32px; }
+  .research-item:nth-of-type(2) .research-facts div.key { box-shadow: inset 10px 0 0 var(--yellow); }
+  .research-item:nth-of-type(3) .research-facts div.key { box-shadow: inset 10px 0 0 var(--blue); }
+  .research-content > .research-meta {
+    background: var(--paper); padding: 20px 22px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+  }
+  .research-item:has(.research-video) .research-meta { grid-column: 8 / -1; align-self: stretch; background: var(--yellow); }
+  .research-meta p { margin: 0 !important; max-width: none; }
+  .research-meta .research-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  .research-content .research-links a { margin-right: 0; }
+
+  /* papers, next, fit, other: lists and paragraphs become tiles */
+  .pub-list, .other-list { display: grid; grid-template-columns: 1fr 1fr; gap: var(--line); }
+  .pub-list li, .other-list li { padding: 22px 24px; border: 0; background: var(--paper); }
+  .pub-list li:last-child, .other-list li:last-child { padding-bottom: 22px; }
+  .pub-list li:first-child { background: var(--white); box-shadow: inset 0 10px 0 var(--red); padding-top: 32px; }
+  .pub-list li > span { display: block; }
+  .pub-title { margin: 6px 0 4px; font-size: 17.5px; line-height: 1.4; }
+  .pub-venue { font-size: 14.5px; }
+  .pub-links { margin: 12px 0 0; flex-wrap: wrap; display: flex !important; }
+  .other-list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .next-body { padding: 0; grid-template-columns: 1fr 1fr; gap: var(--line); }
+  .next-body p { grid-column: auto; background: var(--paper); padding: 26px 28px; max-width: none; }
+  .next-body p + p { margin-top: 0; }
+  #academic-next .next-body p:first-child { background: var(--white); box-shadow: inset 0 10px 0 var(--blue); padding-top: 36px; }
+
+  @media (max-width: 780px) {
+    .academic-section { grid-template-columns: 1fr; }
+    .academic-section > :not(.section-heading), .section-heading { grid-column: 1; }
+    #academic-research .section-heading { grid-row: auto; }
+    .section-heading { gap: 14px; }
+    .section-heading > *, #academic-research .section-heading h2 { position: static; }
+    .research-kind, .research-content > .research-head,
+    .research-content > .research-video,
+    .research-item:has(.research-video) .research-meta { grid-column: 1 / -1; }
+    .research-kind { min-height: 72px; }
+    .research-facts, .pub-list, .other-list, .next-body { grid-template-columns: 1fr; }
+    .research-facts div:last-child:nth-child(odd), .other-list li:last-child:nth-child(odd) { grid-column: auto; }
+  }
   #frame { height: max(720px, 90vh); max-width: 1520px; margin: 0 auto; }
   @media (max-width: 780px) {
     .r-head { min-height: 96px; }
@@ -599,7 +696,7 @@
       @keyframes step-aside { to { transform: translateY(calc(-100% - 14px)); visibility: hidden; } }
 
       /* sections and cards rise into place as they enter from below */
-      .section-heading, .research-item, .explore-label,
+      .research-item, .academic-section > :not(.section-heading), .explore-label,
       .rframe > .groupbar, .rframe > .card, .film-photo, .outtakes .ot {
         animation: rise both linear;
         animation-timeline: view();
@@ -678,37 +775,37 @@
       </section>
       <section class="academic-section" id="academic-research" aria-labelledby="research-title">
         <div class="section-heading"><h2 id="research-title">Selected research</h2><p>I work on systems that use context and memory to support people, and on how we evaluate those systems in real situations.</p></div>
-        <article class="research-item"><div class="research-kind">Shared memory</div><div class="research-content"><h3>ShiftMind</h3><p>Smart glasses that give frontline service staff a shared memory of returning customers, so context carries across shifts instead of living in one person's head.</p>
+        <article class="research-item"><div class="research-kind">Shared memory</div><div class="research-content"><div class="research-head"><h3>ShiftMind</h3><p>Smart glasses that give frontline service staff a shared memory of returning customers, so context carries across shifts instead of living in one person's head.</p></div>
           <figure class="research-figure"><img src="img/research/shiftmind-teaser.jpg" alt="Illustration of a barista wearing ShiftMind glasses. On a customer's first visit the display reads Recognizing, first visit. On a return visit it shows a card: Maria, monthly, oat milk, last served by Sam." loading="lazy"><figcaption>Interaction concept: first visit enrolls the customer, later visits surface a summary card without a query.</figcaption></figure>
           <figure class="research-video"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/zaEACnPiLCE" title="ShiftMind demo video: shared workforce memory on smart glasses" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption>Demo video: ShiftMind running on smart glasses.</figcaption></figure>
           <dl class="research-facts">
             <div><dt>Problem</dt><dd>Staff need returning-customer context while their hands and attention are busy, and existing wearable aids are single-user and reactive.</dd></div>
             <div><dt>My role</dt><dd>Co-designed and built the system with a teammate: face recognition, speech, LLM-maintained memory and a tool-using analytics agent. When the glasses hardware and phone link proved unstable, I helped scope a laptop-tethered architecture to validate the interaction first.</dd></div>
             <div><dt>What's new</dt><dd>Identity-anchored memory shared across rotating staff, surfaced proactively, plus spoken analytical questions over team records.</dd></div>
-            <div><dt>Outcome</dt><dd>Started as a course project, open-sourced, presented at the WearAgent Workshop in October 2026.</dd></div>
+            <div class="key"><dt>Outcome</dt><dd>Started as a course project, open-sourced, presented at the WearAgent Workshop in October 2026.</dd></div>
           </dl>
-          <p class="detail">Co-first author · UbiComp/ISWC 2026 Companion, WearAgent Workshop</p><p class="research-links"><a href="papers/shiftmind-wearagent2026.pdf">Paper (PDF)</a> <a href="https://doi.org/10.1145/3798063.3839192">DOI</a> <a href="https://youtu.be/zaEACnPiLCE">Video</a></p></div></article>
-        <article class="research-item"><div class="research-kind">Human-AI interaction</div><div class="research-content"><h3>AI-mediated online sharing</h3><p>If personal agents can notice moments worth sharing, should they help us share them, and what happens on the receiving end? We designed a bi-directional sharing agent that assists both people in an exchange.</p>
+          <div class="research-meta"><p class="detail">Co-first author · UbiComp/ISWC 2026 Companion, WearAgent Workshop</p><p class="research-links"><a href="papers/shiftmind-wearagent2026.pdf">Paper (PDF)</a> <a href="https://doi.org/10.1145/3798063.3839192">DOI</a> <a href="https://youtu.be/zaEACnPiLCE">Video</a></p></div></div></article>
+        <article class="research-item"><div class="research-kind">Human-AI interaction</div><div class="research-content"><div class="research-head"><h3>AI-mediated online sharing</h3><p>If personal agents can notice moments worth sharing, should they help us share them, and what happens on the receiving end? We designed a bi-directional sharing agent that assists both people in an exchange.</p></div>
           <figure class="research-figure"><img src="img/research/sharing-teaser.jpg" alt="Six-panel illustration of the bi-directional sharing agent. Alice photographs her cat drinking coffee; her agent suggests sending it to Bob, who loves pets; Bob's agent surfaces the share with context; Bob's agent drafts a reply he can send with one click; Alice's agent shows that Bob loved it; prior interactions help Alice's agent support her next share." loading="lazy"><figcaption>The full sharing loop: noticing a moment, deciding whom to share with, receiving it with context, replying, and closing the feedback loop.</figcaption></figure>
           <dl class="research-facts">
             <div><dt>Problem</dt><dd>Agents that mediate communication affect two people, yet most designs only consider the sender.</dd></div>
             <div><dt>Design</dt><dd>The agent supports every step of a share. On the sender's side it notices a moment worth sharing and suggests who would enjoy it, based on past conversations. On the recipient's side it explains why the share matters to them, helps draft a reply, and reports the reaction back to the sender, so the next suggestion improves.</dd></div>
             <div><dt>My role</dt><dd>Proposed the study, helped secure funding, designed the interview guide, co-built two working prototypes (workplace channels and mobile messaging) and co-led the thematic analysis.</dd></div>
             <div><dt>Method</dt><dd>Workbook interviews (n = 19) and two field deployments: six days in workplace channels with 11 users, four days on mobile with five pairs.</dd></div>
-            <div><dt>Finding</dt><dd>Every participant drew the same line: AI help to start a share was welcome, AI-drafted replies were not, because replies are where people show they care. Recipients judged even responsible AI use once they suspected it.</dd></div>
+            <div class="key"><dt>Finding</dt><dd>Every participant drew the same line: AI help to start a share was welcome, AI-drafted replies were not, because replies are where people show they care. Recipients judged even responsible AI use once they suspected it.</dd></div>
           </dl>
-          <p class="detail">Co-first author · Manuscript, planned submission to ACM CSCW</p><p class="research-links"><a href="#academic-contact">Manuscript available on request</a></p></div></article>
-        <article class="research-item"><div class="research-kind">Egocentric AI</div><div class="research-content"><h3>EgoIntrospect</h3><p>An egocentric dataset and benchmark for reasoning about what a wearer intends and feels, recorded in user-driven scenarios with self-annotated intentions.</p>
+          <div class="research-meta"><p class="detail">Co-first author · Manuscript, planned submission to ACM CSCW</p><p class="research-links"><a href="#academic-contact">Manuscript available on request</a></p></div></div></article>
+        <article class="research-item"><div class="research-kind">Egocentric AI</div><div class="research-content"><div class="research-head"><h3>EgoIntrospect</h3><p>An egocentric dataset and benchmark for reasoning about what a wearer intends and feels, recorded in user-driven scenarios with self-annotated intentions.</p></div>
           <dl class="research-facts">
             <div><dt>My role</dt><dd>Helped collect data and built data-cleaning pipelines. With a teammate, designed and implemented the Moment of Recording benchmark (Task 1.1): can a vision-language model tell when a wearer starts recording, and what they meant to capture? I now lead the sensor data-alignment team preparing the public release.</dd></div>
-            <div><dt>Finding</dt><dd>Model performance varied sharply from person to person. Capture intent does not generalize across users from visual cues alone.</dd></div>
+            <div class="key"><dt>Finding</dt><dd>Model performance varied sharply from person to person. Capture intent does not generalize across users from visual cues alone.</dd></div>
           </dl>
-          <p class="detail">Co-author · Under review at CVPR 2027</p><p class="research-links"><a href="https://ego-introspect.github.io/">Project page</a> <a href="https://arxiv.org/abs/2605.17262">Preprint (arXiv)</a></p></div></article>
-        <article class="research-item"><div class="research-kind">Master's thesis</div><div class="research-content"><h3>Predicting capture intent</h3><p>Extending the Moment of Recording task with gaze and physiological signals, to find out whether an agent can learn when a particular person would want to keep a moment.</p>
+          <div class="research-meta"><p class="detail">Co-author · Under review at CVPR 2027</p><p class="research-links"><a href="https://ego-introspect.github.io/">Project page</a> <a href="https://arxiv.org/abs/2605.17262">Preprint (arXiv)</a></p></div></div></article>
+        <article class="research-item"><div class="research-kind">Master's thesis</div><div class="research-content"><div class="research-head"><h3>Predicting capture intent</h3><p>Extending the Moment of Recording task with gaze and physiological signals, to find out whether an agent can learn when a particular person would want to keep a moment.</p></div>
           <dl class="research-facts">
             <div><dt>Why</dt><dd>EgoIntrospect showed that intent is personal. This work tests whether behavioral and physiological cues close the gap that video alone leaves.</dd></div>
           </dl>
-          <p class="detail">Ongoing · Tsinghua University, Pervasive HCI Group (advisors: Prof. Shi Yuanchun, Prof. Wang Yuntao)</p></div></article>
+          <div class="research-meta"><p class="detail">Ongoing · Tsinghua University, Pervasive HCI Group (advisors: Prof. Shi Yuanchun, Prof. Wang Yuntao)</p></div></div></article>
       </section>
       <section class="academic-section" id="academic-papers" aria-labelledby="papers-title">
         <div class="section-heading"><h2 id="papers-title">Papers</h2><p>Full texts where I can share them. † marks equal contribution.</p></div>
