@@ -1,252 +1,1476 @@
 <!DOCTYPE html>
 <html lang="en">
+<!--
+  composition no. 7 — mondrian/escher proposal, v2 (after manuel's feedback)
+  ---------------------------------------------------------------------------
+  changes from v1, all from his notes on 2026-10-07:
+  - the big red field is now "work" (not everything is research): it fractures
+    into research / collaborations / projects.
+  - friends + webring removed (his call: he isn't jia with webmaster friends).
+  - new yellow field: "places i love" (beijing, his hometown, and such).
+  - the ascii camera became an "ascii postcards" cell (for now one on-loan
+    piece: the great wall. manuel will draw his own set later). click through.
+  - about strip is alive now: his real off-the-clock facts crawl on hover
+    (cells should be allowed to scroll).
+  - entering a page: the rest of the composition shrinks away and the chosen
+    field flies up to fill the screen (FLIP), then the page fades in inside.
+  provenance: layout grammar = mondrian compositions; metamorphosis strip =
+  escher homage; tape strip = broadway/victory boogie woogie. all copy is
+  manuel's from the live site except the flagged placeholders. NOT deployed.
+  2026-10-11: manuel dropped the generative infinite scroll direction after
+  feel-testing ("lets go to the previous static page"). this file is the
+  static composition again. the scroll engine survives in git history
+  (f7994b4..47e019b) if the direction ever comes back.
+  2026-11-23: scroll choreography, css scroll-driven animations only (no js
+  scroll code): sections, cards and composition cells rise into place as they
+  scroll in, the home nav is sticky, glides and steps aside for the
+  composition, inner-page heads are sticky in .rhead-wrap. see the
+  "scroll choreography" block in the style sheet.
+-->
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>manuel dávila</title>
-  <meta name="description" content="manuel dávila — grad student in beijing, doing research (and mostly failing), shooting film, getting humbled on the mats.">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=jia1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>José Manuel Dávila Mancilla | Human-centered AI</title>
+<meta name="description" content="José Manuel Dávila Mancilla, M.S. student in computer science at Tsinghua University. Research on personal AI agents, wearable memory and AI-mediated communication.">
+<meta property="og:title" content="José Manuel Dávila Mancilla | Human-centered AI">
+<meta property="og:description" content="Research on personal AI agents, wearable memory and AI-mediated communication. Tsinghua University.">
+<meta property="og:image" content="https://josemanueldavilamancilla.github.io/img/research/shiftmind-teaser.jpg">
+<meta property="og:url" content="https://josemanueldavilamancilla.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #d40920;
+    --blue: #135eeb;
+    --yellow: #fac901;
+    --ink: #111111;
+    --paper: #f4f1ea;
+    --white: #fbfaf6;
+    --grey: #dcd7cb;
+    --line: 14px;
+    --round: 0px;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    background: var(--ink);
+    font-family: "Jost", sans-serif;
+    font-weight: 300;
+    color: var(--ink);
+  }
+  html { overflow-x: hidden; scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+  body.locked { overflow: hidden; }
+  ::selection { background: var(--yellow); color: var(--ink); }
+
+  .view { position: fixed; inset: 0; display: none; z-index: 50; background: var(--ink); }
+  .view.active { display: block; opacity: 1; overflow-y: auto; }
+  #view-home.active { overflow: visible; }
+
+  .frame {
+    position: relative;
+    height: 100%;
+    padding: var(--line);
+    transition: grid-template-columns 0.38s cubic-bezier(.2,.85,.25,1), grid-template-rows 0.38s cubic-bezier(.2,.85,.25,1);
+    display: grid;
+    gap: var(--line);
+    grid-template-columns: 1.35fr 1fr 0.72fr 0.95fr;
+    grid-template-rows: 106px 1.05fr 0.95fr 104px;
+  }
+  /* non-static orientation: the hovered field takes room, the rest yields */
+  .frame:has(.c-hi:hover) {
+    grid-template-columns: 1.05fr 0.95fr 0.6fr 1.6fr;
+    grid-template-rows: 308px 0.9fr 0.85fr 104px;
+  }
+
+  .cell {
+    position: relative;
+    background: var(--paper);
+    border-radius: var(--round);
+    overflow: hidden;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cell .label {
+    position: absolute; left: 18px; bottom: 13px;
+    font-size: 15px; font-weight: 400; letter-spacing: 0.03em;
+    z-index: 2;
+  }
+  .cell .hint {
+    position: absolute; left: 18px; bottom: 34px;
+    font-family: "EB Garamond", serif; font-style: italic;
+    font-size: 13.5px; opacity: 0.75; max-width: 88%;
+    z-index: 2;
+  }
+  .cell.red    { background: var(--red);    color: var(--paper); }
+  .cell.blue   { background: var(--blue);   color: var(--paper); }
+  .cell.yellow { background: var(--yellow); color: var(--ink); }
+  .cell.black  { background: var(--ink);    color: var(--paper); }
+  .cell.grey   { background: var(--grey); }
+
+  /* hover subdivision: the field fractures, grout keeps the field's color */
+  .sub {
+    position: absolute; inset: 0;
+    display: grid; gap: 8px; padding: 8px;
+    opacity: 0; transform: scale(1.03);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    pointer-events: none;
+    background: var(--ink);
+  }
+  .cell:hover .sub { opacity: 1; transform: scale(1); }
+  .sub b {
+    display: flex; align-items: flex-end;
+    background: var(--paper);
+    padding: 10px 12px;
+    pointer-events: auto; cursor: pointer;
+    font-weight: 400; font-size: 13px; letter-spacing: 0.02em;
+    color: var(--ink);
+    border-radius: calc(var(--round) / 3);
+  }
+  .cell:hover .solid { opacity: 0; }
+  .solid { transition: opacity 0.15s ease; }
+  .cell:not(.card):hover .label, .cell:not(.card):hover .hint { opacity: 0; }
+  .cell .label, .cell .hint { transition: opacity 0.12s ease; }
+
+  /* ---------- home composition placement ---------- */
+  a.cell, .cell a { color: inherit; text-decoration: none; }
+  .c-name    { grid-column: 1; grid-row: 1; cursor: default; }
+  .c-about   { grid-column: 2 / 4; grid-row: 1; }
+  .c-work    { grid-column: 1; grid-row: 2 / 4; }
+  .c-photo   { grid-column: 2 / 4; grid-row: 2; }
+  .c-diary   { grid-column: 4; grid-row: 2; }
+  .c-places  { grid-column: 4; grid-row: 3; }
+  .c-gallery { grid-column: 2 / 4; grid-row: 3; cursor: pointer; }
+  .c-hi      { grid-column: 4; grid-row: 1; }
+  .c-strip   { grid-column: 1 / 5; grid-row: 4; cursor: default; }
+
+  .c-name { display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 12px 18px; }
+  .c-name .who { font-size: 17px; font-weight: 400; letter-spacing: .03em; }
+  .c-name .cn { font-family: "EB Garamond", serif; }
+  .c-name .name-meaning { font-size: 13px; line-height: 1.35; }
+  .c-name .name-meaning strong { font-weight: 500; }
+
+  /* about strip: his facts crawl on hover (cells may scroll) */
+  .facts { position: absolute; inset: 0; overflow: hidden; }
+  .facts-inner {
+    position: absolute; left: 18px; right: 40%; top: 0;
+    animation: crawl 18s linear infinite;
+    animation-play-state: paused;
+  }
+  .c-about:hover .facts-inner { animation-play-state: running; }
+  .facts p {
+    font-family: "EB Garamond", serif; font-style: italic;
+    font-size: 14px; line-height: 2.1; opacity: 0.85;
+    white-space: nowrap;
+  }
+  .facts .key { font-family: "Jost", sans-serif; font-style: normal; font-size: 11px; letter-spacing: 0.1em; opacity: 0.55; margin-right: 8px; }
+  @keyframes crawl { from { transform: translateY(4px); } to { transform: translateY(-50%); } }
+  .c-about .label { left: auto; right: 18px; }
+  .c-about .scrolldj {
+    position: absolute; right: 18px; top: 11px;
+    font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; opacity: 0.5;
+  }
+
+  /* ascii postcards */
+  .gallery { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .gallery pre {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    font-family: "Apple Braille", ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 6.2px; line-height: 1;
+    color: var(--paper); white-space: pre;
+    transition: opacity 0.28s ease;
+  }
+  .gallery .glabel {
+    padding: 0 14px 12px;
+    font-family: "EB Garamond", serif; font-style: italic;
+    font-size: 12.5px; opacity: 0.75;
+  }
+  .gallery .gcount {
+    position: absolute; top: 11px; right: 13px;
+    font-family: var(--mono); font-size: 9px; opacity: 0.5; letter-spacing: 0.08em;
+  }
+  .gallery.fade pre, .gallery.fade .glabel { opacity: 0; }
+
+  /* say hi: grows into a chat window on hover */
+  .c-hi .chat {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 14px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s ease 0.18s;
+  }
+  .c-hi:hover .chat { opacity: 1; pointer-events: auto; }
+  .c-hi .chat-head {
+    font-family: "EB Garamond", serif; font-style: italic;
+    font-size: 13px; opacity: 0.8;
+  }
+  .c-hi textarea {
+    flex: 1; resize: none; border: 1px solid var(--ink);
+    background: var(--white); outline: none;
+    font-family: "EB Garamond", serif; font-style: italic;
+    font-size: 14px; padding: 8px;
+  }
+  .c-hi .sendrow { display: flex; align-items: center; gap: 8px; }
+  .c-hi .sendbtn {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em;
+    background: var(--ink); color: var(--paper);
+    border: 0; padding: 7px 12px; cursor: pointer;
+  }
+  .c-hi .chatnote { font-family: var(--mono); font-size: 9px; opacity: 0.6; }
+
+  /* ---------- boogie woogie strip ---------- */
+  .strip {
+    position: absolute; inset: 0;
+    display: flex; align-items: flex-end; gap: 7px;
+    padding: 12px 16px;
+  }
+  .bc { position: relative; background: var(--white); flex: 0 0 auto; }
+  .bc[data-tip]:hover::after {
+    content: attr(data-tip);
+    position: absolute; bottom: calc(100% + 10px); left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink); color: var(--paper);
+    font-family: "EB Garamond", serif; font-style: italic;
+    font-size: 13px; line-height: 1.5;
+    padding: 8px 12px; white-space: nowrap;
+    z-index: 30;
+  }
+  .strip .legend {
+    margin-left: auto; align-self: center;
+    font-family: "EB Garamond", serif; font-style: italic;
+    font-size: 12.5px; opacity: 0.6; padding-left: 12px;
+  }
+
+  /* ---------- transition: the composition makes way ---------- */
+  .flyer {
+    position: fixed; z-index: 60; overflow: hidden;
+    transition: all 0.42s cubic-bezier(.2, .85, .25, 1);
+  }
+  .flyer .sub { opacity: 1 !important; transform: none !important; }
+  .cell.ghost { transform: scale(0.5); opacity: 0; }
+  .cell, .cell.ghost { transition: transform 0.35s ease, opacity 0.35s ease; }
+  .view { transition: opacity 0.2s ease; opacity: 0; }
+  .view.active { opacity: 1; }
+
+  /* ---------- inner page frames ---------- */
+  /* the page head sits above the grid, in its own sticky wrapper (see scroll choreography) */
+  .rframe {
+    min-height: calc(100% - 124px);
+    padding: 0 var(--line) var(--line);
+    display: grid;
+    gap: var(--line);
+    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-rows: 52px auto;
+  }
+  .r-head { height: 96px; }
+  .r-head .back {
+    position: absolute; top: 0; left: 0; bottom: 0;
+    display: flex; align-items: center;
+    padding: 0 20px;
+    background: var(--ink); color: var(--paper);
+    font-size: 13px; letter-spacing: 0.04em;
+    cursor: pointer;
+  }
+  .r-head .rtitle {
+    position: absolute; left: 200px; bottom: 12px;
+    font-size: 19px; font-weight: 400; letter-spacing: 0.02em;
+  }
+  .r-head .rintro {
+    position: absolute; right: 20px; top: 10px; bottom: 10px;
+    width: 46%;
+    font-family: "EB Garamond", serif; font-style: italic;
+    font-size: 13px; line-height: 1.55; opacity: 0.85;
+    display: flex; align-items: center;
+  }
+  .r-morph { grid-column: 1 / 3; }
+  .r-morph svg { display: block; width: 100%; height: 100%; background: var(--paper); }
+  .groupbar {
+    grid-column: 1 / 3;
+    background: var(--ink); color: var(--paper);
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em;
+    padding: 8px 14px;
+  }
+
+  .card .label { bottom: auto; top: 18px; left: 22px; font-size: 22px; font-weight: 400; }
+  .card .body {
+    position: absolute; left: 22px; right: 22px; top: 56px;
+    font-family: "EB Garamond", serif; font-style: italic;
+    font-size: 15px; line-height: 1.6; opacity: 0.9; max-width: 60ch;
+  }
+  .card .slots {
+    position: absolute; left: 22px; top: 110px;
+    font-family: "EB Garamond", serif; font-style: italic;
+    font-size: 13.5px; line-height: 1.9; opacity: 0.7;
+  }
+  .card .chiprow {
+    position: absolute; left: 22px; bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em;
+  }
+  .card .sq { width: 13px; height: 13px; display: inline-block; }
+  .card a { color: inherit; }
+  .minheight { min-height: 210px; }
+
+  /* ---------- the places map: an ascii atlas with pins ---------- */
+  .worldmap { position: relative; width: fit-content; margin: 100px auto 30px; }
+  .worldmap pre {
+    font-family: var(--mono); font-size: 14px; line-height: 1.06;
+    color: var(--ink); opacity: 0.8; white-space: pre;
+  }
+  .pin {
+    position: absolute; width: 13px; height: 13px;
+    transform: translate(-50%, -50%);
+    background: var(--pc, var(--ink)); border: 1px solid var(--ink);
+    cursor: pointer; padding: 0; z-index: 2;
+  }
+  .pin:hover { z-index: 5; }
+  .pin .thumb {
+    position: absolute; bottom: calc(100% + 8px); left: 50%;
+    transform: translateX(-50%) scale(0.96);
+    width: 116px; height: 88px; overflow: hidden;
+    border: 1px solid var(--ink); background: var(--white);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .pin:hover .thumb { opacity: 1; transform: translateX(-50%) scale(1); }
+  .pin .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pin.tip-down .thumb { top: calc(100% + 8px); bottom: auto; }
+  .pin .tag {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    font-family: var(--mono); font-size: 9px; letter-spacing: 0.05em;
+    color: var(--ink); background: var(--paper);
+    border: 1px solid var(--ink); padding: 1px 5px;
+    white-space: nowrap; pointer-events: none; z-index: 3;
+  }
+  .pin .tag.right { left: calc(100% + 5px); }
+  .pin .tag.left { right: calc(100% + 5px); }
+  /* the outtakes: failed pictures, kept anyway */
+  .outtakes {
+    position: absolute; left: 22px; right: 22px; top: 116px; bottom: 52px;
+    display: flex; gap: 12px; align-items: flex-start; overflow-x: auto;
+  }
+  .outtakes .ot { position: relative; flex: 0 0 auto; width: 130px; cursor: pointer; }
+  .outtakes .ot img {
+    width: 130px; height: 98px; object-fit: cover; display: block;
+    border: 1px solid var(--ink); background: var(--white);
+  }
+  .outtakes .ot span {
+    display: block; font-family: "EB Garamond", serif; font-style: italic;
+    font-size: 12px; opacity: 0.75; padding-top: 6px;
+  }
+  /* lightbox */
+  #lightbox {
+    position: fixed; inset: 0; z-index: 90;
+    background: rgba(17, 17, 17, 0.94);
+    display: none; align-items: center; justify-content: center;
+    flex-direction: column; gap: 14px; cursor: pointer;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img {
+    max-width: min(82vw, 940px); max-height: 72vh;
+    border: 1px solid var(--paper); background: var(--white);
+  }
+  #lightbox .lbcap {
+    font-family: "EB Garamond", serif; font-style: italic;
+    color: var(--paper); font-size: 15px;
+  }
+  #lightbox .lbhint {
+    font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em;
+    color: var(--paper); opacity: 0.6;
+  }
+
+  /* Film gallery */
+  .film-card { grid-column: 1 / -1; padding: 28px; cursor: default; }
+  .film-card h2 { font-size: 24px; font-weight: 400; }
+  .film-card p { margin: 8px 0 24px; font-size: 16px; line-height: 1.5; }
+  .film-grid { columns: 4; column-gap: 12px; }
+  .film-photo {
+    display: block; width: 100%; padding: 0; margin: 0 0 12px;
+    border: 0; background: var(--ink); cursor: pointer; break-inside: avoid;
+  }
+  .film-photo img { display: block; width: 100%; height: auto; }
+  .film-photo:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
+  .film-preview { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .film-preview .film-photo { margin: 0; }
+  .film-preview img { aspect-ratio: 4 / 3; object-fit: cover; }
+  @media (max-width: 780px) {
+    .film-card { padding: 20px; }
+    .film-grid { columns: 2; }
+    .film-preview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .jump { box-shadow: inset 0 0 0 3px var(--red); }
+
+  /* ---------- toast ---------- */
+  #toast {
+    position: fixed; left: 50%; bottom: 34px; transform: translateX(-50%) translateY(8px);
+    background: var(--ink); color: var(--paper);
+    font-family: "EB Garamond", serif; font-style: italic;
+    font-size: 14px; padding: 10px 18px;
+    opacity: 0; transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none; z-index: 80;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+
+  @media (max-width: 780px) {
+    body { overflow: auto; }
+    .frame {
+      height: auto; min-height: 100%;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 106px 120px 240px 170px 150px 210px 110px 96px;
+    }
+    .c-name    { grid-column: 1 / 3; grid-row: 1; }
+    .c-about   { grid-column: 1 / 3; grid-row: 2; }
+    .c-work    { grid-column: 1 / 3; grid-row: 3; }
+    .c-photo   { grid-column: 1 / 3; grid-row: 4; }
+    .c-places  { grid-column: 1; grid-row: 5; }
+    .c-diary   { grid-column: 2; grid-row: 5; }
+    .c-gallery { grid-column: 1 / 3; grid-row: 6; }
+    .c-hi      { grid-column: 1 / 3; grid-row: 7; }
+    .c-strip   { grid-column: 1 / 3; grid-row: 8; display: block; }
+    .rframe { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .r-head .rintro { display: none; }
+    .r-head .back { bottom: auto; height: 42px; }
+    .r-head .rtitle { left: 20px; bottom: 10px; font-size: 16px; }
+    /* one column, and every block spans it. the !important outranks the inline
+       grid-column:1/3 on some cards, which otherwise opens a zero-width second
+       column and hides the card placed beside them */
+    .rframe > * { grid-column: 1 / -1 !important; }
+    .worldmap pre { font-size: 7px; }
+    .pin .thumb { width: 84px; height: 64px; }
+  }
+
+  /* Academic introduction: the composition continues below the research. */
+  #view-home.active { overflow-y: auto; overflow-x: hidden; }
+  .academic { max-width: 1520px; margin: 0 auto; padding: var(--line) var(--line) 0; }
+  .academic a { color: inherit; text-underline-offset: 4px; }
+  [data-page]:focus-visible, [data-back]:focus-visible { outline: 4px solid var(--yellow); outline-offset: -4px; }
+  .academic a:focus-visible, .academic button:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .academic-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; background: var(--paper); padding: 19px 26px; }
+  .academic-header .brand { font-weight: 500; font-size: 17px; text-decoration: none; }
+  .academic-nav { display: flex; gap: 26px; flex-wrap: wrap; font-size: 15px; }
+  .academic-nav a { text-decoration: none; }
+  .academic-nav a:hover { text-decoration: underline; }
+  .academic-hero { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(250px, .7fr); gap: var(--line); margin-top: var(--line); }
+  .academic-intro { background: var(--paper); padding: clamp(28px, 5vw, 72px); }
+  .eyebrow { display: block; font-family: var(--mono); font-size: 13px; letter-spacing: .09em; text-transform: uppercase; }
+  .academic-intro h1 { font-size: clamp(40px, 5.5vw, 78px); line-height: 1.04; font-weight: 400; letter-spacing: -.035em; max-width: 14ch; margin: 34px 0 25px; }
+  .academic-intro .lead { font-size: clamp(19px, 2vw, 25px); line-height: 1.42; max-width: 43ch; font-weight: 400; }
+  .academic-intro .bio { font-size: 17px; line-height: 1.65; max-width: 67ch; margin-top: 22px; }
+  .academic-links { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 27px; font-size: 16px; font-weight: 400; }
+  .hero-art {
+    position: relative; isolation: isolate; overflow: hidden;
+    background: linear-gradient(rgba(17, 17, 17, .38), rgba(17, 17, 17, .38)),
+      url("img/portrait-blue.jpg") center 25% / cover;
+    display: grid; gap: var(--line); grid-template-columns: 1fr 1.1fr;
+    grid-template-rows: 1.65fr 1.15fr .8fr; min-height: 520px;
+  }
+  .hero-art .photo-block { min-width: 0; min-height: 0; }
+  .hero-art .photo-block:nth-child(1) { background: var(--red); grid-column: 1 / 3; }
+  .hero-art .photo-block:nth-child(2) { background: var(--paper); }
+  .hero-art .photo-block:nth-child(3) { background: var(--blue); }
+  .hero-art .photo-block:nth-child(4) { background: var(--yellow); }
+  .hero-art .photo-block:nth-child(5) { background: var(--paper); }
+  .hero-art img {
+    position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 25%;
+    filter: grayscale(100%); mix-blend-mode: multiply; opacity: .72;
+    transition: filter .25s ease, opacity .25s ease;
+  }
+  .hero-art:hover img, .hero-art img:focus-visible {
+    filter: none; mix-blend-mode: normal; opacity: 1;
+  }
+  .hero-art img:focus-visible { outline: 4px solid var(--white); outline-offset: -4px; }
+  .hero-art img[hidden] { display: none; }
+  .academic-section { background: var(--paper); margin-top: var(--line); padding: clamp(28px, 5vw, 72px); }
+  .section-heading { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; padding-bottom: 29px; border-bottom: 3px solid var(--ink); }
+  .section-heading h2 { font-size: clamp(30px, 3.5vw, 48px); font-weight: 400; line-height: 1.1; }
+  .section-heading p { font-size: 17px; line-height: 1.6; max-width: 60ch; }
+  .research-item { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; padding: 27px 0; border-bottom: 1px solid var(--ink); }
+  .research-item:last-child { border-bottom: 0; padding-bottom: 0; }
+  .research-kind { font-family: var(--mono); font-size: 13px; line-height: 1.5; text-transform: uppercase; letter-spacing: .05em; }
+  .research-kind::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 9px; background: var(--red); }
+  .research-item:nth-of-type(2) .research-kind::before { background: var(--blue); }
+  .research-item:nth-of-type(4) .research-kind::before { background: var(--yellow); }
+  .research-content h3 { font-size: 23px; font-weight: 400; line-height: 1.25; }
+  .research-content p { font-size: 16px; line-height: 1.6; margin-top: 9px; max-width: 66ch; }
+  .research-content .detail { font-size: 14px; }
+  .research-content a { font-weight: 500; }
+  /* unfinished content stays in the file for manuel to fill, hidden from visitors */
+  .todo { display: none !important; }
+  @media (hover: none) { .c-about .scrolldj { display: none; } }
+  a.c-diary { color: inherit; text-decoration: none; }
+  .research-figure { margin: 18px 0 6px; border: 3px solid var(--ink); background: #fff; }
+  .research-figure img { display: block; width: 100%; height: auto; }
+  .research-figure figcaption { font-size: 13px; line-height: 1.5; padding: 8px 12px; border-top: 1px solid var(--ink); background: var(--paper); }
+  .research-facts { margin-top: 16px; display: grid; gap: 10px; max-width: 70ch; }
+  .research-facts div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; }
+  .research-facts dt { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; padding-top: 3px; }
+  .research-facts dd { margin: 0; font-size: 15.5px; line-height: 1.6; }
+  .research-content .research-links a { margin-right: 18px; }
+  .next-body { padding-top: 27px; display: grid; grid-template-columns: 1fr 2fr; gap: 30px; }
+  .next-body p { grid-column: 2; font-size: 17px; line-height: 1.65; max-width: 66ch; }
+  .next-body p + p { margin-top: -14px; }
+  .other-list { list-style: none; padding: 0; margin: 0; }
+  .other-list li { padding: 16px 0; border-bottom: 1px solid var(--ink); font-size: 16px; line-height: 1.6; padding-left: calc(33.33% + 10px); }
+  .other-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .other-list strong { font-weight: 500; }
+  .explore-label { background: var(--yellow); margin-top: var(--line); padding: 26px; display:flex; justify-content:space-between; align-items:baseline; gap:20px; }
+  .explore-label h2 { font-size: 26px; font-weight: 400; }
+  .explore-label p { font-size: 16px; }
+  #frame { height: max(720px, 90vh); max-width: 1520px; margin: 0 auto; }
+  @media (max-width: 780px) {
+    .r-head { min-height: 96px; }
+    .academic-header { align-items: flex-start; flex-direction: column; }
+    .academic-nav { gap: 12px 22px; }
+    .academic-hero { grid-template-columns: 1fr; }
+    .hero-art { min-height: 400px; grid-template-columns: 1fr 1fr; grid-template-rows: 160px 135px 105px; }
+    .academic-intro h1 { margin-top: 24px; }
+    .section-heading, .research-item { grid-template-columns: 1fr; gap: 12px; }
+    .research-facts div { grid-template-columns: 1fr; gap: 2px; }
+    .next-body { grid-template-columns: 1fr; gap: 14px; }
+    .next-body p { grid-column: 1; }
+    .next-body p + p { margin-top: 0; }
+    .other-list li { padding-left: 0; }
+    .explore-label { align-items: flex-start; flex-direction: column; gap: 8px; }
+    #frame { height: auto; min-height: 0; }
+  }
+
+  /* ---------- scroll choreography ----------
+     scroll-linked motion, declared in css only: no scroll listeners, no rAF. it runs on the
+     compositor, scrubs backwards when you scroll up, and needs nothing from the page's js.
+     browsers without scroll timelines, and reduced-motion users, get the static page as was. */
+
+  /* inner pages: the head (back button + title) stays in view while the page scrolls.
+     it lives in .rhead-wrap, a direct child of the scrolling view, so sticky spans the page. */
+  .rhead-wrap {
+    position: sticky; top: 14px; z-index: 20;
+    margin: var(--line) var(--line);
+    box-shadow: 0 -14px 0 0 var(--ink), 0 14px 0 0 var(--ink);
+  }
+  .rframe > * { scroll-margin-top: 138px; }
+
+  /* home: the nav glides to a section instead of jumping */
+  #academic-about, #academic-research, #academic-contact { scroll-margin-top: 91px; }
+  @media (prefers-reduced-motion: no-preference) {
+    #view-home.active { scroll-behavior: smooth; }
+  }
+
+  @media (min-width: 781px) {
+    /* the nav stays with you through the hero and the research... */
+    .academic-header {
+      position: sticky; top: 14px; z-index: 30;
+      box-shadow: 0 -14px 0 0 var(--ink), 0 1px 0 0 var(--ink);
+    }
+    /* ...and "beyond research" lands the composition whole */
+    #beyond-research { scroll-margin-top: -14px; }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+      @keyframes assemble { from { opacity: 0; transform: scale(0.9); } }
+      /* visibility flips only at the end of the range, so the stepped-aside nav
+         also leaves the tab order instead of hiding links that can still be focused */
+      @keyframes step-aside { to { transform: translateY(calc(-100% - 14px)); visibility: hidden; } }
+
+      /* sections and cards rise into place as they enter from below */
+      .section-heading, .research-item, .explore-label,
+      .rframe > .groupbar, .rframe > .card, .film-photo, .outtakes .ot {
+        animation: rise both linear;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+      }
+      /* a waiting card sits 22px low; clip keeps that offset out of the scrollable area,
+         so an inner page does not shorten by a few pixels as its last card settles */
+      .rframe { overflow: clip; }
+      /* the composition assembles as it scrolls in. backwards fill only, so the cells'
+         own transform/opacity transitions (the FLIP ghost) take over once they settle */
+      #frame .cell {
+        animation: assemble backwards linear;
+        animation-timeline: view();
+        animation-range: entry 0% entry 75%;
+      }
+      @media (min-width: 781px) {
+        @supports (timeline-scope: --a) {
+          /* the composition publishes its own timeline and the view re-scopes it, so the nav
+             (not a descendant of the composition) can read it. the nav steps aside as the
+             composition arrives: it navigates by itself. without timeline-scope the nav just stays. */
+          #view-home { timeline-scope: --composition; }
+          #frame { view-timeline: --composition block; }
+          .academic-header {
+            animation: step-aside both linear;
+            animation-timeline: --composition;
+            animation-range: entry 0% entry 45%;
+          }
+        }
+      }
+    }
+  }
+
+</style>
 </head>
 <body>
 
-  <header class="site-chrome">
-    <a class="wordmark" href="index.html">manuel dávila <span class="pn">戴鸿哲</span></a>
-    <nav class="site-nav">
-      <a href="about.html">about</a>
-      <a href="research.html">research</a>
-      <a href="photography.html">photography</a>
-      <a href="friends.html">friends</a>
-    </nav>
-  </header>
+<!-- ============ home: the composition ============ -->
+<section class="view active" id="view-home">
+  <div class="academic">
+    <header class="academic-header">
+      <a class="brand" href="#academic-about">José Manuel Dávila Mancilla</a>
+      <nav class="academic-nav" aria-label="Main navigation">
+        <a href="#academic-about">About</a>
+        <a href="#academic-research">Research</a>
+        <a href="cv/jose-manuel-davila-mancilla-cv.pdf">CV</a>
+        <a href="#beyond-research">Beyond research</a>
+        <a href="#academic-contact">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <section class="academic-hero" id="academic-about" aria-labelledby="intro-title">
+        <div class="academic-intro">
+          <span class="eyebrow">Human-centered AI · Beijing</span>
+          <h1 id="intro-title">Hi, I'm Manuel.</h1>
+          <p class="lead">I study how AI can understand people and support them in everyday life.</p>
+          <p class="bio">I'm a master's student and graduate research assistant in computer science at Tsinghua University. Previously, I earned my bachelor's degree in Data Science and Mathematics at Tec de Monterrey in Mexico. My work explores human-AI interaction, personal memory and context-aware systems, from smart glasses to AI-mediated communication. I'm interested in AI that helps people extend their abilities while keeping them in control.</p>
+          <div class="academic-links" id="academic-contact">
+            <a href="#academic-contact" data-contact="personal">Personal email</a>
+            <a href="#academic-contact" data-contact="university">University email</a>
+            <noscript>Enable JavaScript to use the email links.</noscript>
+            <a href="cv/jose-manuel-davila-mancilla-cv.pdf">CV (PDF)</a>
+            <a href="https://scholar.google.com/citations?user=bxKi2yYAAAAJ">Google Scholar</a>
+            <a href="https://github.com/JoseManuelDavilaMancilla">GitHub</a>
+            <a href="https://www.linkedin.com/in/jmanuel-dávila">LinkedIn</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="photo-block" aria-hidden="true"></div>
+          <div class="photo-block" aria-hidden="true"></div>
+          <div class="photo-block" aria-hidden="true"></div>
+          <div class="photo-block" aria-hidden="true"></div>
+          <div class="photo-block" aria-hidden="true"></div>
+          <img src="img/portrait-blue.jpg" alt="Manuel at graduation" tabindex="0" onerror="this.hidden=true">
+        </div>
+      </section>
+      <section class="academic-section" id="academic-research" aria-labelledby="research-title">
+        <div class="section-heading"><h2 id="research-title">Selected research</h2><p>I work on systems that use context and memory to support people, and on how we evaluate those systems in real situations.</p></div>
+        <article class="research-item"><div class="research-kind">Shared memory</div><div class="research-content"><h3>ShiftMind</h3><p>Smart glasses that give frontline service staff a shared memory of returning customers, so context carries across shifts instead of living in one person's head.</p>
+          <figure class="research-figure"><img src="img/research/shiftmind-teaser.jpg" alt="Illustration of a barista wearing ShiftMind glasses. On a customer's first visit the display reads Recognizing, first visit. On a return visit it shows a card: Maria, monthly, oat milk, last served by Sam." loading="lazy"><figcaption>Interaction concept: first visit enrolls the customer, later visits surface a summary card without a query.</figcaption></figure>
+          <dl class="research-facts">
+            <div><dt>Problem</dt><dd>Staff need returning-customer context while their hands and attention are busy, and existing wearable aids are single-user and reactive.</dd></div>
+            <div><dt>My role</dt><dd>Co-designed and built the system with a teammate: face recognition, speech, LLM-maintained memory and a tool-using analytics agent. When the glasses hardware and phone link proved unstable, I helped scope a laptop-tethered architecture to validate the interaction first.</dd></div>
+            <div><dt>What's new</dt><dd>Identity-anchored memory shared across rotating staff, surfaced proactively, plus spoken analytical questions over team records.</dd></div>
+            <div><dt>Outcome</dt><dd>Started as a course project, open-sourced, presented at the WearAgent Workshop in October 2026.</dd></div>
+          </dl>
+          <p class="detail">Co-first author · UbiComp/ISWC 2026 Companion, WearAgent Workshop</p><p class="research-links"><a href="https://doi.org/10.1145/3798063.3839192">Paper (DOI)</a></p></div></article>
+        <article class="research-item"><div class="research-kind">Human-AI interaction</div><div class="research-content"><h3>AI-mediated online sharing</h3><p>If personal agents can notice moments worth sharing, should they help us share them, and what happens on the receiving end?</p>
+          <dl class="research-facts">
+            <div><dt>Problem</dt><dd>Agents that mediate communication affect two people, yet most designs only consider the sender.</dd></div>
+            <div><dt>My role</dt><dd>Proposed the study, helped secure funding, designed the interview guide, co-built two working prototypes (workplace channels and mobile messaging) and co-led the thematic analysis.</dd></div>
+            <div><dt>Method</dt><dd>Workbook interviews (n = 19) and two field deployments: six days in workplace channels with 11 users, four days on mobile with five pairs.</dd></div>
+            <div><dt>Finding</dt><dd>Every participant drew the same line: AI help to start a share was welcome, AI-drafted replies were not, because replies are where people show they care. Recipients judged even responsible AI use once they suspected it.</dd></div>
+          </dl>
+          <p class="detail">Co-first author · Manuscript, planned submission to ACM CSCW</p></div></article>
+        <article class="research-item"><div class="research-kind">Egocentric AI</div><div class="research-content"><h3>EgoIntrospect</h3><p>An egocentric dataset and benchmark for reasoning about what a wearer intends and feels, recorded in user-driven scenarios with self-annotated intentions.</p>
+          <dl class="research-facts">
+            <div><dt>My role</dt><dd>Helped collect data and built data-cleaning pipelines. With a teammate, designed and implemented the Moment of Recording benchmark (Task 1.1): can a vision-language model tell when a wearer starts recording, and what they meant to capture? I now lead the sensor data-alignment team preparing the public release.</dd></div>
+            <div><dt>Finding</dt><dd>Model performance varied sharply from person to person. Capture intent does not generalize across users from visual cues alone.</dd></div>
+          </dl>
+          <p class="detail">Co-author · Under review at CVPR 2027</p><p class="research-links"><a href="https://arxiv.org/abs/2605.17262">Preprint (arXiv)</a></p></div></article>
+        <article class="research-item"><div class="research-kind">Master's thesis</div><div class="research-content"><h3>Predicting capture intent</h3><p>Extending the Moment of Recording task with gaze and physiological signals, to find out whether an agent can learn when a particular person would want to keep a moment.</p>
+          <dl class="research-facts">
+            <div><dt>Why</dt><dd>EgoIntrospect showed that intent is personal. This work tests whether behavioral and physiological cues close the gap that video alone leaves.</dd></div>
+          </dl>
+          <p class="detail">Ongoing · Tsinghua University, Pervasive HCI Group (advisors: Prof. Shi Yuanchun, Prof. Wang Yuntao)</p></div></article>
+      </section>
+      <section class="academic-section" id="academic-next" aria-labelledby="next-title">
+        <div class="section-heading"><h2 id="next-title">What I want to work on next</h2><p>The same problem kept showing up across these projects: general-purpose models do not generalize across individuals or social settings.</p></div>
+        <div class="next-body">
+          <p>I want to build personal agents that hold an individual, multimodal model of the person they serve, drawing on wearable, behavioral and physiological signals, and that use their own uncertainty to decide when to act, when to ask and when to wait.</p>
+          <p>The second question is social. When my agent and yours both act for us, how do they resolve clashing models while protecting private data and keeping both people in control? My sharing study suggests the answer has to be measured in authenticity as much as in effort saved.</p>
+        </div>
+      </section>
+      <section class="academic-section" id="academic-other" aria-labelledby="other-title">
+        <div class="section-heading"><h2 id="other-title">Other work</h2><p>Earlier research, teaching and community projects.</p></div>
+        <ul class="other-list">
+          <li><strong>Teaching assistant, Human-Computer Interaction Technologies</strong> · Tsinghua, Fall 2026. Sole master's-student TA for the graduate course, mentoring teams from framing to live demos.</li>
+          <li><strong>Tourist itinerary optimization</strong> · Tec de Monterrey. Genetic and heuristic methods for itinerary planning. Co-author, COMIA 2026 (Springer CCIS 3095).</li>
+          <li><strong>Casa Monarca migrant shelter</strong> · 2024. Helped build a facial-recognition entry and exit system that replaced error-prone paper records without requiring identity documents.</li>
+          <li><strong>VolTec, FIRST Robotics team 6647</strong> · 2022 to 2023. Programming mentor, taught computer vision for autonomous driving.</li>
+          <li><strong>Industry</strong> · LLM pipeline for legal case intake at Banco Santander, ML deployment pipelines at TCA Software Solutions, HR data and forecasting across 20+ plants at Grupo DeAcero.</li>
+        </ul>
+      </section>
+      <section class="explore-label" id="beyond-research" aria-labelledby="explore-title"><h2 id="explore-title">Beyond research</h2><p>Photography, places and personal interests.</p></section>
+    </main>
+  </div>
+  <div class="frame" id="frame">
 
-  <!-- 1 · hero ------------------------------------------------------------>
-  <section class="hero" id="hero">
-    <video id="hero-video" autoplay muted loop playsinline poster="" preload="metadata">
-      <source src="video/hero.mov" type="video/quicktime">
-    </video>
-    <div class="hero-overlay"></div>
-    <p class="hero-ph" id="hero-ph"><span class="ph">[ hero video — drop a file at video/hero.mov and this disappears ]</span></p>
-    <div class="hero-controls">
-      <button type="button" class="vid-btn active" data-src="video/hero.mov" data-label="beijing">beijing</button>
-      <button type="button" class="vid-btn" data-src="video/home.mov" data-label="home">home</button>
-      <button type="button" class="vid-btn" data-src="video/mats.mov" data-label="mats">mats</button>
-      <button type="button" class="vid-btn" data-src="video/old-intro.mov" data-label="old intro">old intro</button>
-      <span class="sep">·</span>
-      <button type="button" id="mute-toggle">unmute</button>
+    <div class="cell paper c-name">
+      <span class="who"><span class="cn" lang="zh">戴鸿哲</span></span>
+      <span class="name-meaning"><strong lang="zh">戴</strong> dài · family name</span>
+      <span class="name-meaning"><strong lang="zh">鸿</strong> hóng · vast &nbsp; <strong lang="zh">哲</strong> zhé · wise</span>
     </div>
-  </section>
 
-  <main class="wrap">
-
-    <!-- 1.5 · epigraph (one per visit) ------------------------------------->
-    <p class="epigraph" id="epigraph"></p>
-
-    <!-- 2 · update note --------------------------------------------------->
-    <section class="update-note" id="update">
-      <p class="date-line">july updates, 7·26·26, beijing:</p>
-      <p><span class="ph">[ first short life update goes here — two or three sentences about what this month actually felt like ]</span></p>
-      <p><span class="ph">[ second short life update goes here — what changed since the last time you wrote one of these ]</span></p>
-    </section>
-
-    <!-- 3 · bio card ------------------------------------------------------>
-    <section id="bio">
-      <div class="bio-card">
-        <img class="bio-portrait" src="img/portrait.svg" alt="portrait of manuel dávila (placeholder)">
-        <div class="bio-body">
-          <p>i'm manuel (<span class="pn">戴鸿哲</span>), a grad student at <span class="pn">Tsinghua</span> trying to do research (and mostly failing), learning film one roll at a time, and getting humbled on the mats as often as i can.</p>
-
-          <div class="socials">
-            <a href="https://github.com/JoseManuelDavilaMancilla" aria-label="github">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/in/jmanuel-dávila" aria-label="linkedin">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
-            </a>
-            <a href="mailto:jmanueldm.02@gmail.com" aria-label="email">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm10 8.7L3.6 6v12.4h16.8V6L12 12.7zM4.5 5.5L12 10.9l7.5-5.4h-15z"/></svg>
-            </a>
-          </div>
-
-          <details class="previous" open>
-            <summary>previous stuff i did</summary>
-            <ul>
-              <li>founding data engineer at an insurtech (<span class="pn">Ebel</span>)</li>
-              <li><span class="pn">ML</span> pipelines for steel (<span class="pn">Ternium</span>) and banking (<span class="pn">Santander</span>, <span class="num">~365k hours/year</span> saved)</li>
-              <li>environmental data for the <span class="pn">State of Nuevo León</span></li>
-              <li><span class="pn">BI</span> &amp; people analytics at <span class="pn">Grupo DeAcero</span></li>
-              <li>two <span class="num">SCOPUS</span> papers on logistics optimization with <span class="pn">Prof. Fernando Elizalde Ramírez</span> (<span class="pn">ITESM</span>)</li>
-            </ul>
-          </details>
-        </div>
+    <div class="cell paper c-about" data-page="about">
+      <div class="facts">
+        <div class="facts-inner" id="facts"></div>
       </div>
-    </section>
+      <span class="scrolldj">hover to scroll</span>
+      <span class="label">about</span>
+    </div>
 
-    <!-- 4 · the nopal (hover it) ------------------------------------------>
-    <section class="ascii-block" id="art">
-      <pre class="ascii-art" id="ascii-art">              _
-            _{*}_
-             \|/
-       .--.  |  .--.
-      ( ·· ) | ( ·· )
-       `--'  |  `--'
-         \   |   /
-    .--.  \  |  /  .--.
-   ( ·· )  \ |/  ( ·· )
-    `--'    |    `--'
-            |
-     _______|_______
-    |_______________|</pre>
-      <div id="scramble-tip" aria-hidden="true"></div>
-    </section>
-
-    <!-- 5 · photo strip --------------------------------------------------->
-    <section id="photos">
-      <div class="photo-strip">
-        <figure>
-          <div class="photo-ph"><span class="ph">[ photo — a frame from the current roll ]</span></div>
-          <figcaption><span class="ph">[ caption for it, one line ]</span></figcaption>
-        </figure>
-        <figure>
-          <div class="photo-ph"><span class="ph">[ photo — another frame ]</span></div>
-          <figcaption><span class="ph">[ caption for it, one line ]</span></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- 6 · current thoughts ---------------------------------------------->
-    <section id="thoughts">
-      <div class="card">
-        <p class="sec-title">current thoughts</p>
-        <div class="diary-list">
-          <div class="diary-entry">
-            <p class="ts">july 26th, 2026, beijing</p>
-            <p><span class="ph">[ one sentence about jiu-jitsu — probably something i got wrong on the mats this week ]</span></p>
-          </div>
-          <div class="diary-entry">
-            <p class="ts">july 19th, 2026, beijing</p>
-            <p><span class="ph">[ one sentence about film — what the current roll is teaching me ]</span></p>
-          </div>
-          <div class="diary-entry">
-            <p class="ts">july 12th, 2026, beijing</p>
-            <p><span class="ph">[ one sentence about research failing — and why that's the point ]</span></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7 · questions ----------------------------------------------------->
-    <section id="questions">
-      <div class="card">
-        <p class="sec-title">questions</p>
-        <p class="muted">ask me anything — i usually respond day of.</p>
-        <form class="q-form" id="q-form">
-          <input type="text" id="q-input" placeholder="type a question…" autocomplete="off">
-          <button type="submit">ask</button>
-        </form>
-        <div class="qa-cards">
-          <div class="card qa-card">
-            <p class="q"><span class="ph">[ a question someone actually asked ]</span></p>
-            <p class="a"><span class="ph">[ the answer i gave, one or two sentences ]</span></p>
-          </div>
-          <div class="card qa-card">
-            <p class="q"><span class="ph">[ another question someone actually asked ]</span></p>
-            <p class="a"><span class="ph">[ the answer i gave, one or two sentences ]</span></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- 8 · footer ---------------------------------------------------------->
-  <footer class="site-footer">
-    <div class="inner">
-      <span>not part of a webring yet — maybe soon · press <strong>/</strong> to say hi</span>
-      <span class="links">
-        <a href="mailto:jmanueldm.02@gmail.com">email</a>
-        <a href="https://github.com/JoseManuelDavilaMancilla">github</a>
-        <a href="https://www.linkedin.com/in/jmanuel-dávila">linkedin</a>
+    <div class="cell red c-work" data-page="work">
+      <span class="solid">
+        <span class="hint">selected work, above</span>
+        <span class="label">research</span>
       </span>
     </div>
-  </footer>
 
-  <!-- say-hi modal --------------------------------------------------------->
-  <div class="hi-modal" id="hi-modal" aria-hidden="true">
-    <div class="hi-card">
-      <p class="hi-title">say hi</p>
-      <p>manuel is probably at the gym, the lab, or waiting on a roll at the lab (the other kind).</p>
-      <p><a href="mailto:jmanueldm.02@gmail.com">jmanueldm.02@gmail.com</a></p>
-      <p class="muted">esc to close</p>
+    <div class="cell blue c-photo" data-page="photography">
+      <span class="solid">
+        <span class="hint">film photography</span>
+        <span class="label">photography</span>
+      </span>
+      
+    </div>
+
+    <a class="cell yellow c-diary" href="cv/jose-manuel-davila-mancilla-cv.pdf">
+      <span class="solid">
+        <span class="hint">curriculum vitae</span>
+        <span class="label">cv (pdf)</span>
+      </span>
+    </a>
+
+    <div class="cell blue c-places" data-page="places">
+      <span class="solid">
+        <span class="hint">places and photographs</span>
+        <span class="label">places i love</span>
+      </span>
+      <div class="sub" style="grid-template-columns:1fr 1fr 1fr; grid-template-rows:1fr 1fr;">
+        <b data-scroll="#pl-dublin" style="background:var(--red); color:var(--paper);">dublin</b>
+        <b data-scroll="#pl-braunschweig" style="background:var(--yellow); color:var(--ink);">braunschweig</b>
+        <b data-scroll="#pl-beijing" style="background:var(--red); color:var(--paper);">beijing</b>
+        <b data-scroll="#pl-shanghai" style="background:var(--blue); color:var(--paper);">shanghai</b>
+        <b data-scroll="#pl-monterrey" style="background:var(--blue); color:var(--paper);">monterrey</b>
+        <b data-scroll="#pl-puebla" style="background:var(--yellow); color:var(--ink);">puebla</b>
+      </div>
+    </div>
+
+    <div class="cell black c-gallery">
+      <div class="gallery" id="gallery">
+        <span class="gcount" id="gcount"></span>
+        <pre id="gart"></pre>
+        <span class="glabel" id="glabel"></span>
+      </div>
+    </div>
+
+    <div class="cell paper c-hi">
+      <span class="solid">
+        <span class="hint">get in touch</span>
+        <span class="label">say hi</span>
+      </span>
+      <div class="chat">
+        <div class="chat-head">write an email</div>
+        <textarea id="chatbox" placeholder="type something..."></textarea>
+        <div class="sendrow">
+          <button class="sendbtn" id="sendbtn">send ↗</button>
+          <span class="chatnote" id="chatnote">opens your mail app with the message</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cell paper c-strip">
+      <div class="strip" id="strip" aria-hidden="true"><span class="legend"></span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ work page ============ -->
+<section class="view" id="view-work">
+  <div class="rhead-wrap">
+    <div class="cell paper r-head">
+      <div class="back" data-back>← the composition</div>
+      <span class="rtitle">work</span>
+      <span class="rintro">my research and projects in human-ai interaction, memory and context-aware systems.</span>
     </div>
   </div>
+  <div class="rframe">
+    <div class="r-morph"><svg class="morph" viewBox="0 0 920 52" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
 
-  <script>
-    /* hero: video switcher + mute toggle + placeholder hide */
-    (function () {
-      const vid = document.getElementById("hero-video");
-      const btns = document.querySelectorAll(".vid-btn");
-      const muteBtn = document.getElementById("mute-toggle");
-      const heroPh = document.getElementById("hero-ph");
-      const mq = window.matchMedia("(max-width: 700px)");
+    <div class="groupbar" id="wk-research">research</div>
+    <div class="cell paper card minheight" style="grid-column:1/3;">
+      <span class="label">shiftmind</span>
+      <span class="body">smart glasses for shared workforce memory.</span>
+      <span class="chiprow">
+        <span class="sq" style="background:var(--red)"></span>
+        accepted · ubicomp '26 companion
+        <a href="https://doi.org/10.1145/3798063.3839192" target="_blank" rel="noopener" style="text-decoration:underline;">doi ↗</a>
+      </span>
+    </div>
+    <div class="cell paper card minheight">
+      <span class="label">egocapture</span>
+      <span class="body">research on predicting when someone would choose to capture a moment.</span>
+      <span class="chiprow"><span class="sq" style="background:var(--grey)"></span> in preparation</span>
+    </div>
+    <div class="cell paper card minheight">
+      <span class="label">ai-mediated online sharing</span>
+      <span class="body">how ai can support the people sharing personal content and the people receiving it.</span>
+      <span class="chiprow"><span class="sq" style="background:var(--blue)"></span> manuscript · planned cscw submission</span>
+    </div>
 
-      function relabel() {
-        btns.forEach((b, i) => { b.textContent = mq.matches ? String(i + 1) : b.dataset.label; });
+    <div class="groupbar" id="wk-collaborations">collaborations</div>
+    <div class="cell paper card minheight" style="grid-column:1/3;">
+      <span class="label">egointrospect</span>
+      <span class="body">an egocentric dataset and benchmark for reasoning about user intentions and internal states.</span>
+      <span class="chiprow"><span class="sq" style="background:var(--yellow)"></span> under review · cvpr 2027</span>
+    </div>
+
+    <div class="groupbar" id="wk-projects">projects</div>
+    <div class="cell paper card minheight">
+      <span class="label">this website</span>
+      <span class="body">a personal website inspired by mondrian.</span>
+      <span class="chiprow"><span class="sq" style="background:var(--red)"></span> ongoing</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ places page ============ -->
+<section class="view" id="view-places">
+  <div class="rhead-wrap">
+    <div class="cell paper r-head">
+      <div class="back" data-back>← the composition</div>
+      <span class="rtitle">places i love</span>
+      <span class="rintro">places and photographs.</span>
+    </div>
+  </div>
+  <div class="rframe">
+    <div class="r-morph"><svg class="morph" viewBox="0 0 920 52" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+
+    <div class="cell paper card" id="pl-map" style="grid-column:1/3; min-height:580px;">
+      <span class="label">photo map</span>
+      <span class="body">photographs will be added to the map once their locations are confirmed.</span>
+      <div class="worldmap" id="worldmap"><pre id="worldpre">   180   150W  120W  90W   60W   30W   000   30E   60E   90E   120E  150E  180
+    |     |     |     |     |     |     |     |     |     |     |     |     |
+90N-+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-90N
+    |           . _..::__:  ,-&quot;-&quot;._        |7       ,     _,.__             |
+    |   _.___ _ _&lt;_&gt;`!(._`.`-.    /         _._     `_ ,_/  &#x27;  &#x27;-._.---.-.__|
+    |&gt;.{     &quot; &quot; `-==,&#x27;,._\{  \  / {)      / _ &quot;&gt;_,-&#x27; `                mt-2_|
+60N-+  \_.:--.       `._ )`^-. &quot;&#x27;       , [_/(                       __,/-&#x27; +-60N
+    | &#x27;&quot;&#x27;     \         &quot;    _L        oD_,--&#x27;                )     /. (|   |
+    |          |           ,&#x27;          _)_.\\._&lt;&gt; 6              _,&#x27; /  &#x27;   |
+    |          `.         /           [_/_&#x27;` `&quot;(                &lt;&#x27;}  )      |
+30N-+           \\    .-. )           /   `-&#x27;&quot;..&#x27; `:._          _)  &#x27;       +-30N
+    |    `        \  (  `(           /         `:\  &gt; \  ,-^.  /&#x27; &#x27;         |
+    |              `._,   &quot;&quot;         |           \`&#x27;   \|   ?_)  {\         |
+    |                 `=.---.        `._._       ,&#x27;     &quot;`  |&#x27; ,- &#x27;.        |
+000-+                   |    `-._         |     /          `:`&lt;_|h--._      +-000
+    |                   (        &gt;        .     | ,          `=.__.`-&#x27;\     |
+    |                    `.     /         |     |{|              ,-.,\     .|
+    |                     |   ,&#x27;           \   / `&#x27;            ,&quot;     \     |
+30S-+                     |  /              |_&#x27;                |  __  /     +-30S
+    |                     | |                                  &#x27;-&#x27;  `-&#x27;   \.|
+    |                     |/                                         &quot;    / |
+    |                     \.                                             &#x27;  |
+60S-+                                                                       +-60S
+    |                      ,/            ______._.--._ _..---.---------._   |
+    |     ,-----&quot;-..?----_/ )      __,-&#x27;&quot;             &quot;                  (  |
+    |-.._(                  `-----&#x27;                                       `-|
+90S-+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-90S
+    Map 1998 Matthew Thomas.|Freely usable as long as this|line is included.|</pre></div>
+      <span class="chiprow"><span class="sq" style="background:var(--red)"></span>dublin&nbsp;&nbsp;<span class="sq" style="background:var(--yellow)"></span>braunschweig&nbsp;&nbsp;<span class="sq" style="background:var(--red)"></span>beijing&nbsp;&nbsp;<span class="sq" style="background:var(--blue)"></span>shanghai&nbsp;&nbsp;<span class="sq" style="background:var(--blue)"></span>monterrey&nbsp;&nbsp;<span class="sq" style="background:var(--yellow)"></span>puebla&nbsp;&nbsp;<span style="opacity:.6">map: matthew thomas, 1998</span></span>
+    </div>
+
+    <section class="cell paper film-card" aria-labelledby="places-film-title">
+      <h2 id="places-film-title">film photographs</h2>
+      <p>A selection from my rolls.</p>
+      <div class="film-preview" id="places-film"></div>
+    </section>
+
+    <div class="cell paper card minheight" id="pl-beijing" style="grid-column:1/3; min-height:260px;">
+      <span class="label">beijing <span style="font-family:'EB Garamond',serif;">北京</span></span>
+      <span class="body">where i live now.</span>
+      <span class="slots todo">if you're ever in beijing:<br>[ add recommendations ]</span>
+      <span class="chiprow"><span class="sq" style="background:var(--red)"></span> current city</span>
+    </div>
+    <div class="cell paper card minheight" id="pl-monterrey">
+      <span class="label">monterrey</span>
+      <span class="body">where i studied at tec de monterrey.</span>
+      <span class="slots todo">if you're ever in monterrey:<br>[ add recommendations ]</span>
+      <span class="chiprow"><span class="sq" style="background:var(--blue)"></span> roots</span>
+    </div>
+    <div class="cell paper card minheight" id="pl-dublin">
+      <span class="label">dublin</span>
+      <span class="body todo">[ add a description ]</span>
+      <span class="slots todo">if you're ever in dublin:<br>[ add recommendations ]</span>
+      <span class="chiprow"><span class="sq" style="background:var(--red)"></span> lived here</span>
+    </div>
+    <div class="cell paper card minheight" id="pl-braunschweig">
+      <span class="label">braunschweig</span>
+      <span class="body todo">[ add a description ]</span>
+      <span class="slots todo">if you're ever in braunschweig:<br>[ add recommendations ]</span>
+      <span class="chiprow"><span class="sq" style="background:var(--yellow)"></span> childhood</span>
+    </div>
+    <div class="cell paper card minheight" id="pl-shanghai">
+      <span class="label">shanghai <span style="font-family:'EB Garamond',serif;">上海</span></span>
+      <span class="body todo">[ add a description ]</span>
+      <span class="slots todo">if you're ever in shanghai:<br>[ add recommendations ]</span>
+      <span class="chiprow"><span class="sq" style="background:var(--blue)"></span> fudan years</span>
+    </div>
+    <div class="cell paper card minheight" id="pl-puebla">
+      <span class="label">puebla</span>
+      <span class="body todo">[ add a description ]</span>
+      <span class="slots todo">if you're ever in puebla:<br>[ add recommendations ]</span>
+      <span class="chiprow"><span class="sq" style="background:var(--yellow)"></span> lived here</span>
+    </div>
+    <div class="cell paper card minheight todo">
+      <span class="label">[ the next place ]</span>
+      <span class="body">[ add a place ]</span>
+      <span class="chiprow"><span class="sq" style="background:var(--grey)"></span> someday</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ photography page ============ -->
+<section class="view" id="view-photography">
+  <div class="rhead-wrap">
+    <div class="cell paper r-head">
+      <div class="back" data-back>← the composition</div>
+      <span class="rtitle">photography</span>
+      <span class="rintro">film photography.</span>
+    </div>
+  </div>
+  <div class="rframe">
+    <div class="r-morph"><svg class="morph" viewBox="0 0 920 52" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+
+    <section class="cell paper film-card" id="ph-keepers" aria-labelledby="film-title">
+      <h2 id="film-title">film photographs</h2>
+      <p>A selection from four rolls. Select a photograph to view it larger.</p>
+      <div class="film-grid" id="film-gallery"></div>
+    </section>
+    <div class="cell paper card todo" id="ph-outtakes" style="grid-column:1/3; min-height:150px;">
+      <span class="label">outtakes</span>
+      <span class="body">No outtakes selected yet.</span>
+      <div class="outtakes" id="outtakes"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ current thoughts page ============ -->
+<section class="view" id="view-diary">
+  <div class="rhead-wrap">
+    <div class="cell paper r-head">
+      <div class="back" data-back>← the composition</div>
+      <span class="rtitle">current thoughts</span>
+      <span class="rintro">notes and updates.</span>
+    </div>
+  </div>
+  <div class="rframe">
+    <div class="r-morph"><svg class="morph" viewBox="0 0 920 52" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+
+    <div class="cell paper card minheight" id="th-1" style="grid-column:1/3;">
+      <span class="label">diary i</span>
+      <span class="body">[ add an entry ]</span>
+      <span class="chiprow"><span class="sq" style="background:var(--yellow)"></span> now</span>
+    </div>
+    <div class="cell paper card minheight" id="th-2" style="grid-column:1/3;">
+      <span class="label">diary ii</span>
+      <span class="body">[ add an entry ]</span>
+      <span class="chiprow"><span class="sq" style="background:var(--blue)"></span> simmering</span>
+    </div>
+    <div class="cell paper card minheight" id="th-3" style="grid-column:1/3;">
+      <span class="label">diary iii</span>
+      <span class="body">[ add an entry ]</span>
+      <span class="chiprow"><span class="sq" style="background:var(--red)"></span> stuck on it</span>
+    </div>
+  </div>
+</section>
+
+<div id="lightbox">
+  <img id="lbimg" alt="">
+  <span class="lbcap" id="lbcap"></span>
+  <span class="lbhint">click anywhere to come back</span>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  // Keep full addresses out of the static HTML; construct mail links on activation.
+  var contactCodes = {
+    personal: [106, 109, 97, 110, 117, 101, 108, 100, 109, 46, 48, 50, 64, 103, 109, 97, 105, 108, 46, 99, 111, 109],
+    university: [100, 97, 105, 104, 122, 50, 53, 64, 109, 97, 105, 108, 115, 46, 116, 115, 105, 110, 103, 104, 117, 97, 46, 101, 100, 117, 46, 99, 110]
+  };
+  function contactAddress(key) {
+    return String.fromCharCode.apply(null, contactCodes[key]);
+  }
+  document.querySelectorAll("[data-contact]").forEach(function (link) {
+    var key = link.getAttribute("data-contact");
+    link.textContent = contactAddress(key).replace("@", " [at] ").replace(/\./g, " [dot] ");
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      window.location.href = "mailto:" + contactAddress(key);
+    });
+  });
+
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function say(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2800);
+  }
+
+  /* ---------- about facts (his real off-the-clock list, crawls on hover) ---------- */
+  var facts = [
+    ["jiu-jitsu", "training brazilian jiu-jitsu"],
+    ["roots", "mexican food"],
+    ["piano", "lapsed, working on it"],
+    ["club", "geostats maps + the data science club"],
+    ["languages", "español (native) · english (c2) · 中文 (hsk 4)"],
+    ["credentials", "snowpro associate + 11 more"]
+  ];
+  var fi = document.getElementById("facts");
+  var html = "";
+  for (var rep = 0; rep < 2; rep++) {
+    facts.forEach(function (f) {
+      html += "<p><span class='key'>" + f[0] + "</span>" + f[1] + "</p>";
+    });
+  }
+  fi.innerHTML = html;
+
+  /* ---------- ascii postcards ---------- */
+  var postcards = [
+    {
+      /* prebuilt: ascii.co.uk /art/wall by Dave Flanagan, on loan until manuel draws his own */
+      label: "the great wall",
+      fs: "7px",
+      art: String.raw`
+                       /9                          6\
+                     // |                          | \\
+                   //   |                          |   \\
+                 //     |                          |     \\
+               //     __|__                        |       \\
+             //      |__X__|                     __|__       \\
+___________//___________________________________|__X__|________\\____________
+|_____|_____|_____|_____|_____|_____|_____|_____|#####|_____|_____|_____|____
+___|_____|_____|_____|_____|_____|_____|_____|_____|_____|_____|_____|_____|_
+|_____|_____|_____|_____|_____|_____|_____|_____|_____|_____|_____|_____|____
+___|_____|_____|_____|_____|_____|_____|_____|_____|_____|_____|_____|_____|_
+|_____|_____|_____|_____|_____|_____|_____|_____|_____|_____|_____|_____|____
+___|_____|_____|_____|_____|_____|_____|_____|_____|_____|_____|_____|_____|_`
+    },
+  ];
+  var gArt = document.getElementById("gart");
+  var gLabel = document.getElementById("glabel");
+  var gCount = document.getElementById("gcount");
+  var gallery = document.getElementById("gallery");
+  var gIdx = 0, gTimer = null;
+  function showCard(i) {
+    gIdx = (i + postcards.length) % postcards.length;
+    gCount.textContent = (gIdx + 1) + " / " + postcards.length;
+    gallery.classList.add("fade");
+    setTimeout(function () {
+      gArt.textContent = postcards[gIdx].art;
+      gLabel.textContent = postcards[gIdx].label;
+      gArt.style.fontSize = postcards[gIdx].fs || "6.2px";
+      gallery.classList.remove("fade");
+    }, 280);
+  }
+  showCard(0);
+  gTimer = setInterval(function () { showCard(gIdx + 1); }, 12000);
+  gallery.parentElement.addEventListener("click", function () {
+    clearInterval(gTimer);
+    showCard(gIdx + 1);
+    gTimer = setInterval(function () { showCard(gIdx + 1); }, 12000);
+  });
+  /* dev hook: jump straight to a card (0-indexed), auto-rotation off */
+  window.__card = function (i) { clearInterval(gTimer); showCard(i); };
+
+  /* ---------- boogie woogie diary strip ---------- */
+  var strip = document.getElementById("strip");
+  var legend = strip.querySelector(".legend");
+  var palette = { p: "#fbfaf6", g: "#dcd7cb", k: "#111111", r: "#d40920", b: "#135eeb", y: "#fac901" };
+  var cells = [
+    { c: "p", w: 26, h: 46 },
+    { c: "g", w: 18, h: 30 },
+    { c: "k", w: 12, h: 40 },
+    { c: "y", w: 30, h: 46 },
+    { c: "p", w: 16, h: 24 },
+    { c: "r", w: 22, h: 44 },
+    { c: "g", w: 14, h: 34 },
+    { c: "p", w: 26, h: 28 },
+    { c: "b", w: 18, h: 46 },
+    { c: "k", w: 10, h: 22 },
+    { c: "g", w: 24, h: 40 },
+    { c: "p", w: 16, h: 30 }
+  ];
+  cells.forEach(function (cfg) {
+    var d = document.createElement("div");
+    d.className = "bc";
+    d.style.background = palette[cfg.c];
+    d.style.width = cfg.w + "px";
+    d.style.height = cfg.h + "px";
+    strip.insertBefore(d, legend);
+  });
+
+  /* ---------- escher metamorphosis strips ---------- */
+  var NS = "http://www.w3.org/2000/svg";
+  document.querySelectorAll("svg.morph").forEach(function (svg) {
+    var n = 46, w = 920, step = w / n;
+    var accent = { 10: palette.r, 21: palette.b, 33: palette.y, 40: palette.k };
+    for (var i = 0; i < n; i++) {
+      var t = i / (n - 1);
+      var bw, bh, fill;
+      if (t < 0.34) { bw = 18; bh = 18; fill = (i % 7 === 3) ? palette.g : palette.k; }
+      else if (t < 0.68) {
+        var u = (t - 0.34) / 0.34;
+        bw = 18 - 14 * u; bh = 34; fill = palette.k;
+      } else {
+        var seed = Math.sin(i * 12.9898) * 43758.5453;
+        var r = seed - Math.floor(seed);
+        bw = 3.5; bh = 12 + 24 * r; fill = palette.k;
       }
-      mq.addEventListener ? mq.addEventListener("change", relabel) : mq.addListener(relabel);
-      relabel();
+      if (accent[i] && t >= 0.1) { fill = accent[i]; }
+      var rect = document.createElementNS(NS, "rect");
+      rect.setAttribute("x", (i * step + (step - bw) / 2).toFixed(1));
+      rect.setAttribute("y", ((52 - bh) / 2).toFixed(1));
+      rect.setAttribute("width", bw.toFixed(1));
+      rect.setAttribute("height", bh.toFixed(1));
+      rect.setAttribute("fill", fill);
+      svg.appendChild(rect);
+    }
+  });
 
-      vid.addEventListener("canplay", () => { if (heroPh) heroPh.style.display = "none"; });
+  /* ---------- the places map + the outtakes ---------- */
+  /* manuel: drop real scans in img/places/ and put the path in img below.
+     x/y are percent positions on the ascii map (calibrated to its grid).
+     the three entries now are placeholders — curate freely, that is the point. */
+  var MAP_PHOTOS = [
+    { img: "", city: "braunschweig", color: "yellow", x: 53.9, y: 26.9, side: "right", tip: "down",
+      title: "braunschweig — [ scan to come ]", note: "childhood" },
+    { img: "", city: "dublin", color: "red",    x: 49.7, y: 26.4, side: "left", tip: "up",
+      title: "dublin — [ scan to come ]", note: "[ manuel: one line ]" },
+    { img: "", city: "beijing", color: "red",    x: 80.7, y: 32.8, side: "left", tip: "up",
+      title: "beijing — [ scan to come ]", note: "beijing" },
+    { img: "", city: "shanghai", color: "blue",  x: 82.0, y: 36.9, side: "right", tip: "down",
+      title: "shanghai — [ scan to come ]", note: "the fudan years" },
+    { img: "", city: "monterrey", color: "blue",  x: 25.9, y: 39.5, side: "right", tip: "up",
+      title: "monterrey — [ scan to come ]", note: "monterrey" },
+    { img: "", city: "puebla", color: "yellow",  x: 26.4, y: 42.7, side: "left", tip: "down",
+      title: "puebla — [ scan to come ]", note: "[ manuel: one line ]" }
+  ];
+  var OUTTAKES = [];
+  function phSVG(t) {
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="180">' +
+      '<rect width="240" height="180" fill="#fbfaf6"/>' +
+      '<rect x="6" y="6" width="228" height="168" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="6 5"/>' +
+      '<text x="120" y="95" font-family="monospace" font-size="14" fill="#111111" text-anchor="middle" opacity="0.65">' + t + '</text></svg>';
+    return "data:image/svg+xml;utf8," + encodeURIComponent(s);
+  }
+  var lightbox = document.getElementById("lightbox");
+  function openLightbox(src, cap) {
+    document.getElementById("lbimg").src = src;
+    document.getElementById("lbcap").textContent = cap;
+    lightbox.classList.add("open");
+    document.body.classList.add("locked");
+  }
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    document.body.classList.remove("locked");
+  }
+  var FILM_PHOTOS = [
+  {
+    "src": "img/film/00509-000001.jpg",
+    "alt": "City skyline seen from a hillside"
+  },
+  {
+    "src": "img/film/00509-000002.jpg",
+    "alt": "A wall covered with chairs"
+  },
+  {
+    "src": "img/film/00509-000004.jpg",
+    "alt": "A covered street with pedestrians"
+  },
+  {
+    "src": "img/film/00509-000046.jpg",
+    "alt": "Sun setting over a harbor"
+  },
+  {
+    "src": "img/film/00509-000048.jpg",
+    "alt": "Harbor skyline at dusk"
+  },
+  {
+    "src": "img/film/00509-000049.jpg",
+    "alt": "City lights reflected on the water"
+  },
+  {
+    "src": "img/film/00509-000055.jpg",
+    "alt": "A flower stall at night"
+  },
+  {
+    "src": "img/film/00509-000058.jpg",
+    "alt": "A warmly lit street corner at night"
+  },
+  {
+    "src": "img/film/00509-000074.jpg",
+    "alt": "A crowd watching a nighttime celebration"
+  },
+  {
+    "src": "img/film/00510-000002.jpg",
+    "alt": "A city and harbor seen from a hillside"
+  },
+  {
+    "src": "img/film/00510-000005.jpg",
+    "alt": "Mountains and islands in the distance"
+  },
+  {
+    "src": "img/film/00510-000042.jpg",
+    "alt": "Red fireworks above a crowd"
+  },
+  {
+    "src": "img/film/00510-000052.jpg",
+    "alt": "Fireworks in a night sky"
+  },
+  {
+    "src": "img/film/00510-000055.jpg",
+    "alt": "A city street at night"
+  },
+  {
+    "src": "img/film/00510-000068.jpg",
+    "alt": "A boat crossing a harbor"
+  },
+  {
+    "src": "img/film/00511-000039.jpg",
+    "alt": "A garden beside a traditional building"
+  },
+  {
+    "src": "img/film/00511-000054.jpg",
+    "alt": "A golden pavilion beside a pond"
+  },
+  {
+    "src": "img/film/00511-000057.jpg",
+    "alt": "A garden and traditional building"
+  },
+  {
+    "src": "img/film/00511-000059.jpg",
+    "alt": "A view over a city and hills"
+  },
+  {
+    "src": "img/film/00511-000060.jpg",
+    "alt": "Rows of lanterns at a temple"
+  },
+  {
+    "src": "img/film/00512-000048.jpg",
+    "alt": "Visitors in an exhibition space"
+  },
+  {
+    "src": "img/film/00512-000055.jpg",
+    "alt": "A broad public square in black and white"
+  },
+  {
+    "src": "img/film/00512-000061.jpg",
+    "alt": "A historic gate in black and white"
+  },
+  {
+    "src": "img/film/00512-000066.jpg",
+    "alt": "A historic building and gardens in black and white"
+  },
+  {
+    "src": "img/film/00512-000070.jpg",
+    "alt": "Bicycles parked under trees in black and white"
+  }
+];
+  function addFilmPhoto(container, photo) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "film-photo";
+    button.setAttribute("aria-label", "View photograph: " + photo.alt);
+    var img = document.createElement("img");
+    img.src = photo.src;
+    img.alt = "";
+    img.loading = "lazy";
+    button.appendChild(img);
+    button.addEventListener("click", function () { openLightbox(photo.src, photo.alt); });
+    container.appendChild(button);
+  }
+  var filmGallery = document.getElementById("film-gallery");
+  FILM_PHOTOS.forEach(function (photo) { addFilmPhoto(filmGallery, photo); });
+  var placesFilm = document.getElementById("places-film");
+  [4, 14, 16, 22].forEach(function (index) { addFilmPhoto(placesFilm, FILM_PHOTOS[index]); });
 
-      btns.forEach((b) => {
-        b.addEventListener("click", () => {
-          btns.forEach((x) => x.classList.remove("active"));
-          b.classList.add("active");
-          if (heroPh) heroPh.style.display = "";
-          vid.querySelector("source").src = b.dataset.src;
-          vid.load();
-          vid.play().catch(() => {});
-        });
+  lightbox.addEventListener("click", closeLightbox);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLightbox(); });
+  var worldmap = document.getElementById("worldmap");
+  MAP_PHOTOS.forEach(function (ph) {
+    var pin = document.createElement("button");
+    pin.className = "pin" + (ph.tip === "down" ? " tip-down" : "");
+    pin.style.left = ph.x + "%";
+    pin.style.top = ph.y + "%";
+    pin.style.setProperty("--pc", "var(--" + ph.color + ")");
+    pin.title = ph.title;
+    var src = ph.img || phSVG("[ scan ]");
+    pin.innerHTML = '<span class="tag ' + (ph.side || "right") + '">' + ph.city + "</span>" +
+      '<span class="thumb"><img alt="' + ph.title + '" src="' + src + '"></span>';
+    pin.addEventListener("click", function (e) {
+      e.stopPropagation();
+      openLightbox(src, ph.title + " — " + ph.note);
+    });
+    worldmap.appendChild(pin);
+  });
+  var otRow = document.getElementById("outtakes");
+  OUTTAKES.forEach(function (ot) {
+    var d = document.createElement("div");
+    d.className = "ot";
+    var src = ot.img || phSVG("[ outtake ]");
+    d.innerHTML = '<img alt="' + ot.title + '" src="' + src + '"><span>' + ot.title + "</span>";
+    d.addEventListener("click", function () {
+      openLightbox(src, ot.title + "");
+    });
+    otRow.appendChild(d);
+  });
+
+  /* ---------- FLIP transition: the composition makes way ---------- */
+  var frame = document.getElementById("frame");
+  var allCells = Array.prototype.slice.call(frame.querySelectorAll(".cell"));
+  var animating = false;
+
+  function ghost(except) {
+    allCells.forEach(function (c) { if (c !== except) c.classList.add("ghost"); });
+  }
+  function unghost() {
+    allCells.forEach(function (c) { c.classList.remove("ghost"); });
+  }
+  function makeFlyer(cell) {
+    var r = cell.getBoundingClientRect();
+    var fly = cell.cloneNode(true);
+    fly.className = cell.className + " flyer";
+    fly.classList.remove("ghost");
+    fly.style.left = r.left + "px";
+    fly.style.top = r.top + "px";
+    fly.style.width = r.width + "px";
+    fly.style.height = r.height + "px";
+    fly.style.margin = "0";
+    fly.style.transform = "none";
+    fly.style.borderRadius = "var(--round)";
+    document.body.appendChild(fly);
+    cell.style.visibility = "hidden";
+    return { fly: fly, r: r };
+  }
+  function openInto(cell, viewId, scrollSel) {
+    if (animating) return;
+    animating = true;
+    document.body.classList.add("locked");
+    var view = document.getElementById(viewId);
+    var made = makeFlyer(cell);
+    ghost(cell);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        made.fly.style.left = "14px";
+        made.fly.style.top = "14px";
+        made.fly.style.width = "calc(100vw - 28px)";
+        made.fly.style.height = "calc(100vh - 28px)";
       });
-
-      muteBtn.addEventListener("click", () => {
-        vid.muted = !vid.muted;
-        muteBtn.textContent = vid.muted ? "unmute" : "mute";
-      });
-
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        vid.removeAttribute("autoplay");
-        vid.pause();
+    });
+    setTimeout(function () {
+      view.classList.add("active");
+      made.fly.remove();
+      cell.style.visibility = "";
+      unghost();
+      animating = false;
+      if (scrollSel) {
+        /* a tick later: the view just left display:none and has no geometry yet.
+           setTimeout, not rAF — rAF never fires in occluded panes */
+        setTimeout(function () {
+          var target = view.querySelector(scrollSel);
+          if (!target) return;
+          target.scrollIntoView({ block: "start" }); /* instant: smooth gets throttled away in embedded panes */
+          target.classList.add("jump");
+          setTimeout(function () { target.classList.remove("jump"); }, 1300);
+        }, 60);
       }
-    })();
-
-    /* epigraph: one random line per visit */
-    (function () {
-      const lines = [
-        "ars longa, vita brevis — art is long, life is short",
-        "ad astra per aspera — to the stars, through hardship",
-        "de México, con calor",
-      ];
-      const el = document.getElementById("epigraph");
-      if (el) el.textContent = lines[Math.floor(Math.random() * lines.length)];
-    })();
-
-    /* say-hi modal: press / anywhere */
-    (function () {
-      const modal = document.getElementById("hi-modal");
-      if (!modal) return;
-      document.addEventListener("keydown", (e) => {
-        const typing = /input|textarea/i.test(document.activeElement.tagName);
-        if (e.key === "/" && !typing) { e.preventDefault(); modal.classList.add("open"); }
-        if (e.key === "Escape") modal.classList.remove("open");
+    }, 460);
+  }
+  function backFrom(viewId) {
+    if (animating) return;
+    animating = true;
+    var view = document.getElementById(viewId);
+    view.classList.remove("active");
+    /* find the source cell and fly back into its slot */
+    var sel = viewId === "view-work" ? ".c-work" : viewId === "view-photography" ? ".c-photo" : viewId === "view-diary" ? ".c-diary" : ".c-places";
+    var cell = frame.querySelector(sel);
+    var made = makeFlyer(cell);
+    made.fly.style.left = "14px";
+    made.fly.style.top = "14px";
+    made.fly.style.width = "calc(100vw - 28px)";
+    made.fly.style.height = "calc(100vh - 28px)";
+    ghost(cell);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        made.fly.style.left = made.r.left + "px";
+        made.fly.style.top = made.r.top + "px";
+        made.fly.style.width = made.r.width + "px";
+        made.fly.style.height = made.r.height + "px";
       });
-      modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
-    })();
-  </script>
-  <script src="js/scramble.js" defer></script>
-  <script src="js/questions.js" defer></script>
+    });
+    setTimeout(function () {
+      made.fly.remove();
+      cell.style.visibility = "";
+      unghost();
+      animating = false;
+      document.body.classList.remove("locked");
+    }, 460);
+  }
+
+  document.querySelectorAll('[data-page="work"], [data-page="places"], [data-page="photography"], [data-page="diary"], [data-back]').forEach(function (control) {
+    control.setAttribute("role", "button");
+    control.setAttribute("tabindex", "0");
+    control.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); control.click(); }
+    });
+  });
+  document.querySelectorAll("[data-page]").forEach(function (cell) {
+    cell.addEventListener("click", function (e) {
+      var page = cell.getAttribute("data-page");
+      if (page === "work") {
+        var target = document.getElementById("academic-research");
+        target.scrollIntoView({ behavior: "instant", block: "start" });
+        return;
+      }
+      var views = { work: "view-work", places: "view-places", photography: "view-photography", diary: "view-diary" };
+      if (views[page]) {
+        var subB = e.target.closest(".sub b");
+        openInto(cell, views[page], subB ? subB.getAttribute("data-scroll") : null);
+      }
+      else say("more about me is coming soon.");
+    });
+  });
+  document.querySelectorAll("[data-back]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      backFrom(b.closest(".view").id);
+    });
+  });
+  /* say hi: leaves as an email until the chatbot plugs in */
+  document.getElementById("sendbtn").addEventListener("click", function () {
+    var msg = document.getElementById("chatbox").value || "";
+    window.location.href = "mailto:" + contactAddress("personal") + "?subject=" +
+      encodeURIComponent("hello") +
+      "&body=" + encodeURIComponent(msg);
+  });
+
+})();
+
+</script>
 </body>
 </html>
