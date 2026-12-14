@@ -170,6 +170,9 @@
   }
   .c-work.fade .epi { opacity: 0; }
   .c-work .epi.poem { max-width: 26ch; text-align: left; white-space: pre-line; font-size: 16px; }
+  /* a poem taller than the field slides down through it, then back up */
+  .c-work.tall { align-items: flex-start; }
+  @media (prefers-reduced-motion: reduce) { .c-work.tall { overflow-y: auto; } }
   .c-work .epi .by {
     display: block; margin-top: 14px; white-space: normal;
     font-family: "Jost", sans-serif; font-style: normal;
@@ -1237,7 +1240,8 @@
       "ars longa, vita brevis",
       "ad astra per aspera",
       /* poem fragments: {text, by}. keep to ~4-6 lines (cell size, and
-         copyright: fragments only). "¿quién muere?" is martha medeiros,
+         copyright: fragments only). longer ones slide down through the
+         field automatically (epiCrawl). "¿quién muere?" is martha medeiros,
          widely misattributed to neruda. */
       {
         text: "Muere lentamente quien no viaja,\nquien no lee,\nquien no oye música,\nquien no encuentra gracia en sí mismo.",
@@ -1248,18 +1252,40 @@
         by: "«El coyote y su sueño»"
       }
     ];
+    var epiCell = epiEl.closest(".cell");
+    var epiAnim = null;
+    var epiCrawl = function () {
+      if (epiAnim) { epiAnim.cancel(); epiAnim = null; }
+      epiCell.classList.remove("tall");
+      epiCell.scrollTop = 0;
+      var cs = getComputedStyle(epiCell);
+      var room = epiCell.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      var over = epiEl.scrollHeight - room;
+      if (over <= 4) return;
+      epiCell.classList.add("tall");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      /* ~22px per second, a pause at each end, back and forth */
+      epiAnim = epiEl.animate(
+        [{ transform: "translateY(0)" }, { transform: "translateY(" + (-over) + "px)" }],
+        { duration: over * 45, delay: 2500, endDelay: 2500, direction: "alternate",
+          iterations: Infinity, easing: "ease-in-out" });
+    };
     var epiShow = function (e) {
       epiEl.classList.toggle("poem", typeof e !== "string");
-      if (typeof e === "string") { epiEl.textContent = e; return; }
-      epiEl.textContent = e.text;
-      var by = document.createElement("span");
-      by.className = "by";
-      by.textContent = e.by;
-      epiEl.appendChild(by);
+      if (typeof e === "string") { epiEl.textContent = e; }
+      else {
+        epiEl.textContent = e.text;
+        var by = document.createElement("span");
+        by.className = "by";
+        by.textContent = e.by;
+        epiEl.appendChild(by);
+      }
+      epiCrawl();
     };
     var epiIdx = Math.floor(Math.random() * epiLines.length);
     epiShow(epiLines[epiIdx]);
-    var epiCell = epiEl.closest(".cell");
+    window.addEventListener("resize", epiCrawl);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(epiCrawl);
     var epiTurn = function () {
       epiCell.classList.add("fade");
       setTimeout(function () {
