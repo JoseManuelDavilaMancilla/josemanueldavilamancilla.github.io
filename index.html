@@ -160,7 +160,7 @@
   .c-name .name-meaning { font-size: 13px; line-height: 1.35; }
   .c-name .name-meaning strong { font-weight: 500; }
 
-  /* red field: one of his lines per visit; hovering turns it */
+  /* red field: one of his lines or a poem fragment per visit; hovering turns it */
   .c-work { display: flex; align-items: center; justify-content: center; padding: 22px; }
   .c-work .epi {
     margin: 0; max-width: 22ch; text-align: center;
@@ -169,6 +169,12 @@
     transition: opacity 0.22s ease;
   }
   .c-work.fade .epi { opacity: 0; }
+  .c-work .epi.poem { max-width: 26ch; text-align: left; white-space: pre-line; font-size: 16px; }
+  .c-work .epi .by {
+    display: block; margin-top: 14px; white-space: normal;
+    font-family: "Jost", sans-serif; font-style: normal;
+    font-size: 10px; letter-spacing: 0.1em; opacity: 0.7;
+  }
 
   /* about strip: his facts crawl on hover (cells may scroll) */
   .facts { position: absolute; inset: 0; overflow: hidden; }
@@ -456,7 +462,7 @@
     .c-name    { grid-column: 1 / 3; grid-row: 1; }
     .c-about   { grid-column: 1 / 3; grid-row: 2; }
     .c-work    { grid-column: 1 / 3; grid-row: 3; }
-    .c-work .epi { font-size: 12.5px; max-width: none; }
+    .c-work .epi, .c-work .epi.poem { font-size: 12.5px; max-width: none; }
     .c-photo   { grid-column: 1 / 3; grid-row: 4; }
     .c-places  { grid-column: 1; grid-row: 5; }
     .c-diary   { grid-column: 2; grid-row: 5; }
@@ -1229,16 +1235,36 @@
     var epiLines = [
       "de México, con calor",
       "ars longa, vita brevis — art is long, life is short",
-      "ad astra per aspera — to the stars, through hardship"
+      "ad astra per aspera — to the stars, through hardship",
+      /* poem fragments: {text, by}. keep to ~4-6 lines (cell size, and
+         copyright: fragments only). "¿quién muere?" is martha medeiros,
+         widely misattributed to neruda. */
+      {
+        text: "Muere lentamente quien no viaja,\nquien no lee,\nquien no oye música,\nquien no encuentra gracia en sí mismo.",
+        by: "Martha Medeiros, «A morte devagar»"
+      },
+      {
+        text: "Un coyote sueña\nmar adentro de su cueva.\n\nPiensa en barcos\nque lo lleven lejos\ndonde nadie se asuste\ncon su aullido.",
+        by: "«El coyote y su sueño»"
+      }
     ];
+    var epiShow = function (e) {
+      epiEl.classList.toggle("poem", typeof e !== "string");
+      if (typeof e === "string") { epiEl.textContent = e; return; }
+      epiEl.textContent = e.text;
+      var by = document.createElement("span");
+      by.className = "by";
+      by.textContent = e.by;
+      epiEl.appendChild(by);
+    };
     var epiIdx = Math.floor(Math.random() * epiLines.length);
-    epiEl.textContent = epiLines[epiIdx];
+    epiShow(epiLines[epiIdx]);
     var epiCell = epiEl.closest(".cell");
     var epiTurn = function () {
       epiCell.classList.add("fade");
       setTimeout(function () {
         epiIdx = (epiIdx + 1) % epiLines.length;
-        epiEl.textContent = epiLines[epiIdx];
+        epiShow(epiLines[epiIdx]);
         epiCell.classList.remove("fade");
       }, 220);
     };
@@ -1247,55 +1273,29 @@
   }
 
   /* ---------- ascii postcards ----------
-     the great wall (on loan from ascii.co.uk, Dave Flanagan) retired
-     2026-12-08. the set is drawn for the site: a rangefinder for the film
-     photography, the nopal carried over from the previous homepage, the
-     keyboard for the lapsed piano. his own cards can join anytime. */
+     2026-12-14: camera/nopal/piano retired; the set is now the chihuahua
+     (2ch-style shift-jis art, chosen by manuel). more cards can join:
+     {label, fs, ff?, lh?, art}. */
   var postcards = [
     {
-      label: "the camera",
-      fs: "9px",
-      art: String.raw`
-         ___       __          ___
-    |___|___|_____|__|________|___|___|
-  __|   |___|    (o)          |___|   __
- |                                       |
- |              .---------.              |
- |             /           \             |
- |            |   .-----.   |            |
- |            |  (       )  |            |
- |            |   '-----'   |            |
- |             \           /             |
- |              '---------'              |
- |_______________________________________|`
-    },
-    {
-      label: "the nopal",
-      fs: "12px",
-      art: String.raw`
-              _
-            _{*}_
-             \|/
-       .--.  |  .--.
-      ( ·· ) | ( ·· )
-       ´--'  |  ´--'
-         \   |   /
-    .--.  \  |  /  .--.
-   ( ·· )  \ |/  ( ·· )
-    ´--'    |    ´--'
-            |
-     _______|_______
-    |_______________|`
-    },
-    {
-      label: "the piano",
-      fs: "8px",
-      art: String.raw`
-  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  |  |#|  |#|  |  |#|  |#|  |#|  |  |#|  |#|  |  |#|  |#|  |#|  |  |
-  |  |#|  |#|  |  |#|  |#|  |#|  |  |#|  |#|  |  |#|  |#|  |#|  |  |
-  |  |#|  |#|  |  |#|  |#|  |#|  |  |#|  |#|  |  |#|  |#|  |#|  |  |
-  |__|_|__|_|__|__|_|__|_|__|_|__|__|_|__|_|__|__|_|__|_|__|_|__|__|`
+      label: "the chihuahua",
+      fs: "11px",
+      /* shift-jis art, drawn for ms pgothic: proportional font, never mono */
+      ff: '"MS PGothic", "IPAMonaPGothic", "Osaka", "Hiragino Kaku Gothic ProN", sans-serif',
+      lh: "1.15",
+      art: [
+        "_..　　　　　　　　　 　 　 　 ,,.-'ヽ",
+        "ヽ \"ﾞｰ-､、　　 　　　　 　／ :　:!",
+        "　i ､ :.　ヽヽ_,,.....､,,,....._;/ ,;' 　 ;,.!",
+        "　 i.,　 ..;;;ヽ　　　　　　 ヾ ,,;_ , /",
+        "　　ヾ_:::,:'　　 　　　　　 　 -,ノ",
+        "　　ヾ;. 　　,　 　 　　 　　,　､;,",
+        "　　　 ;; 　　(:::)　,　...　､, (:::);:",
+        "　　　 `;. 　 　　　　C)　　 ,; '",
+        "　　 　,;' 　　　 '.､ -‐-ノ ,;'､",
+        "　　　;'　　　 　　　　　　　 ;:",
+        "　 　 ;:　　　 　　　　　　　　';;"
+      ].join("\n")
     },
   ];
   var gArt = document.getElementById("gart");
@@ -1311,6 +1311,9 @@
       gArt.textContent = postcards[gIdx].art;
       gLabel.textContent = postcards[gIdx].label;
       gArt.style.fontSize = postcards[gIdx].fs || "6.2px";
+      gArt.style.fontFamily = postcards[gIdx].ff || "";
+      gArt.style.lineHeight = postcards[gIdx].lh || "";
+      gCount.style.display = postcards.length > 1 ? "" : "none";
       gallery.classList.remove("fade");
     }, 280);
   }
