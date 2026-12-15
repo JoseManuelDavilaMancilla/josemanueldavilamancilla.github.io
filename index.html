@@ -146,7 +146,7 @@
   a.cell, .cell a { color: inherit; text-decoration: none; }
   .c-name    { grid-column: 1; grid-row: 1; cursor: default; }
   .c-about   { grid-column: 2 / 4; grid-row: 1; }
-  .c-work    { grid-column: 1; grid-row: 2 / 4; cursor: default; }
+  .c-work    { grid-column: 1; grid-row: 2 / 4; cursor: pointer; }
   .c-photo   { grid-column: 2 / 4; grid-row: 2; }
   .c-diary   { grid-column: 4; grid-row: 2; }
   .c-places  { grid-column: 4; grid-row: 3; }
@@ -160,24 +160,38 @@
   .c-name .name-meaning { font-size: 13px; line-height: 1.35; }
   .c-name .name-meaning strong { font-weight: 500; }
 
-  /* red field: one of his lines or a poem fragment per visit; hovering turns it */
-  .c-work { display: flex; align-items: center; justify-content: center; padding: 22px; }
+  /* red field: one phrase or stanza at a time; slides gently, opens full drawer on click */
+  .c-work { display: flex; align-items: center; justify-content: center; padding: 34px 22px 44px; }
+  .c-work .ecount {
+    position: absolute; top: 11px; right: 13px;
+    font-family: var(--mono); font-size: 9px; opacity: 0.65; letter-spacing: 0.08em;
+  }
   .c-work .epi {
-    margin: 0; max-width: 22ch; text-align: center;
+    margin: 0; max-width: 24ch; text-align: center;
     font-family: "EB Garamond", serif; font-style: italic;
     font-size: 18px; line-height: 1.5;
-    transition: opacity 0.22s ease;
+    transition: opacity 0.28s ease, transform 0.28s ease;
   }
-  .c-work.fade .epi { opacity: 0; }
-  .c-work .epi.poem { max-width: 26ch; text-align: left; white-space: pre-line; font-size: 16px; }
-  /* a poem taller than the field slides down through it, then back up */
-  .c-work.tall { align-items: flex-start; }
-  @media (prefers-reduced-motion: reduce) { .c-work.tall { overflow-y: auto; } }
+  .c-work.slide-out .epi { opacity: 0; transform: translateX(-10px); }
+  .c-work.slide-in .epi  { opacity: 0; transform: translateX(10px); transition: none; }
+  .c-work .epi.poem { max-width: 26ch; text-align: left; white-space: pre-line; font-size: 15.5px; line-height: 1.48; }
   .c-work .epi .by {
-    display: block; margin-top: 14px; white-space: normal;
+    display: block; margin-top: 12px; white-space: normal;
     font-family: "Jost", sans-serif; font-style: normal;
-    font-size: 10px; letter-spacing: 0.1em; opacity: 0.7;
+    font-size: 10px; letter-spacing: 0.1em; opacity: 0.72;
   }
+  .c-work .econtrols {
+    position: absolute; left: 14px; right: 14px; bottom: 11px;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 2;
+  }
+  .c-work .ebtn {
+    background: transparent; border: 0; padding: 2px 0;
+    color: var(--paper); font-family: var(--mono); font-size: 9.5px;
+    letter-spacing: 0.08em; opacity: 0.72; cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  .c-work .ebtn:hover, .c-work .ebtn:focus-visible { opacity: 1; text-decoration: underline; }
 
   /* about strip: his facts crawl on hover (cells may scroll) */
   .facts { position: absolute; inset: 0; overflow: hidden; }
@@ -419,6 +433,75 @@
     color: var(--paper); opacity: 0.6;
   }
 
+  /* slide-out poem & phrase reading drawer */
+  #poem-backdrop {
+    position: fixed; inset: 0; z-index: 84;
+    background: rgba(17, 17, 17, 0.58);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  #poem-backdrop.open { opacity: 1; pointer-events: auto; }
+  #poem-drawer {
+    position: fixed; top: 0; left: 0; bottom: 0;
+    width: min(520px, 100vw); z-index: 85;
+    background: var(--paper); color: var(--ink);
+    border-right: var(--line) solid var(--ink);
+    display: flex; flex-direction: column;
+    transform: translateX(-100%);
+    transition: transform 0.38s cubic-bezier(.2, .85, .25, 1);
+  }
+  #poem-drawer.open { transform: translateX(0); }
+  @media (max-width: 780px) { #poem-drawer { border-right: 0; } }
+  .pd-head {
+    background: var(--red); color: var(--paper);
+    border-bottom: var(--line) solid var(--ink);
+    padding: 16px 22px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .pd-close {
+    background: var(--ink); color: var(--paper); border: 0;
+    padding: 6px 12px; font-family: var(--mono); font-size: 10px;
+    letter-spacing: 0.08em; cursor: pointer;
+  }
+  .pd-body {
+    flex: 1; overflow-y: auto; padding: 34px 30px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .pd-body.is-poem { justify-content: flex-start; }
+  .pd-content { transition: opacity 0.24s ease, transform 0.24s ease; }
+  .pd-content.out-left  { opacity: 0; transform: translateX(-14px); }
+  .pd-content.out-right { opacity: 0; transform: translateX(14px); }
+  .pd-content.in-right  { opacity: 0; transform: translateX(14px); transition: none; }
+  .pd-content.in-left   { opacity: 0; transform: translateX(-14px); transition: none; }
+  .pd-stanza {
+    font-family: "EB Garamond", serif; font-style: italic;
+    font-size: 19.5px; line-height: 1.72; white-space: pre-line;
+    margin: 0 0 1.25em; max-width: 42ch;
+  }
+  .pd-phrase {
+    font-family: "EB Garamond", serif; font-style: italic;
+    font-size: 25px; line-height: 1.5; text-align: center;
+    margin: 0 auto; max-width: 28ch;
+  }
+  .pd-by {
+    font-family: "Jost", sans-serif; font-style: normal;
+    font-size: 12px; letter-spacing: 0.08em; opacity: 0.68;
+    margin-top: 8px;
+  }
+  .pd-body:not(.is-poem) .pd-by { text-align: center; }
+  .pd-foot {
+    border-top: var(--line) solid var(--ink);
+    background: var(--white); padding: 14px 22px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .pd-nav {
+    background: var(--ink); color: var(--paper); border: 0;
+    padding: 8px 14px; font-family: var(--mono); font-size: 10px;
+    letter-spacing: 0.08em; cursor: pointer;
+  }
+  .pd-count { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; opacity: 0.65; }
+
   /* Film gallery */
   .film-card { grid-column: 1 / -1; padding: 28px; cursor: default; }
   .film-card h2 { font-size: 24px; font-weight: 400; }
@@ -460,7 +543,7 @@
     .frame {
       height: auto; min-height: 100%;
       grid-template-columns: 1fr 1fr;
-      grid-template-rows: 106px 120px 80px 170px 150px 210px 110px 230px;
+      grid-template-rows: 106px 120px 140px 170px 150px 210px 110px 230px;
     }
     .c-name    { grid-column: 1 / 3; grid-row: 1; }
     .c-about   { grid-column: 1 / 3; grid-row: 2; }
@@ -910,8 +993,13 @@
       <span class="label">about</span>
     </div>
 
-    <div class="cell red c-work">
+    <div class="cell red c-work" role="region" aria-label="Poems and phrases">
+      <span class="ecount" id="ecount"></span>
       <p class="epi" id="epigraph">de México, con calor</p>
+      <div class="econtrols">
+        <button type="button" class="ebtn" id="epi-read">read ↗</button>
+        <button type="button" class="ebtn" id="epi-next">next →</button>
+      </div>
     </div>
 
     <div class="cell blue c-photo" data-page="photography">
@@ -1181,6 +1269,22 @@
   <span class="lbhint">click anywhere to come back</span>
 </div>
 
+<div id="poem-backdrop" aria-hidden="true"></div>
+<aside id="poem-drawer" role="dialog" aria-modal="true" aria-labelledby="pd-label" aria-hidden="true">
+  <div class="pd-head">
+    <span id="pd-label">poems &amp; phrases</span>
+    <button type="button" class="pd-close" id="pd-close">close ×</button>
+  </div>
+  <div class="pd-body" id="pd-body">
+    <div class="pd-content" id="pd-content"></div>
+  </div>
+  <div class="pd-foot">
+    <button type="button" class="pd-nav" id="pd-prev">← prev</button>
+    <span class="pd-count" id="pd-count"></span>
+    <button type="button" class="pd-nav" id="pd-next">next →</button>
+  </div>
+</aside>
+
 <div id="toast"></div>
 
 <script>
@@ -1231,69 +1335,206 @@
   }
   fi.innerHTML = html;
 
-  /* ---------- red field: one of manuel's lines per visit, hover turns it ---------- */
+  /* ---------- red field: one phrase or stanza at a time + slide-out reader drawer ---------- */
   var epiEl = document.getElementById("epigraph");
   if (epiEl) {
     var epiLines = [
       "de México, con calor",
       "ars longa, vita brevis",
       "ad astra per aspera",
-      /* poems: {text, by}. longer ones slide down through the field
-         automatically (epiCrawl). "¿quién muere?" is martha medeiros,
+      /* poems: {stanzas, by}. "¿quién muere?" is martha medeiros,
          widely misattributed to neruda. */
       {
-        text: "Muere lentamente quien no viaja,\nquien no lee,\nquien no oye música,\nquien no encuentra gracia en sí mismo.\nMuere lentamente\nquien destruye su amor propio,\nquien no se deja ayudar.\nMuere lentamente quien se transforma en esclavo del hábito\nrepitiendo todos los días los mismos trayectos,\nquien no cambia de marca,\nno se atreve a cambiar el color de su vestimenta\no bien no conversa con quien no conoce.\nMuere lentamente quien evita una pasión y su remolino de emociones,\njustamente estas que regresan el brillo\na los ojos y restauran los corazones destrozados.\nMuere lentamente quien no gira el volante cuando esta infeliz\ncon su trabajo, o su amor,\nquien no arriesga lo cierto ni lo incierto para ir detrás de un sueño\nquien no se permite, ni siquiera una vez en su vida,\nhuir de los consejos sensatos…\n¡Vive hoy!\n¡Arriesga hoy!\n¡Hazlo hoy!\n¡No te dejes morir lentamente!\n¡No te impidas ser feliz!",
+        stanzas: [
+          "Muere lentamente quien no viaja,\nquien no lee,\nquien no oye música,\nquien no encuentra gracia en sí mismo.",
+          "Muere lentamente\nquien destruye su amor propio,\nquien no se deja ayudar.",
+          "Muere lentamente quien se transforma en esclavo del hábito\nrepitiendo todos los días los mismos trayectos,\nquien no cambia de marca,\nno se atreve a cambiar el color de su vestimenta\no bien no conversa con quien no conoce.",
+          "Muere lentamente quien evita una pasión y su remolino de emociones,\njustamente estas que regresan el brillo\na los ojos y restauran los corazones destrozados.",
+          "Muere lentamente quien no gira el volante cuando esta infeliz\ncon su trabajo, o su amor,\nquien no arriesga lo cierto ni lo incierto para ir detrás de un sueño\nquien no se permite, ni siquiera una vez en su vida,\nhuir de los consejos sensatos…",
+          "¡Vive hoy!\n¡Arriesga hoy!\n¡Hazlo hoy!\n¡No te dejes morir lentamente!\n¡No te impidas ser feliz!"
+        ],
         by: "Martha Medeiros, «A morte devagar»"
       },
       {
-        text: "Un coyote sueña\nmar adentro de su cueva.\n\nPiensa en barcos\nque lo lleven lejos\ndonde nadie se asuste\ncon su aullido.",
+        stanzas: [
+          "Un coyote sueña\nmar adentro de su cueva.",
+          "Piensa en barcos\nque lo lleven lejos\ndonde nadie se asuste\ncon su aullido."
+        ],
         by: "«El coyote y su sueño»"
       }
     ];
     var epiCell = epiEl.closest(".cell");
-    var epiAnim = null;
-    var epiCrawl = function () {
-      if (epiAnim) { epiAnim.cancel(); epiAnim = null; }
-      epiCell.classList.remove("tall");
-      epiCell.scrollTop = 0;
-      var cs = getComputedStyle(epiCell);
-      var room = epiCell.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-      var over = epiEl.scrollHeight - room;
-      if (over <= 4) return;
-      epiCell.classList.add("tall");
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      /* ~22px per second, a pause at each end, back and forth */
-      epiAnim = epiEl.animate(
-        [{ transform: "translateY(0)" }, { transform: "translateY(" + (-over) + "px)" }],
-        { duration: over * 45, delay: 2500, endDelay: 2500, direction: "alternate",
-          iterations: Infinity, easing: "ease-in-out" });
+    var ecountEl = document.getElementById("ecount");
+    var epiReadBtn = document.getElementById("epi-read");
+    var epiNextBtn = document.getElementById("epi-next");
+    var drawer = document.getElementById("poem-drawer");
+    var backdrop = document.getElementById("poem-backdrop");
+    var pdBody = document.getElementById("pd-body");
+    var pdContent = document.getElementById("pd-content");
+    var pdCount = document.getElementById("pd-count");
+    var pdClose = document.getElementById("pd-close");
+    var pdPrev = document.getElementById("pd-prev");
+    var pdNext = document.getElementById("pd-next");
+
+    var epiIdx = Math.floor(Math.random() * epiLines.length);
+    var stanzaIdx = 0;
+    var stanzaTimer = null;
+    var tileHover = false;
+    var drawerOpen = false;
+    var reducedMotion = function () {
+      return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     };
-    var epiShow = function (e) {
-      epiEl.classList.toggle("poem", typeof e !== "string");
-      if (typeof e === "string") { epiEl.textContent = e; }
-      else {
-        epiEl.textContent = e.text;
+
+    var epiShow = function () {
+      var e = epiLines[epiIdx];
+      if (ecountEl) ecountEl.textContent = (epiIdx + 1) + " / " + epiLines.length;
+      if (typeof e === "string") {
+        epiEl.classList.remove("poem");
+        epiEl.textContent = e;
+      } else {
+        epiEl.classList.add("poem");
+        epiEl.textContent = e.stanzas[stanzaIdx];
         var by = document.createElement("span");
         by.className = "by";
-        by.textContent = e.by;
+        by.textContent = e.by + (e.stanzas.length > 1 ? " · " + (stanzaIdx + 1) + "/" + e.stanzas.length : "");
         epiEl.appendChild(by);
       }
-      epiCrawl();
     };
-    var epiIdx = Math.floor(Math.random() * epiLines.length);
-    epiShow(epiLines[epiIdx]);
-    window.addEventListener("resize", epiCrawl);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(epiCrawl);
-    var epiTurn = function () {
-      epiCell.classList.add("fade");
+
+    var slideTile = function (updateFn) {
+      if (reducedMotion()) { updateFn(); return; }
+      epiCell.classList.add("slide-out");
       setTimeout(function () {
-        epiIdx = (epiIdx + 1) % epiLines.length;
-        epiShow(epiLines[epiIdx]);
-        epiCell.classList.remove("fade");
-      }, 220);
+        updateFn();
+        epiCell.classList.remove("slide-out");
+        epiCell.classList.add("slide-in");
+        void epiEl.offsetWidth;
+        epiCell.classList.remove("slide-in");
+      }, 280);
     };
-    epiCell.addEventListener("mouseenter", epiTurn);
-    epiCell.addEventListener("click", epiTurn);
+
+    var stopStanzaTimer = function () {
+      if (stanzaTimer) { clearInterval(stanzaTimer); stanzaTimer = null; }
+    };
+
+    var startStanzaTimer = function () {
+      stopStanzaTimer();
+      var e = epiLines[epiIdx];
+      if (!e || typeof e === "string" || !e.stanzas || e.stanzas.length <= 1) return;
+      if (reducedMotion() || tileHover || drawerOpen) return;
+      stanzaTimer = setInterval(function () {
+        var cur = epiLines[epiIdx];
+        if (!cur || !cur.stanzas) return;
+        stanzaIdx = (stanzaIdx + 1) % cur.stanzas.length;
+        slideTile(epiShow);
+      }, 6500);
+    };
+
+    var renderDrawer = function () {
+      var e = epiLines[epiIdx];
+      var isPoem = typeof e !== "string";
+      pdBody.classList.toggle("is-poem", isPoem);
+      pdBody.scrollTop = 0;
+      pdContent.innerHTML = "";
+      if (!isPoem) {
+        var p = document.createElement("p");
+        p.className = "pd-phrase";
+        p.textContent = e;
+        pdContent.appendChild(p);
+      } else {
+        e.stanzas.forEach(function (st) {
+          var p = document.createElement("p");
+          p.className = "pd-stanza";
+          p.textContent = st;
+          pdContent.appendChild(p);
+        });
+        if (e.by) {
+          var by = document.createElement("p");
+          by.className = "pd-by";
+          by.textContent = e.by;
+          pdContent.appendChild(by);
+        }
+      }
+      pdCount.textContent = (epiIdx + 1) + " / " + epiLines.length;
+    };
+
+    var openPoemDrawer = function () {
+      drawerOpen = true;
+      stopStanzaTimer();
+      renderDrawer();
+      backdrop.classList.add("open");
+      drawer.classList.add("open");
+      backdrop.setAttribute("aria-hidden", "false");
+      drawer.setAttribute("aria-hidden", "false");
+      pdClose.focus();
+    };
+
+    var closePoemDrawer = function () {
+      if (!drawerOpen) return;
+      drawerOpen = false;
+      backdrop.classList.remove("open");
+      drawer.classList.remove("open");
+      backdrop.setAttribute("aria-hidden", "true");
+      drawer.setAttribute("aria-hidden", "true");
+      startStanzaTimer();
+    };
+
+    var stepDrawer = function (dir) {
+      epiIdx = (epiIdx + dir + epiLines.length) % epiLines.length;
+      stanzaIdx = 0;
+      epiShow();
+      if (reducedMotion()) { renderDrawer(); return; }
+      var outCls = dir > 0 ? "out-left" : "out-right";
+      var inCls = dir > 0 ? "in-right" : "in-left";
+      pdContent.classList.add(outCls);
+      setTimeout(function () {
+        renderDrawer();
+        pdContent.classList.remove(outCls);
+        pdContent.classList.add(inCls);
+        void pdContent.offsetWidth;
+        pdContent.classList.remove(inCls);
+      }, 240);
+    };
+
+    epiShow();
+    startStanzaTimer();
+
+    epiCell.addEventListener("mouseenter", function () {
+      tileHover = true;
+      stopStanzaTimer();
+    });
+    epiCell.addEventListener("mouseleave", function () {
+      tileHover = false;
+      startStanzaTimer();
+    });
+    epiCell.addEventListener("click", openPoemDrawer);
+    if (epiReadBtn) {
+      epiReadBtn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        openPoemDrawer();
+      });
+    }
+    if (epiNextBtn) {
+      epiNextBtn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        epiIdx = (epiIdx + 1) % epiLines.length;
+        stanzaIdx = 0;
+        slideTile(function () {
+          epiShow();
+          startStanzaTimer();
+        });
+      });
+    }
+    pdClose.addEventListener("click", closePoemDrawer);
+    backdrop.addEventListener("click", closePoemDrawer);
+    pdPrev.addEventListener("click", function () { stepDrawer(-1); });
+    pdNext.addEventListener("click", function () { stepDrawer(1); });
+    document.addEventListener("keydown", function (ev) {
+      if (!drawerOpen) return;
+      if (ev.key === "Escape") closePoemDrawer();
+      else if (ev.key === "ArrowRight") stepDrawer(1);
+      else if (ev.key === "ArrowLeft") stepDrawer(-1);
+    });
   }
 
   /* ---------- ascii postcards ----------
