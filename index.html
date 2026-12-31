@@ -145,7 +145,7 @@
   /* ---------- home composition placement ---------- */
   a.cell, .cell a { color: inherit; text-decoration: none; }
   .c-name    { grid-column: 1; grid-row: 1; cursor: default; }
-  .c-about   { grid-column: 2 / 4; grid-row: 1; }
+  .c-about   { grid-column: 2 / 4; grid-row: 1; cursor: default; }
   .c-work    { grid-column: 1; grid-row: 2 / 4; cursor: pointer; }
   .c-photo   { grid-column: 2 / 4; grid-row: 2; }
   .c-diary   { grid-column: 4; grid-row: 2; }
@@ -542,6 +542,7 @@
        column and hides the card placed beside them */
     .rframe > * { grid-column: 1 / -1 !important; }
     .worldmap pre { font-size: 7px; }
+    .pin-shanghai .tag.right { top: calc(100% + 3px); left: auto; right: 0; transform: none; }
   }
 
   /* Academic introduction: the composition continues below the research. */
@@ -865,7 +866,7 @@
           <span class="eyebrow">Human-centered AI · Beijing</span>
           <h1 id="intro-title">Hi, I'm Manuel.</h1>
           <p class="lead">I use today's wearable sensors and multimodal AI models to test how tightly coupled AI will reshape human memory, relationships, and selfhood over the coming decades.</p>
-          <p class="bio">I'm a master's student and graduate research assistant in computer science at Tsinghua University, in the Pervasive HCI Group. Previously, I earned my bachelor's degree in Data Science and Mathematics at Tecnológico de Monterrey in Mexico. My projects explore smart-glasses shared memory, AI-mediated sharing, and user-centric internal-state reasoning. Across all three, one lesson kept returning: the technology we build is only half the problem. How people interpret, trust, and live alongside an agent determines whether AI expands human agency or erodes it.</p>
+          <p class="bio">I'm a master's student and graduate research assistant in computer science at Tsinghua University, in the Pervasive HCI Group. Previously, I earned my bachelor's degree in Data Science and Mathematics at Tecnológico de Monterrey in Mexico. My projects explore smart-glasses shared memory, AI-mediated sharing, and user-centric internal-state reasoning. What interests me most is what happens after the technology works: how people read an agent, when they trust it, and whether it leaves them with more control over their lives or less.</p>
           <div class="academic-links" id="academic-contact">
             <a href="#academic-contact" data-contact="personal">Personal email</a>
             <a href="#academic-contact" data-contact="university">University email</a>
@@ -915,10 +916,10 @@
             <div><dt>My role</dt><dd>Helped collect data and built data-cleaning pipelines. With a teammate, designed and implemented the Moment of Recording benchmark (Task 1.1): can a vision-language model tell when a wearer starts recording, and what they meant to capture? I now lead the sensor data-alignment team preparing the public release.</dd></div>
             <div class="key"><dt>Finding</dt><dd>Benchmarking overturned my expectation that frontier models generalize capture intent across users. Performance varied sharply across individuals, showing subjective intent cannot be read from visual cues alone.</dd></div>
           </dl>
-          <div class="research-meta"><p class="detail">Co-author · Under review at CVPR 2027</p><p class="research-links"><a href="https://ego-introspect.github.io/">Project page</a> <a href="https://arxiv.org/abs/2605.17262">Preprint (arXiv)</a></p></div></div></article>
+          <div class="research-meta"><p class="detail">Co-author · arXiv preprint, 2026</p><p class="research-links"><a href="https://ego-introspect.github.io/">Project page</a> <a href="https://arxiv.org/abs/2605.17262">Preprint (arXiv)</a></p></div></div></article>
         <article class="research-item"><div class="research-kind">Master's thesis</div><div class="research-content"><div class="research-head"><h3>Predicting capture intent</h3><p>Extending the Moment of Recording task with gaze and physiological signals to improve capture-intent prediction and model a person's internal state over time.</p></div>
           <dl class="research-facts">
-            <div><dt>Why</dt><dd>EgoIntrospect showed that subjective intent cannot be read from first-person video alone. This thesis adds gaze and physiological signals to improve capture-intent prediction and model a person's internal state over time.</dd></div>
+            <div><dt>Why</dt><dd>In EgoIntrospect, first-person video alone wasn't enough to tell what someone meant to capture.</dd></div>
           </dl>
           <div class="research-meta"><p class="detail">Ongoing · Tsinghua University, Pervasive HCI Group (advisors: Prof. Shi Yuanchun, Prof. Wang Yuntao)</p></div></div></article>
       </section>
@@ -926,7 +927,7 @@
         <div class="section-heading"><h2 id="papers-title">Papers</h2></div>
         <ul class="pub-list">
           <li><span class="pub-authors"><strong>J. M. Dávila Mancilla</strong>†, E. Tjitrahardja†, Y. Wang.</span> <span class="pub-title">ShiftMind: Shared Workforce Memory and Agentic Analysis on Smart Glasses.</span> <span class="pub-venue">UbiComp/ISWC 2026 Companion, WearAgent Workshop.</span> <span class="pub-links"><a href="papers/shiftmind-wearagent2026.pdf">PDF (author's version)</a> <a href="https://doi.org/10.1145/3798063.3839192">DOI</a></span></li>
-          <li><span class="pub-authors">Z. Wang†, C. Liu†, E. Tjitrahardja, Y. Wang, B. Pavlov, F. Gou, <strong>J. M. Dávila Mancilla</strong>, et al.</span> <span class="pub-title">EgoIntrospect: An Egocentric Dataset and Benchmark for User-Centric Internal State Reasoning.</span> <span class="pub-venue">arXiv:2605.17262, 2026. Under review at CVPR 2027.</span> <span class="pub-links"><a href="https://ego-introspect.github.io/">Project page</a> <a href="https://arxiv.org/abs/2605.17262">arXiv</a></span></li>
+          <li><span class="pub-authors">Z. Wang†, C. Liu†, E. Tjitrahardja, Y. Wang, B. Pavlov, F. Gou, <strong>J. M. Dávila Mancilla</strong>, et al.</span> <span class="pub-title">EgoIntrospect: An Egocentric Dataset and Benchmark for User-Centric Internal State Reasoning.</span> <span class="pub-venue">arXiv:2605.17262, 2026.</span> <span class="pub-links"><a href="https://ego-introspect.github.io/">Project page</a> <a href="https://arxiv.org/abs/2605.17262">arXiv</a></span></li>
           <li><span class="pub-authors">Z. Wang†, <strong>J. M. Dávila Mancilla</strong>†, L. Zhang, Z. Tang, Y. Shi, Y. Wang.</span> <span class="pub-title">Exploring AI-Mediated Bi-Directional Assistance for Online Sharing Activities.</span> <span class="pub-venue">arXiv:2612.03478, 2026.</span> <span class="pub-links"><a href="https://arxiv.org/pdf/2612.03478">PDF</a> <a href="https://arxiv.org/abs/2612.03478">arXiv</a></span></li>
           <li><span class="pub-authors">S. Álvarez-Sandoval, S. Ruelas-Valtierra, <strong>J. M. Dávila Mancilla</strong>, G. Ramírez-Chávez, F. Elizalde-Ramírez.</span> <span class="pub-title">AI-Driven Optimization of Tourist Itineraries Using Genetic and Heuristic Methods.</span> <span class="pub-venue">Artificial Intelligence, COMIA 2026, CCIS 3095, Springer, 2027, pp. 104–119.</span> <span class="pub-links"><a href="https://doi.org/10.1007/978-3-032-37438-7_9">DOI</a></span></li>
         </ul>
@@ -934,10 +935,10 @@
       <section class="academic-section" id="academic-next" aria-labelledby="next-title">
         <div class="section-heading"><h2 id="next-title">What I want to work on next</h2></div>
         <div class="next-body">
-          <p>Speculative works born out of rapid technological change, from Isaac Asimov and Philip K. Dick to 1980s and 1990s anime like <em>Ghost in the Shell</em> and <em>Serial Experiments Lain</em>, asked questions decades ahead of their time about tight human-machine coupling: whether gradual augmentation erodes the self (a cognitive Ship of Theseus), what happens when we no longer own the technologies we rely on to think and act, and how identity splinters when digital versions of ourselves act online without our knowledge or consent. My projects at Tsinghua already ran into early versions of these questions. Now that they have moved from fiction to reality, I want to study them directly.</p>
-          <p>First, building on my egocentric work, I want to study how AI digital twins shape their biological counterparts over time. How can a twin fuse wearable, behavioral, and physiological cues to track evolving habits without distorting the person or freezing them into a past self? Extending my sharing study, what happens when a twin diverges from its user, who owns it, and who may interact with it? I want to prototype wearable and conversational twins and evaluate them via longitudinal diary studies, physiology, and interviews on agency, self-perception, and authenticity.</p>
-          <p>Second, I want to measure what sustained AI reliance does to human memory, judgment, and social norms over years. Drawing on my <em>EgoIntrospect</em> experience, I want to help build open human-impact benchmarks and compare users across Mexico, China, and the US to catch early signals of reversible harms.</p>
-          <p>Finally, a digital twin or proactive wearable is only as trustworthy as its read of human state and its respect for social boundaries. I want to move beyond video-only inference by aligning heterogeneous nonverbal cues (gaze, physiology, speech, and interaction history) into longitudinal user models, and study how embodied, relational companions earn long-term trust without crossing the authenticity boundaries my <em>ShiftMind</em> and sharing work uncovered.</p>
+          <p>Isaac Asimov, Philip K. Dick, <em>Ghost in the Shell</em> and <em>Serial Experiments Lain</em> imagined people living tightly coupled to machines. My projects already ran into early versions of their questions. These are the three I want to study next.</p>
+          <p><strong>What happens when you have a digital twin?</strong> Who owns it, who can talk to it, and what if it stops matching the person you've become? I want to build wearable and conversational twins and study how people live with them over time.</p>
+          <p><strong>What does relying on AI for years do to us?</strong> I want to measure how memory, judgment and social norms change, comparing people in Mexico, China and the US, so we can catch harms while they can still be undone.</p>
+          <p><strong>How can an AI companion earn trust?</strong> Video alone says little about what someone feels or wants. I want to add gaze, physiology and speech, and learn where people want an AI to stay out of the way.</p>
         </div>
       </section>
       <section class="academic-section" id="academic-other" aria-labelledby="other-title">
@@ -962,7 +963,7 @@
       <span class="name-meaning"><strong lang="zh">鸿</strong> hóng · vast &nbsp; <strong lang="zh">哲</strong> zhé · wise</span>
     </div>
 
-    <div class="cell paper c-about" data-page="about">
+    <div class="cell paper c-about">
       <div class="facts">
         <div class="facts-inner" id="facts"></div>
       </div>
@@ -1000,12 +1001,12 @@
         <span class="label">places i love</span>
       </span>
       <div class="sub" style="grid-template-columns:1fr 1fr 1fr; grid-template-rows:1fr 1fr;">
-        <b data-scroll="#pl-dublin" style="background:var(--red); color:var(--paper);">dublin</b>
-        <b data-scroll="#pl-braunschweig" style="background:var(--yellow); color:var(--ink);">braunschweig</b>
+        <b data-scroll="#pl-map" style="background:var(--red); color:var(--paper);">dublin</b>
+        <b data-scroll="#pl-map" style="background:var(--yellow); color:var(--ink);">braunschweig</b>
         <b data-scroll="#pl-beijing" style="background:var(--red); color:var(--paper);">beijing</b>
         <b data-scroll="#pl-shanghai" style="background:var(--blue); color:var(--paper);">shanghai</b>
         <b data-scroll="#pl-monterrey" style="background:var(--blue); color:var(--paper);">monterrey</b>
-        <b data-scroll="#pl-puebla" style="background:var(--yellow); color:var(--ink);">puebla</b>
+        <b data-scroll="#pl-map" style="background:var(--yellow); color:var(--ink);">puebla</b>
       </div>
     </div>
 
@@ -1145,29 +1146,11 @@
       <span class="slots todo">if you're ever in monterrey:<br>[ add recommendations ]</span>
       <span class="chiprow"><span class="sq" style="background:var(--blue)"></span> roots</span>
     </div>
-    <div class="cell paper card minheight" id="pl-dublin">
-      <span class="label">dublin</span>
-      <span class="body todo">[ add a description ]</span>
-      <span class="slots todo">if you're ever in dublin:<br>[ add recommendations ]</span>
-      <span class="chiprow"><span class="sq" style="background:var(--red)"></span> lived here</span>
-    </div>
-    <div class="cell paper card minheight" id="pl-braunschweig">
-      <span class="label">braunschweig</span>
-      <span class="body todo">[ add a description ]</span>
-      <span class="slots todo">if you're ever in braunschweig:<br>[ add recommendations ]</span>
-      <span class="chiprow"><span class="sq" style="background:var(--yellow)"></span> childhood</span>
-    </div>
     <div class="cell paper card minheight" id="pl-shanghai">
       <span class="label">shanghai <span style="font-family:'EB Garamond',serif;">上海</span></span>
       <span class="body">my exchange semester in shanghai.</span>
       <span class="slots todo">if you're ever in shanghai:<br>[ add recommendations ]</span>
       <span class="chiprow"><span class="sq" style="background:var(--blue)"></span> exchange</span>
-    </div>
-    <div class="cell paper card minheight" id="pl-puebla">
-      <span class="label">puebla</span>
-      <span class="body todo">[ add a description ]</span>
-      <span class="slots todo">if you're ever in puebla:<br>[ add recommendations ]</span>
-      <span class="chiprow"><span class="sq" style="background:var(--yellow)"></span> lived here</span>
     </div>
     <div class="cell paper card minheight todo">
       <span class="label">[ the next place ]</span>
@@ -1791,10 +1774,17 @@
     big.alt = alt;
     lightbox.classList.add("open");
     document.body.classList.add("locked");
+    /* its own history entry, so the back button closes the photo first */
+    history.pushState({ photo: true }, "", location.href);
+  }
+  function hideLightbox() {
+    lightbox.classList.remove("open");
+    if (!openView()) document.body.classList.remove("locked");
   }
   function closeLightbox() {
-    lightbox.classList.remove("open");
-    document.body.classList.remove("locked");
+    if (!lightbox.classList.contains("open")) return;
+    hideLightbox(); /* first, so a double tap cannot go back twice */
+    if (history.state && history.state.photo) history.back();
   }
   /* alt is for screen readers only; no captions are shown on the page */
   var FILM_PHOTOS = [
@@ -1809,10 +1799,6 @@
   {
     "src": "img/film/00509-000004.jpg",
     "alt": "A covered street with pedestrians"
-  },
-  {
-    "src": "img/film/00509-000046.jpg",
-    "alt": "Sun setting over a harbor"
   },
   {
     "src": "img/film/00509-000048.jpg",
@@ -1835,64 +1821,24 @@
     "alt": "A crowd watching a nighttime celebration"
   },
   {
-    "src": "img/film/00510-000002.jpg",
-    "alt": "A city and harbor seen from a hillside"
-  },
-  {
-    "src": "img/film/00510-000005.jpg",
-    "alt": "Mountains and islands in the distance"
-  },
-  {
     "src": "img/film/00510-000042.jpg",
     "alt": "Red fireworks above a crowd"
-  },
-  {
-    "src": "img/film/00510-000052.jpg",
-    "alt": "Fireworks in a night sky"
-  },
-  {
-    "src": "img/film/00510-000055.jpg",
-    "alt": "A city street at night"
   },
   {
     "src": "img/film/00510-000068.jpg",
     "alt": "A boat crossing a harbor"
   },
   {
-    "src": "img/film/00511-000039.jpg",
-    "alt": "A garden beside a traditional building"
-  },
-  {
     "src": "img/film/00511-000054.jpg",
     "alt": "A golden pavilion beside a pond"
-  },
-  {
-    "src": "img/film/00511-000057.jpg",
-    "alt": "A garden and traditional building"
-  },
-  {
-    "src": "img/film/00511-000059.jpg",
-    "alt": "A view over a city and hills"
   },
   {
     "src": "img/film/00511-000060.jpg",
     "alt": "Rows of lanterns at a temple"
   },
   {
-    "src": "img/film/00512-000048.jpg",
-    "alt": "Visitors in an exhibition space"
-  },
-  {
-    "src": "img/film/00512-000055.jpg",
-    "alt": "A broad public square in black and white"
-  },
-  {
     "src": "img/film/00512-000061.jpg",
     "alt": "A historic gate in black and white"
-  },
-  {
-    "src": "img/film/00512-000066.jpg",
-    "alt": "A historic building and gardens in black and white"
   },
   {
     "src": "img/film/00512-000070.jpg",
@@ -1920,7 +1866,7 @@
   var worldmap = document.getElementById("worldmap");
   MAP_PINS.forEach(function (p) {
     var pin = document.createElement("span");
-    pin.className = "pin";
+    pin.className = "pin pin-" + p.city;
     pin.style.left = p.x + "%";
     pin.style.top = p.y + "%";
     pin.style.setProperty("--pc", "var(--" + p.color + ")");
@@ -1966,6 +1912,31 @@
     cell.style.visibility = "hidden";
     return { fly: fly, r: r };
   }
+  /* each inner page has an address (#photography, #places, #diary), so links
+     to it work and the back button returns to the composition */
+  var PAGES = { photography: "view-photography", places: "view-places", diary: "view-diary" };
+  function openView() {
+    var v = document.querySelector(".view.active:not(#view-home)");
+    return v ? v.id : null;
+  }
+  function pageCell(viewId) {
+    return frame.querySelector(viewId === "view-work" ? ".c-work" : viewId === "view-photography" ? ".c-photo" : viewId === "view-diary" ? ".c-diary" : ".c-places");
+  }
+  /* bring the page in line with the address, after back / forward */
+  function syncView() {
+    if (animating) return; /* runs again when the transition ends */
+    var want = PAGES[location.hash.slice(1)] || null;
+    var now = openView();
+    if (want === now) return;
+    if (now) backFrom(now);
+    else openInto(pageCell(want), want);
+  }
+  var leaving = false; /* a double tap on back must not go back twice */
+  window.addEventListener("popstate", function () {
+    leaving = false;
+    if (lightbox.classList.contains("open")) hideLightbox();
+    syncView();
+  });
   function openInto(cell, viewId, scrollSel) {
     if (animating) return;
     animating = true;
@@ -1998,6 +1969,7 @@
           setTimeout(function () { target.classList.remove("jump"); }, 1300);
         }, 60);
       }
+      syncView();
     }, 460);
   }
   function backFrom(viewId) {
@@ -2006,8 +1978,7 @@
     var view = document.getElementById(viewId);
     view.classList.remove("active");
     /* find the source cell and fly back into its slot */
-    var sel = viewId === "view-work" ? ".c-work" : viewId === "view-photography" ? ".c-photo" : viewId === "view-diary" ? ".c-diary" : ".c-places";
-    var cell = frame.querySelector(sel);
+    var cell = pageCell(viewId);
     var made = makeFlyer(cell);
     made.fly.style.left = "14px";
     made.fly.style.top = "14px";
@@ -2028,6 +1999,7 @@
       unghost();
       animating = false;
       document.body.classList.remove("locked");
+      syncView();
     }, 460);
   }
 
@@ -2046,19 +2018,28 @@
         target.scrollIntoView({ behavior: "instant", block: "start" });
         return;
       }
-      var views = { work: "view-work", places: "view-places", photography: "view-photography", diary: "view-diary" };
-      if (views[page]) {
+      if (PAGES[page] && !animating) {
         var subB = e.target.closest(".sub b");
-        openInto(cell, views[page], subB ? subB.getAttribute("data-scroll") : null);
+        history.pushState({ page: page }, "", "#" + page);
+        openInto(cell, PAGES[page], subB ? subB.getAttribute("data-scroll") : null);
       }
-      else say("more about me is coming soon.");
     });
   });
   document.querySelectorAll("[data-back]").forEach(function (b) {
     b.addEventListener("click", function () {
+      if (animating || leaving) return;
+      if (history.state && history.state.page) { leaving = true; history.back(); return; }
+      /* arrived by a direct link: there is no composition to go back to yet */
+      history.replaceState(null, "", location.pathname + location.search);
       backFrom(b.closest(".view").id);
     });
   });
+  /* arrived by a direct link: open that page at once */
+  if (PAGES[location.hash.slice(1)]) {
+    document.getElementById("beyond-research").scrollIntoView({ behavior: "instant", block: "start" });
+    document.getElementById(PAGES[location.hash.slice(1)]).classList.add("active");
+    document.body.classList.add("locked");
+  }
   /* say hi: leaves as an email until the chatbot plugs in */
   document.getElementById("sendbtn").addEventListener("click", function () {
     var msg = document.getElementById("chatbox").value || "";
