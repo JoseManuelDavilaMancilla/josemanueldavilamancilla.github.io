@@ -366,7 +366,7 @@
   .minheight { min-height: 210px; }
 
   /* ---------- the places map: an ascii atlas with pins ---------- */
-  .worldmap { position: relative; width: fit-content; margin: 100px auto 30px; }
+  .worldmap { position: relative; width: fit-content; margin: 36px auto 72px; }
   .worldmap pre {
     font-family: var(--mono); font-size: 14px; line-height: 1.06;
     color: var(--ink); opacity: 0.8; white-space: pre;
@@ -375,20 +375,8 @@
     position: absolute; width: 13px; height: 13px;
     transform: translate(-50%, -50%);
     background: var(--pc, var(--ink)); border: 1px solid var(--ink);
-    cursor: pointer; padding: 0; z-index: 2;
+    z-index: 2;
   }
-  .pin:hover { z-index: 5; }
-  .pin .thumb {
-    position: absolute; bottom: calc(100% + 8px); left: 50%;
-    transform: translateX(-50%) scale(0.96);
-    width: 116px; height: 88px; overflow: hidden;
-    border: 1px solid var(--ink); background: var(--white);
-    opacity: 0; pointer-events: none;
-    transition: opacity 0.15s ease, transform 0.15s ease;
-  }
-  .pin:hover .thumb { opacity: 1; transform: translateX(-50%) scale(1); }
-  .pin .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .pin.tip-down .thumb { top: calc(100% + 8px); bottom: auto; }
   .pin .tag {
     position: absolute; top: 50%; transform: translateY(-50%);
     font-family: var(--mono); font-size: 9px; letter-spacing: 0.05em;
@@ -423,10 +411,6 @@
   #lightbox img {
     max-width: min(82vw, 940px); max-height: 72vh;
     border: 1px solid var(--paper); background: var(--white);
-  }
-  #lightbox .lbcap {
-    font-family: "EB Garamond", serif; font-style: italic;
-    color: var(--paper); font-size: 15px;
   }
   #lightbox .lbhint {
     font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em;
@@ -504,8 +488,6 @@
 
   /* Film gallery */
   .film-card { grid-column: 1 / -1; padding: 28px; cursor: default; }
-  .film-card h2 { font-size: 24px; font-weight: 400; }
-  .film-card p { margin: 8px 0 24px; font-size: 16px; line-height: 1.5; }
   .film-grid { columns: 4; column-gap: 12px; }
   .film-photo {
     display: block; width: 100%; padding: 0; margin: 0 0 12px;
@@ -513,13 +495,9 @@
   }
   .film-photo img { display: block; width: 100%; height: auto; }
   .film-photo:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
-  .film-preview { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-  .film-preview .film-photo { margin: 0; }
-  .film-preview img { aspect-ratio: 4 / 3; object-fit: cover; }
   @media (max-width: 780px) {
     .film-card { padding: 20px; }
     .film-grid { columns: 2; }
-    .film-preview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   .jump { box-shadow: inset 0 0 0 3px var(--red); }
 
@@ -564,7 +542,6 @@
        column and hides the card placed beside them */
     .rframe > * { grid-column: 1 / -1 !important; }
     .worldmap pre { font-size: 7px; }
-    .pin .thumb { width: 84px; height: 64px; }
   }
 
   /* Academic introduction: the composition continues below the research. */
@@ -1004,7 +981,7 @@
 
     <div class="cell blue c-photo" data-page="photography">
       <span class="solid">
-        <span class="hint">film photography</span>
+        <span class="hint">my film photography</span>
         <span class="label">photography</span>
       </span>
       
@@ -1019,7 +996,7 @@
 
     <div class="cell blue c-places" data-page="places">
       <span class="solid">
-        <span class="hint">places and photographs</span>
+        <span class="hint">the cities i've lived in</span>
         <span class="label">places i love</span>
       </span>
       <div class="sub" style="grid-template-columns:1fr 1fr 1fr; grid-template-rows:1fr 1fr;">
@@ -1118,15 +1095,13 @@
     <div class="cell paper r-head">
       <div class="back" data-back>← the composition</div>
       <span class="rtitle">places i love</span>
-      <span class="rintro">places and photographs.</span>
+      <span class="rintro">the cities i've lived in.</span>
     </div>
   </div>
   <div class="rframe">
     <div class="r-morph"><svg class="morph" viewBox="0 0 920 52" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
 
-    <div class="cell paper card" id="pl-map" style="grid-column:1/3; min-height:580px;">
-      <span class="label">photo map</span>
-      <span class="body">photographs will be added to the map once their locations are confirmed.</span>
+    <div class="cell paper card" id="pl-map" role="region" aria-label="map of the cities i've lived in" style="grid-column:1/3; min-height:0;">
       <div class="worldmap" id="worldmap"><pre id="worldpre">   180   150W  120W  90W   60W   30W   000   30E   60E   90E   120E  150E  180
     |     |     |     |     |     |     |     |     |     |     |     |     |
 90N-+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-----+-90N
@@ -1157,12 +1132,6 @@
     Map 1998 Matthew Thomas.|Freely usable as long as this|line is included.|</pre></div>
       <span class="chiprow"><span class="sq" style="background:var(--red)"></span>dublin&nbsp;&nbsp;<span class="sq" style="background:var(--yellow)"></span>braunschweig&nbsp;&nbsp;<span class="sq" style="background:var(--red)"></span>beijing&nbsp;&nbsp;<span class="sq" style="background:var(--blue)"></span>shanghai&nbsp;&nbsp;<span class="sq" style="background:var(--blue)"></span>monterrey&nbsp;&nbsp;<span class="sq" style="background:var(--yellow)"></span>puebla&nbsp;&nbsp;<span style="opacity:.6">map: matthew thomas, 1998</span></span>
     </div>
-
-    <section class="cell paper film-card" aria-labelledby="places-film-title">
-      <h2 id="places-film-title">film photographs</h2>
-      <p>A selection from my rolls.</p>
-      <div class="film-preview" id="places-film"></div>
-    </section>
 
     <div class="cell paper card minheight" id="pl-beijing" style="grid-column:1/3; min-height:260px;">
       <span class="label">beijing <span style="font-family:'EB Garamond',serif;">北京</span></span>
@@ -1214,15 +1183,13 @@
     <div class="cell paper r-head">
       <div class="back" data-back>← the composition</div>
       <span class="rtitle">photography</span>
-      <span class="rintro">film photography.</span>
+      <span class="rintro">my film photography.</span>
     </div>
   </div>
   <div class="rframe">
     <div class="r-morph"><svg class="morph" viewBox="0 0 920 52" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
 
-    <section class="cell paper film-card" id="ph-keepers" aria-labelledby="film-title">
-      <h2 id="film-title">film photographs</h2>
-      <p>A selection from four rolls. Select a photograph to view it larger.</p>
+    <section class="cell paper film-card" id="ph-keepers" aria-label="my film photography">
       <div class="film-grid" id="film-gallery"></div>
     </section>
     <div class="cell paper card todo" id="ph-outtakes" style="grid-column:1/3; min-height:150px;">
@@ -1265,7 +1232,6 @@
 
 <div id="lightbox">
   <img id="lbimg" alt="">
-  <span class="lbcap" id="lbcap"></span>
   <span class="lbhint">click anywhere to come back</span>
 </div>
 
@@ -1799,23 +1765,16 @@
     }
   });
 
-  /* ---------- the places map + the outtakes ---------- */
-  /* manuel: drop real scans in img/places/ and put the path in img below.
-     x/y are percent positions on the ascii map (calibrated to its grid).
-     the three entries now are placeholders — curate freely, that is the point. */
-  var MAP_PHOTOS = [
-    { img: "", city: "braunschweig", color: "yellow", x: 53.9, y: 26.9, side: "right", tip: "down",
-      title: "braunschweig — [ scan to come ]", note: "childhood" },
-    { img: "", city: "dublin", color: "red",    x: 49.7, y: 26.4, side: "left", tip: "up",
-      title: "dublin — [ scan to come ]", note: "[ manuel: one line ]" },
-    { img: "", city: "beijing", color: "red",    x: 80.7, y: 32.8, side: "left", tip: "up",
-      title: "beijing — [ scan to come ]", note: "beijing" },
-    { img: "", city: "shanghai", color: "blue",  x: 82.0, y: 36.9, side: "right", tip: "down",
-      title: "shanghai — [ scan to come ]", note: "exchange in shanghai" },
-    { img: "", city: "monterrey", color: "blue",  x: 25.9, y: 39.5, side: "right", tip: "up",
-      title: "monterrey — [ scan to come ]", note: "monterrey" },
-    { img: "", city: "puebla", color: "yellow",  x: 26.4, y: 42.7, side: "left", tip: "down",
-      title: "puebla — [ scan to come ]", note: "[ manuel: one line ]" }
+  /* ---------- the places map + the photographs ---------- */
+  /* the pins only mark cities: no thumbnails, no clicks (2026-12-31).
+     x/y are percent positions on the ascii map (calibrated to its grid). */
+  var MAP_PINS = [
+    { city: "braunschweig", color: "yellow", x: 53.9, y: 26.9, side: "right" },
+    { city: "dublin",       color: "red",    x: 49.7, y: 26.4, side: "left" },
+    { city: "beijing",      color: "red",    x: 80.7, y: 32.8, side: "left" },
+    { city: "shanghai",     color: "blue",   x: 82.0, y: 36.9, side: "right" },
+    { city: "monterrey",    color: "blue",   x: 25.9, y: 39.5, side: "right" },
+    { city: "puebla",       color: "yellow", x: 26.4, y: 42.7, side: "left" }
   ];
   var OUTTAKES = [];
   function phSVG(t) {
@@ -1826,9 +1785,10 @@
     return "data:image/svg+xml;utf8," + encodeURIComponent(s);
   }
   var lightbox = document.getElementById("lightbox");
-  function openLightbox(src, cap) {
-    document.getElementById("lbimg").src = src;
-    document.getElementById("lbcap").textContent = cap;
+  function openLightbox(src, alt) {
+    var big = document.getElementById("lbimg");
+    big.src = src;
+    big.alt = alt;
     lightbox.classList.add("open");
     document.body.classList.add("locked");
   }
@@ -1836,6 +1796,7 @@
     lightbox.classList.remove("open");
     document.body.classList.remove("locked");
   }
+  /* alt is for screen readers only; no captions are shown on the page */
   var FILM_PHOTOS = [
   {
     "src": "img/film/00509-000001.jpg",
@@ -1953,26 +1914,17 @@
   }
   var filmGallery = document.getElementById("film-gallery");
   FILM_PHOTOS.forEach(function (photo) { addFilmPhoto(filmGallery, photo); });
-  var placesFilm = document.getElementById("places-film");
-  [4, 14, 16, 22].forEach(function (index) { addFilmPhoto(placesFilm, FILM_PHOTOS[index]); });
 
   lightbox.addEventListener("click", closeLightbox);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLightbox(); });
   var worldmap = document.getElementById("worldmap");
-  MAP_PHOTOS.forEach(function (ph) {
-    var pin = document.createElement("button");
-    pin.className = "pin" + (ph.tip === "down" ? " tip-down" : "");
-    pin.style.left = ph.x + "%";
-    pin.style.top = ph.y + "%";
-    pin.style.setProperty("--pc", "var(--" + ph.color + ")");
-    pin.title = ph.title;
-    var src = ph.img || phSVG("[ scan ]");
-    pin.innerHTML = '<span class="tag ' + (ph.side || "right") + '">' + ph.city + "</span>" +
-      '<span class="thumb"><img alt="' + ph.title + '" src="' + src + '"></span>';
-    pin.addEventListener("click", function (e) {
-      e.stopPropagation();
-      openLightbox(src, ph.title + " — " + ph.note);
-    });
+  MAP_PINS.forEach(function (p) {
+    var pin = document.createElement("span");
+    pin.className = "pin";
+    pin.style.left = p.x + "%";
+    pin.style.top = p.y + "%";
+    pin.style.setProperty("--pc", "var(--" + p.color + ")");
+    pin.innerHTML = '<span class="tag ' + p.side + '">' + p.city + "</span>";
     worldmap.appendChild(pin);
   });
   var otRow = document.getElementById("outtakes");
